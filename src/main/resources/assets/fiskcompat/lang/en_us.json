@@ -86,5 +86,13 @@
   "gui.fiskcompat.heropacks.fixes": "Auto-fixed: %s · Pending: %s",
   "gui.fiskcompat.heropacks.base_download": "Fisk's base pack is missing: download it",
   "gui.fiskcompat.heropacks.base_done": "Fisk's base pack downloaded. Restart the game so everything loads.",
-  "gui.fiskcompat.heropacks.base_failed": "Download failed (%s). Retry"
+  "gui.fiskcompat.heropacks.base_failed": "Download failed (%s). Retry",
+  "gui.fiskcompat.heropacks.all": "Download all compatible heropacks",
+  "gui.fiskcompat.heropacks.all.tip": "Searches Modrinth (and CurseForge if you put your key in config/fiskcompat-curseforge.txt) for Fisk heropacks, downloads them and keeps enabled only those that load with no failures.",
+  "gui.fiskcompat.heropacks.all.searching": "Searching and downloading heropacks...",
+  "gui.fiskcompat.heropacks.all.checking": "Checking %s new heropacks...",
+  "gui.fiskcompat.heropacks.all.done": "Installed: %s · Rejected (disabled): %s · Already had: %s",
+  "gui.fiskcompat.heropacks.all.no_key": "Modrinth only. For CurseForge, put your key in config/fiskcompat-curseforge.txt",
+  "gui.fiskcompat.heropacks.all.cf_failed": "CurseForge did not respond (%s): check your key",
+  "gui.fiskcompat.heropacks.all.cf_ok": "CurseForge included (%s do not allow external download)"
 }

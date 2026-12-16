@@ -103,3 +103,17 @@ Con [Sable](https://modrinth.com/mod/sable) instalado, las telarañas, los tent�
 ## Nota sobre el código
 
 El código de las versiones 0.9 a 0.18 se recuperó a partir del jar 0.18.0 (descompilado), así que ha perdido los comentarios y algunos nombres de variables. Para compilar la parte de Sable hay que poner su jar en `libs/` (no se incluye en el repositorio).
+
+## Descargar todos los heropacks compatibles
+
+En la pantalla de Heropacks → **Con enlace** hay un botón **Descargar todos los heropacks compatibles** (solo desde el menú principal).
+Busca heropacks de Fisk 1.7.10, los descarga de su página oficial, los carga y comprueba cada traje. Solo deja activados los que
+cargan sin ningún fallo (sin trajes rotos, sin funciones desconocidas y sin habilidades sin programar); los demás quedan
+desactivados en la lista, por si quieres activarlos a mano.
+
+- **Modrinth**: siempre.
+- **CurseForge**: solo si pones tu propia clave en `config/fiskcompat-curseforge.txt` (el archivo se crea solo, con las
+  instrucciones dentro). La clave es gratis y personal; el mod no lleva ninguna. Los heropacks cuyo autor no permite descargas
+  externas se saltan.
+
+La comprobación detecta fallos al cargar; una habilidad que solo falle al usarla no se puede detectar de antemano.

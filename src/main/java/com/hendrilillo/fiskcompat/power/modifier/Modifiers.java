@@ -66,6 +66,11 @@ public final class Modifiers {
       }
    }
 
+   /** ¿Este mod tiene programado ese modificador? */
+   public static boolean isKnown(String type) {
+      return TICKING.containsKey(type) || PASSIVE.contains(type);
+   }
+
    public static boolean isPassive(String type) {
       return PASSIVE.contains(type);
    }
