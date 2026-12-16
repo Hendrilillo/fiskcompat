@@ -122,6 +122,7 @@ public final class HeroTicker {
          int keys = local ? localKeys.getAsInt() : KeyState.get(p);
          ModifierContext ctx = new ModifierContext(p, js, hero, local, keys);
          ControlledFlight.beginTick(p);
+         hero.tick(js, DataManagerApi.INSTANCE);
          tickAiming(ctx);
          Set<String> enabledTypes = new HashSet<>();
 
@@ -138,7 +139,6 @@ public final class HeroTicker {
          ControlledFlight.endTick(ctx);
          Size.heroTick(ctx);
          tickMask(ctx);
-         hero.tick(js, DataManagerApi.INSTANCE);
          if (!client) {
             HeroAttributes.apply(p, hero, js);
             if (p instanceof ServerPlayer sp && DataStore.get(p, "fiskheroes:flying") instanceof Boolean b && b && sp.connection != null) {

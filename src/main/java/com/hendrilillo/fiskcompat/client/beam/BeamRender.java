@@ -150,11 +150,21 @@ public final class BeamRender {
             if (pb.constellation != null && timerVar(pb.type) != null && !(timer(e, pb.type, pt) <= 0.0F) && pb.test(js)) {
                for (BeamConstellation.Entry entry : pb.constellation.entries) {
                   float[] fp = entry.firstPerson();
+                  Vector3f v;
                   if (fp != null) {
-                     Vector3f v = new Vector3f(-fp[0] / 16.0F, -fp[1] / 16.0F, fp[2] / 16.0F);
-                     cam.rotation().transform(v);
-                     list.add(new BeamRender.Start(pb, entry, v));
+                     v = new Vector3f(-fp[0] / 16.0F, -fp[1] / 16.0F, fp[2] / 16.0F);
+                  } else {
+                     // Sin posición de primera persona, Fisk usa la de tercera
+                     float[] of = entry.offset() != null ? entry.offset() : new float[3];
+                     v = pb.anchor != null || entry.anchor() != null
+                        ? new Vector3f(-of[0] / 16.0F, -of[1] / 16.0F, of[2] / 16.0F)
+                        : new Vector3f(-of[0] / 16.0F, of[1] / 16.0F - 0.2F, -(of[2] / 16.0F - 0.2F));
+                     // ...pero nunca pegado a la cámara ni detrás: el rayo taparía toda la pantalla
+                     v.z = Math.min(v.z, -0.6F);
                   }
+
+                  cam.rotation().transform(v);
+                  list.add(new BeamRender.Start(pb, entry, v));
                }
             }
          }
@@ -281,6 +291,9 @@ public final class BeamRender {
       if (!(op <= 0.003F)) {
          Vector3f sa = side(axis, a);
          Vector3f sb = side(axis, b);
+         // Pegado a la cámara (primera persona) el resplandor llenaría la pantalla: se estrecha con la distancia
+         float hwA = Math.min(hw, 0.05F * a.length());
+         float hwB = Math.min(hw, 0.05F * b.length());
          int cr = rgb >> 16 & 0xFF;
          int cg = rgb >> 8 & 0xFF;
          int cb = rgb & 0xFF;
@@ -291,10 +304,10 @@ public final class BeamRender {
             int a0 = (int)((double)(255.0F * op) * Math.pow((double)(1.0F - Math.abs(t0)), (double)dropoff));
             int a1 = (int)((double)(255.0F * op) * Math.pow((double)(1.0F - Math.abs(t1)), (double)dropoff));
             if (a0 > 0 || a1 > 0) {
-               vertex(vc, a, sa, t0 * hw, cr, cg, cb, a0);
-               vertex(vc, a, sa, t1 * hw, cr, cg, cb, a1);
-               vertex(vc, b, sb, t1 * hw, cr, cg, cb, a1);
-               vertex(vc, b, sb, t0 * hw, cr, cg, cb, a0);
+               vertex(vc, a, sa, t0 * hwA, cr, cg, cb, a0);
+               vertex(vc, a, sa, t1 * hwA, cr, cg, cb, a1);
+               vertex(vc, b, sb, t1 * hwB, cr, cg, cb, a1);
+               vertex(vc, b, sb, t0 * hwB, cr, cg, cb, a0);
             }
          }
       }

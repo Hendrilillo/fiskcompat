@@ -151,7 +151,7 @@ public final class BodyAnimator {
    }
 
    private static List<FskScript.Output> run(LivingEntity entity, HumanoidModel<?> model, float pt, double[] builtins) {
-      if (entity instanceof Player && ActiveHero.of(entity) != null) {
+      if (!(entity instanceof net.minecraft.world.entity.decoration.ArmorStand) && ActiveHero.of(entity) != null) {
          ActiveHero hero = ActiveHero.of(entity);
          HeroRendererScript r = ClientHeroes.renderer(hero.suitId);
          if (r == null) {

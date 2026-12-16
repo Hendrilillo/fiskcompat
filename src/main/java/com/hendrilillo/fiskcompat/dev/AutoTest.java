@@ -38,6 +38,7 @@ public final class AutoTest {
       if (ENABLED && event.getEntity() instanceof ServerPlayer player) {
          ServerLevel var10 = player.serverLevel();
          player.setGameMode(GameType.CREATIVE);
+         player.server.setDifficulty(net.minecraft.world.Difficulty.NORMAL, true);
          var10.setDayTime(6000L);
          ((BooleanValue)var10.getGameRules().getRule(GameRules.RULE_DAYLIGHT)).set(false, var10.getServer());
          ((BooleanValue)var10.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING)).set(false, var10.getServer());
@@ -52,7 +53,7 @@ public final class AutoTest {
                SableTest.build(var10, player);
             } else if (MODE.equals("spider") || MODE.equals("powers")) {
                SpiderTest.buildArena(var10, player);
-            } else if (!MODE.equals("attacks")) {
+            } else if (!MODE.equals("attacks") && !MODE.equals("issue")) {
                for (int i = 0; i < suits.length; i++) {
                   ArmorStand stand = (ArmorStand)EntityType.ARMOR_STAND.create(var10);
                   if (stand != null) {

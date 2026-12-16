@@ -30,7 +30,7 @@ public final class JSItem {
    }
 
    public String name() {
-      return this.stack.isEmpty() ? "minecraft:air" : BuiltInRegistries.ITEM.getKey(this.stack.getItem()).toString();
+      return this.stack.isEmpty() ? "minecraft:air" : com.hendrilillo.fiskcompat.hero.SuitEquipment.fiskName(this.stack);
    }
 
    public int stackSize() {
@@ -98,9 +98,26 @@ public final class JSItem {
    public JSNbt nbt() {
       CustomData data = (CustomData)this.stack.get(DataComponents.CUSTOM_DATA);
       CompoundTag tag = data == null ? new CompoundTag() : data.copyTag();
+      // Para los heropacks el traje de una pieza va en la etiqueta "HeroType": cambiarla transforma la pieza en otro traje
+      String hero = SuitItem.heroId(this.stack);
+      if (hero != null) {
+         tag.putString("HeroType", hero);
+      }
+
       return new JSNbt(tag, () -> {
          if (!this.stack.isEmpty()) {
-            this.stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+            if (this.stack.getItem() instanceof SuitItem) {
+               String now = tag.getString("HeroType");
+               if (!now.isEmpty() && !now.equals(SuitItem.heroId(this.stack))) {
+                  this.stack.set((net.minecraft.core.component.DataComponentType)com.hendrilillo.fiskcompat.item.ModItems.HERO.get(), now);
+               }
+
+               CompoundTag store = tag.copy();
+               store.remove("HeroType");
+               this.stack.set(DataComponents.CUSTOM_DATA, CustomData.of(store));
+            } else {
+               this.stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+            }
          }
       });
    }

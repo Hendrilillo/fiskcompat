@@ -94,7 +94,9 @@ public class TentacleRenderer extends EntityRenderer<TentacleEntity> {
                      .add(base.x, Mth.lerp((double)pt, caster.yo, caster.getY()) + (double)caster.getEyeHeight(), base.z);
                } else {
                   float[] p = def.offset();
-                  src = new Vec3((double)(p[0] * scale), (double)(p[1] * scale), (double)(p[2] * scale))
+                  // prop.anchor.set("rightArm"/"leftArm"): las raíces salen del hombro en vez del centro del cuerpo
+                  float side = "rightArm".equals(prop.anchor) ? -5.0F : "leftArm".equals(prop.anchor) ? 5.0F : 0.0F;
+                  src = new Vec3((double)((p[0] + side) * scale), (double)(p[1] * scale), (double)(p[2] * scale))
                      .yRot(-yaw * (float) (Math.PI / 180.0))
                      .add(base.x, base.y + 1.4100000000000001 * (double)sc - (caster.isCrouching() ? 0.3 * (double)sc : 0.0), base.z);
                }

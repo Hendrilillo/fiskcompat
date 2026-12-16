@@ -397,7 +397,9 @@ public class JSEntity {
    }
 
    public Object getData(String name) {
-      if (!name.equals("fiskheroes:equipped_quiver")) {
+      if (name.equals("fiskheroes:teleport_dest")) {
+         return this.entity instanceof LivingEntity le ? com.hendrilillo.fiskcompat.power.Stealth.dest(le) : JSCoords.EMPTY;
+      } else if (!name.equals("fiskheroes:equipped_quiver")) {
          return DataStore.get(this.entity, name);
       } else {
          if (DataStore.get(this.entity, "fiskcompat:quiver_slot") instanceof Number n && n.intValue() >= 0) {

@@ -21,8 +21,16 @@ public final class DataManagerApi {
       return e == null ? null : e.mc();
    }
 
+   public JSCoords newCoords(Number x, Number y, Number z, Number dimension) {
+      return new JSCoords(x.intValue(), y.intValue(), z.intValue(), dimension.intValue());
+   }
+
    public void setData(JSEntity e, String name, Object value) {
-      if (mc(e) != null) {
+      if (mc(e) != null && name.equals("fiskheroes:teleport_dest")) {
+         if (mc(e) instanceof net.minecraft.world.entity.LivingEntity le) {
+            com.hendrilillo.fiskcompat.power.Stealth.setDest(le, value instanceof JSCoords c ? c : null);
+         }
+      } else if (mc(e) != null) {
          DataStore.set(mc(e), name, value);
       }
    }
@@ -162,7 +170,43 @@ public final class DataManagerApi {
    }
 
    public JSNbtList newTagList(String snbt) {
-      return new JSNbtList(new ListTag());
+      try {
+         // Formato antiguo de listas: [0:{...},1:{...}] (los números de delante sobran)
+         StringBuilder sb = new StringBuilder();
+         boolean quoted = false;
+         boolean start = false;
+
+         for (int i = 0; i < snbt.length(); i++) {
+            char ch = snbt.charAt(i);
+            if (ch == '"' && (i == 0 || snbt.charAt(i - 1) != '\\')) {
+               quoted = !quoted;
+            }
+
+            if (!quoted && start && Character.isDigit(ch)) {
+               int j = i;
+
+               while (j < snbt.length() && Character.isDigit(snbt.charAt(j))) {
+                  j++;
+               }
+
+               if (j < snbt.length() && snbt.charAt(j) == ':') {
+                  i = j;
+                  start = false;
+                  continue;
+               }
+            }
+
+            if (!quoted && !Character.isWhitespace(ch)) {
+               start = ch == '[' || ch == ',';
+            }
+
+            sb.append(ch);
+         }
+
+         return new JSNbtList(TagParser.parseTag("{l:" + sb + "}").getList("l", 10));
+      } catch (Exception var8) {
+         return new JSNbtList(new ListTag());
+      }
    }
 
    public void appendTag(JSNbtList l, JSNbt t) {

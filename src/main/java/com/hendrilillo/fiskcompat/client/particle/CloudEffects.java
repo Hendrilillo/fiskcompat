@@ -201,7 +201,7 @@ public final class CloudEffects {
          float scale = DataStore.get(caster, "fiskheroes:scale") instanceof Number s ? s.floatValue() : 1.0F;
 
          for (PropertyBinding pb : props(caster, "fiskheroes:telekinesis_chain")) {
-            Vec3 src = hand(caster, fp ? pb.firstPerson : pb.offset, fp, scale);
+            Vec3 src = hand(caster, fp ? pb.firstPerson : pb.offset, fp, scale, pb.anchor);
             Vec3 dest = grabbed.getBoundingBox().getCenter();
             float length = (float)src.distanceTo(dest);
 
@@ -213,6 +213,10 @@ public final class CloudEffects {
    }
 
    public static Vec3 hand(LivingEntity e, float[] off, boolean firstPerson, float scale) {
+      return hand(e, off, firstPerson, scale, null);
+   }
+
+   public static Vec3 hand(LivingEntity e, float[] off, boolean firstPerson, float scale, String anchor) {
       Vec3 look = e.getViewVector(1.0F);
       if (firstPerson) {
          Vec3 right = look.cross(new Vec3(0.0, 1.0, 0.0)).normalize();
@@ -226,7 +230,8 @@ public final class CloudEffects {
          Vec3 right = new Vec3((double)(-Mth.cos(yaw)), 0.0, (double)(-Mth.sin(yaw)));
          Vec3 fwd = new Vec3((double)(-Mth.sin(yaw)), 0.0, (double)Mth.cos(yaw));
          double shoulder = e.getY() + 1.375 * (double)scale * (double)e.getBbHeight() / 1.8;
-         Vec3 base = new Vec3(e.getX(), shoulder, e.getZ()).add(right.scale(0.3125 * (double)scale));
+         double side = "leftArm".equals(anchor) ? -0.3125 : "head".equals(anchor) || "body".equals(anchor) ? 0.0 : 0.3125;
+         Vec3 base = new Vec3(e.getX(), shoulder + ("head".equals(anchor) ? 0.125 * (double)scale : 0.0), e.getZ()).add(right.scale(side * (double)scale));
          return base.add(right.scale((double)(-off[0] / 16.0F * scale)))
             .add(0.0, (double)(-off[1] / 16.0F * scale), 0.0)
             .add(fwd.scale((double)(-off[2] / 16.0F * scale)));

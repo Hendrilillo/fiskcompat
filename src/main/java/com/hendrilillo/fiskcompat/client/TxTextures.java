@@ -199,7 +199,7 @@ public final class TxTextures {
                int r = switch (op) {
                   case "XOR" -> alpha(b) > 0 ? 0 : a;
                   case "OR" -> alpha(b) > 0 ? b : a;
-                  case "AND" -> a & 0xFF000000 | b & 16777215;
+                  case "AND" -> a | b & 16777215;
                   case "MULTIPLY" -> channels(a, b, true);
                   case "ADD" -> channels(a, b, false);
                   default -> a;

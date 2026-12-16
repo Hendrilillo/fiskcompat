@@ -21,6 +21,24 @@ public final class PropertyBinding extends AbstractJSObject {
    public BeamConstellation constellation;
    public BeamRendererDef beam;
    public final PropertyBinding.ColorRef color = new PropertyBinding.ColorRef();
+   /** prop.anchor.set("leftArm") / ignoreAnchor(true), como en los efectos */
+   public final AbstractJSObject anchorRef = new AbstractJSObject() {
+      public Object getMember(String name) {
+         return switch (name) {
+            case "set" -> new JsFunction("set", a -> {
+               PropertyBinding.this.anchor = a.length > 0 && a[0] != null ? String.valueOf(a[0]) : null;
+               return this;
+            });
+            case "ignoreAnchor" -> new JsFunction("ignoreAnchor", a -> {
+               PropertyBinding.this.ignoreAnchor = a.length == 0 || Boolean.TRUE.equals(a[0]);
+               return this;
+            });
+            case "hasMirror" -> new JsFunction("hasMirror", a -> PropertyBinding.this.anchor != null && (PropertyBinding.this.anchor.endsWith("Arm") || PropertyBinding.this.anchor.endsWith("Leg")));
+            default -> new Dummy("property.anchor." + name);
+         };
+      }
+   };
+   public boolean ignoreAnchor;
    private Object condition;
    public Object particles;
    private final Map<String, Object> members = new HashMap<>();
@@ -87,6 +105,8 @@ public final class PropertyBinding extends AbstractJSObject {
       switch (name) {
          case "color":
             return this.color;
+         case "anchor":
+            return this.anchorRef;
          case "setAnchor":
             return new JsFunction(name, a -> {
                this.anchor = a.length > 0 && a[0] != null ? String.valueOf(a[0]) : null;
@@ -322,6 +342,26 @@ public final class PropertyBinding extends AbstractJSObject {
       }
 
       public Object getMember(String name) {
+         if (name.equals("setRGB")) {
+            return new JsFunction("setRGB", a -> {
+               if (a.length >= 3 && a[0] instanceof Number r && a[1] instanceof Number g && a[2] instanceof Number b) {
+                  this.rgb = Math.round(clamp(r) * 255.0F) << 16 | Math.round(clamp(g) * 255.0F) << 8 | Math.round(clamp(b) * 255.0F);
+               }
+
+               return this;
+            });
+         } else if (name.equals("setHSB")) {
+            return new JsFunction("setHSB", a -> {
+               if (a.length >= 3 && a[0] instanceof Number h && a[1] instanceof Number s && a[2] instanceof Number b) {
+                  this.rgb = java.awt.Color.HSBtoRGB(h.floatValue(), s.floatValue(), b.floatValue()) & 16777215;
+               }
+
+               return this;
+            });
+         } else if (name.equals("isNull")) {
+            return new JsFunction("isNull", a -> this.rgb == -1);
+         }
+
          return name.equals("set") ? new JsFunction("set", a -> {
             if (a.length >= 3 && a[0] instanceof Number r && a[1] instanceof Number g && a[2] instanceof Number b) {
                this.rgb = (int)(r.doubleValue() * 255.0) << 16 | (int)(g.doubleValue() * 255.0) << 8 | (int)(b.doubleValue() * 255.0);
@@ -332,6 +372,10 @@ public final class PropertyBinding extends AbstractJSObject {
             return null;
          }) : new Dummy("color." + name);
       }
+   }
+
+   private static float clamp(Number n) {
+      return Math.max(0.0F, Math.min(1.0F, n.floatValue()));
    }
 
    public static record EquippedItem(String anchor, float scale, float[] offset, float[] rotation) {

@@ -43,6 +43,7 @@ public final class Modifiers {
       "fiskheroes:web_zip",
       "fiskheroes:damage_weakness",
       "fiskheroes:fireball",
+      "fiskheroes:cryoball",
       "fiskheroes:icicles",
       "fiskheroes:spike_burst",
       "fiskheroes:energy_bolt",

@@ -69,6 +69,7 @@ public final class Attacks {
    private static final EntityMap<LivingEntity, Map<String, Long>> COOLDOWNS = new EntityMap<>();
    public static final Set<String> RIGHT_CLICK = Set.of(
       "fiskheroes:fireball",
+      "fiskheroes:cryoball",
       "fiskheroes:icicles",
       "fiskheroes:spike_burst",
       "fiskheroes:energy_bolt",
@@ -125,6 +126,7 @@ public final class Attacks {
                String var6 = m.type;
                switch (var6) {
                   case "fiskheroes:fireball":
+                  case "fiskheroes:cryoball":
                   case "fiskheroes:spike_burst":
                      if (!p.isShiftKeyDown() && !aiming(p)) {
                         return true;
@@ -190,6 +192,14 @@ public final class Attacks {
                      if (empty && !p.isShiftKeyDown() && !aiming(p) && ready(p, m, 5)) {
                         DamageProfile prof = DamageProfile.of(m, "{\"damage\":6,\"types\":{\"FIRE\":1},\"properties\":{\"COOK_ENTITY\":true,\"IGNITE\":3}}");
                         p.level().addFreshEntity(PowerProjectile.shoot(p, PowerProjectile.Kind.FIREBALL, prof).radius((float)m.num("radius", 2.5)));
+                        Net.soundTrigger(p, m.type, "SHOOT");
+                        swung = true;
+                     }
+                     break;
+                  case "fiskheroes:cryoball":
+                     if (empty && !p.isShiftKeyDown() && !aiming(p) && ready(p, m, 20)) {
+                        DamageProfile cold = DamageProfile.of(m, "{\"damage\":9,\"types\":{\"COLD\":0.6,\"EXPLOSION\":0.4}}");
+                        p.level().addFreshEntity(PowerProjectile.shoot(p, PowerProjectile.Kind.COLD_BALL, cold).radius((float)m.num("radius", 1.0)));
                         Net.soundTrigger(p, m.type, "SHOOT");
                         swung = true;
                      }

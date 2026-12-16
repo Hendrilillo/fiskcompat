@@ -94,5 +94,7 @@
   "gui.fiskcompat.heropacks.all.done": "Installed: %s · Rejected (disabled): %s · Already had: %s",
   "gui.fiskcompat.heropacks.all.no_key": "Modrinth only. For CurseForge, put your key in config/fiskcompat-curseforge.txt",
   "gui.fiskcompat.heropacks.all.cf_failed": "CurseForge did not respond (%s): check your key",
-  "gui.fiskcompat.heropacks.all.cf_ok": "CurseForge included (%s do not allow external download)"
+  "gui.fiskcompat.heropacks.all.cf_ok": "CurseForge included (%s do not allow external download)",
+  "item.fiskcompat.mini_suit": "Miniaturized Suit",
+  "item.fiskcompat.mini_suit.of": "%s (Miniaturized)"
 }

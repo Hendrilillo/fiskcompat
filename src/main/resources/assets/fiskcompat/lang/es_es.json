@@ -94,5 +94,7 @@
   "gui.fiskcompat.heropacks.all.done": "Instalados: %s · Descartados (desactivados): %s · Ya los tenías: %s",
   "gui.fiskcompat.heropacks.all.no_key": "Solo Modrinth. Para CurseForge, pon tu clave en config/fiskcompat-curseforge.txt",
   "gui.fiskcompat.heropacks.all.cf_failed": "CurseForge no respondió (%s): revisa tu clave",
-  "gui.fiskcompat.heropacks.all.cf_ok": "CurseForge incluido (%s no permiten descarga externa)"
+  "gui.fiskcompat.heropacks.all.cf_ok": "CurseForge incluido (%s no permiten descarga externa)",
+  "item.fiskcompat.mini_suit": "Traje en miniatura",
+  "item.fiskcompat.mini_suit.of": "%s (en miniatura)"
 }

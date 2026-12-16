@@ -117,3 +117,13 @@ desactivados en la lista, por si quieres activarlos a mano.
   externas se saltan.
 
 La comprobación detecta fallos al cargar; una habilidad que solo falle al usarla no se puede detectar de antemano.
+
+## Trajes dentro de trajes (gantry de Sind, mini trajes)
+
+Los heropacks guardan trajes dentro de otros trajes (el *gantry* de Sind, la ropa de Tony, las piezas del Mark 42...).
+Para meter una pieza: ponte el traje que la guarda, coge la pieza en la mano y pulsa la tecla de **equipo** (Alt izquierdo por
+defecto). Con la mano vacía, la misma tecla saca lo último que guardaste.
+
+Gantry: ponte las 4 piezas del gantry, guarda las 4 piezas de un traje compatible (Mark 2, 3, 4, 6 o War Machine Mk 1), ponte
+sobre un cuadrado de 5x5 pistones y pulsa la tecla 1. Al terminar, el gantry queda guardado como "traje en miniatura" en el
+equipo del traje nuevo; al usar un traje en miniatura (clic derecho) te lo pones.

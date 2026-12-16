@@ -78,6 +78,7 @@ public final class ModItems {
    public static final DeferredItem<SuitItem> SUIT_CHESTPLATE = suit("suit_chestplate", Type.CHESTPLATE);
    public static final DeferredItem<SuitItem> SUIT_LEGGINGS = suit("suit_leggings", Type.LEGGINGS);
    public static final DeferredItem<SuitItem> SUIT_BOOTS = suit("suit_boots", Type.BOOTS);
+   public static final DeferredItem<MiniSuitItem> MINI_SUIT = ITEMS.register("mini_suit", () -> new MiniSuitItem(new Properties().stacksTo(1)));
    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register(
       "heroes",
       () -> CreativeModeTab.builder()

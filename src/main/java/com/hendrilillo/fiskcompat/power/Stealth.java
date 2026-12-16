@@ -34,6 +34,50 @@ public final class Stealth {
    public static final String TP_DEST = "fiskheroes:teleport_dest";
    private static final EntityMap<LivingEntity, Boolean> MADE_INVISIBLE = new EntityMap<>();
    private static final EntityMap<LivingEntity, BlockPos> DEST = new EntityMap<>();
+   /** Dimensión de destino cuando la pide un script (manager.newCoords); sin entrada = la misma. */
+   private static final EntityMap<LivingEntity, Integer> DEST_DIM = new EntityMap<>();
+
+   public static void setDest(LivingEntity e, com.hendrilillo.fiskcompat.api.JSCoords c) {
+      if (c == null) {
+         DEST.remove(e);
+         DEST_DIM.remove(e);
+      } else {
+         DEST.put(e, new BlockPos(c.xCoord(), c.yCoord(), c.zCoord()));
+         DEST_DIM.put(e, c.dimension());
+      }
+   }
+
+   public static com.hendrilillo.fiskcompat.api.JSCoords dest(LivingEntity e) {
+      BlockPos p = DEST.get(e);
+      if (p == null) {
+         return com.hendrilillo.fiskcompat.api.JSCoords.EMPTY;
+      } else {
+         Integer d = DEST_DIM.get(e);
+         return new com.hendrilillo.fiskcompat.api.JSCoords(p.getX(), p.getY(), p.getZ(), d != null ? d : com.hendrilillo.fiskcompat.api.JSWorld.wrap(e.level()).getDimension());
+      }
+   }
+
+   private static ServerLevel levelFor(LivingEntity e, Integer dim) {
+      if (dim != null && e.level() instanceof ServerLevel here && com.hendrilillo.fiskcompat.api.JSWorld.wrap(here).getDimension() != dim) {
+         net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> key = switch (dim) {
+            case 0 -> net.minecraft.world.level.Level.OVERWORLD;
+            case -1 -> net.minecraft.world.level.Level.NETHER;
+            case 1 -> net.minecraft.world.level.Level.END;
+            default -> null;
+         };
+         if (key != null) {
+            return here.getServer().getLevel(key);
+         }
+
+         for (ServerLevel l : here.getServer().getAllLevels()) {
+            if (com.hendrilillo.fiskcompat.api.JSWorld.wrap(l).getDimension() == dim) {
+               return l;
+            }
+         }
+      }
+
+      return null;
+   }
 
    private Stealth() {
    }
@@ -83,7 +127,22 @@ public final class Stealth {
             c.set("fiskheroes:teleport_delay", (byte)(--delay));
             if (delay == 0) {
                BlockPos dest = DEST.remove(e);
-               if (dest != null) {
+               Integer dim = DEST_DIM.remove(e);
+               ServerLevel other = dest == null ? null : levelFor(e, dim);
+               if (dest != null && dim != null) {
+                  // Destino puesto por un script: coordenadas tal cual (y otra dimensión si la pide)
+                  if (e.isPassenger()) {
+                     e.stopRiding();
+                  }
+
+                  if (other != null) {
+                     e.teleportTo(other, (double)dest.getX() + 0.5, (double)dest.getY(), (double)dest.getZ() + 0.5, java.util.Set.of(), e.getYRot(), e.getXRot());
+                  } else {
+                     e.teleportTo((double)dest.getX() + 0.5, (double)dest.getY(), (double)dest.getZ() + 0.5);
+                  }
+
+                  e.fallDistance = 0.0F;
+               } else if (dest != null) {
                   if (e.isPassenger()) {
                      e.stopRiding();
                   }
@@ -137,6 +196,7 @@ public final class Stealth {
 
             if (!blocked) {
                DEST.put(p, new BlockPos(x, y, z));
+               DEST_DIM.remove(p);
             }
 
             PacketDistributor.sendToPlayersTrackingEntityAndSelf(p, new Net.Teleport(p.getId(), !blocked, x, y, z), new CustomPacketPayload[0]);

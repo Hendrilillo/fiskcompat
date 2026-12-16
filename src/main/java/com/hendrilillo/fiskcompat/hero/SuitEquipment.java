@@ -61,10 +61,76 @@ public final class SuitEquipment {
       return s.contains(":") ? s : "minecraft:" + s;
    }
 
+   private static final Map<Integer, String> BY_ID = new java.util.concurrent.ConcurrentHashMap<>();
+   private static final String[] PIECES = new String[]{"helmet", "chestplate", "leggings", "boots"};
+   public static final String MINI_SUIT = "fiskheroes:mini_suit";
+
+   static {
+      LEGACY.forEach((k, v) -> BY_ID.put(v, k));
+
+      for (String p : PIECES) {
+         legacyId("fiskheroes:superhero_" + p);
+      }
+
+      legacyId(MINI_SUIT);
+   }
+
    public static int legacyId(String item) {
       String name = clean(item);
       Integer id = LEGACY.get(name);
-      return id != null ? id : 4096 + Math.floorMod(name.hashCode(), 28000);
+      int out = id != null ? id : 4096 + Math.floorMod(name.hashCode(), 28000);
+      BY_ID.putIfAbsent(out, name);
+      return out;
+   }
+
+   /** El nombre que tenía el objeto en Fisk (las piezas de traje y el mini traje se llaman distinto aquí). */
+   public static String fiskName(ItemStack stack) {
+      if (stack.getItem() instanceof com.hendrilillo.fiskcompat.item.SuitItem si) {
+         return "fiskheroes:superhero_" + PIECES[si.pieceIndex()];
+      } else {
+         return stack.getItem() instanceof com.hendrilillo.fiskcompat.item.MiniSuitItem ? MINI_SUIT : BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+      }
+   }
+
+   private static int pieceOf(String name) {
+      if (name.startsWith("fiskheroes:superhero_")) {
+         for (int i = 0; i < PIECES.length; i++) {
+            if (name.endsWith("_" + PIECES[i])) {
+               return i;
+            }
+         }
+      }
+
+      return -1;
+   }
+
+   /** Pieza de traje o mini traje a partir del nombre de Fisk y su etiqueta (HeroType / Suit). */
+   private static ItemStack special(String name, CompoundTag nbt) {
+      int piece = pieceOf(name);
+      if (piece >= 0) {
+         ItemStack stack = new ItemStack(com.hendrilillo.fiskcompat.item.ModItems.suitItems()[piece]);
+         CompoundTag t = nbt == null ? new CompoundTag() : nbt.copy();
+         String hero = t.getString("HeroType");
+         t.remove("HeroType");
+         if (!hero.isEmpty()) {
+            stack.set((net.minecraft.core.component.DataComponentType)com.hendrilillo.fiskcompat.item.ModItems.HERO.get(), hero);
+         }
+
+         if (!t.isEmpty()) {
+            stack.set(DataComponents.CUSTOM_DATA, CustomData.of(t));
+         }
+
+         return stack;
+      } else if (name.equals(MINI_SUIT)) {
+         ItemStack stack = new ItemStack((Item)com.hendrilillo.fiskcompat.item.ModItems.MINI_SUIT.get());
+         if (nbt != null && !nbt.isEmpty()) {
+            stack.set(DataComponents.CUSTOM_DATA, CustomData.of(nbt.copy()));
+         }
+
+         return stack;
+      } else {
+         return null;
+      }
    }
 
    private static CompoundTag nbtOf(String item) {
@@ -81,6 +147,11 @@ public final class SuitEquipment {
    }
 
    public static ItemStack stackOf(String item, int count) {
+      ItemStack sp = special(clean(item).toLowerCase(Locale.ROOT), nbtOf(item));
+      if (sp != null) {
+         return sp;
+      }
+
       ResourceLocation rl = ResourceLocation.tryParse(clean(item).toLowerCase(Locale.ROOT));
       Item it = rl == null ? null : (Item)BuiltInRegistries.ITEM.getOptional(rl).orElse(null);
       if (it != null && it != Items.AIR) {
@@ -106,7 +177,7 @@ public final class SuitEquipment {
    }
 
    public static int weaponIndex(HeroDefinition def, ItemStack stack) {
-      String name = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+      String name = fiskName(stack);
       int i = 0;
 
       while (true) {
@@ -140,17 +211,24 @@ public final class SuitEquipment {
 
    private static CompoundTag entryFor(int index, ItemStack stack, Provider reg) {
       CompoundTag item = new CompoundTag();
-      String name = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+      String name = fiskName(stack);
       item.putShort("id", (short)legacyId(name));
       item.putByte("Count", (byte)stack.getCount());
       item.putShort("Damage", (short)stack.getDamageValue());
       item.putString("fiskcompat:name", name);
       CustomData cd = (CustomData)stack.get(DataComponents.CUSTOM_DATA);
-      if (cd != null) {
-         item.put("tag", cd.copyTag());
+      CompoundTag tag = cd != null ? cd.copyTag() : new CompoundTag();
+      String hero = com.hendrilillo.fiskcompat.item.SuitItem.heroId(stack);
+      if (hero != null) {
+         // Los scripts de los heropacks miran aquí qué traje es cada pieza guardada
+         tag.putString("HeroType", hero);
       }
 
-      if (reg != null) {
+      if (!tag.isEmpty()) {
+         item.put("tag", tag);
+      }
+
+      if (reg != null && pieceOf(name) < 0 && !name.equals(MINI_SUIT)) {
          item.put("fiskcompat:stack", stack.save(reg));
       }
 
@@ -161,6 +239,17 @@ public final class SuitEquipment {
    }
 
    public static ItemStack readItem(CompoundTag item, Provider reg) {
+      // Piezas de traje y mini trajes: los scripts los crean y los cambian a mano (solo con id y etiqueta)
+      String legacy = item.contains("fiskcompat:name") ? item.getString("fiskcompat:name") : BY_ID.getOrDefault((int)item.getShort("id"), "");
+      if (pieceOf(legacy) >= 0 || legacy.equals(MINI_SUIT)) {
+         ItemStack s = special(legacy, item.contains("tag") ? item.getCompound("tag") : null);
+         if (item.getShort("Damage") > 0 && s.isDamageableItem()) {
+            s.setDamageValue(item.getShort("Damage"));
+         }
+
+         return s;
+      }
+
       if (reg != null && item.contains("fiskcompat:stack")) {
          ItemStack s = ItemStack.parseOptional(reg, item.getCompound("fiskcompat:stack"));
          if (!s.isEmpty()) {
@@ -168,7 +257,7 @@ public final class SuitEquipment {
          }
       }
 
-      String name = item.getString("fiskcompat:name");
+      String name = legacy;
       if (name.isEmpty()) {
          return ItemStack.EMPTY;
       } else {

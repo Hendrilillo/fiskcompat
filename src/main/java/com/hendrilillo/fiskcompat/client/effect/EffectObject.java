@@ -41,6 +41,8 @@ public class EffectObject extends AbstractJSObject {
       this.renderer = renderer;
    }
 
+   protected boolean zyx;
+
    public static double num(Object o) {
       return o instanceof Number n ? n.doubleValue() : 0.0;
    }
@@ -74,6 +76,11 @@ public class EffectObject extends AbstractJSObject {
          case "setRotation":
             return new JsFunction("setRotation", a -> {
                set(this.rotation, a, 0.0);
+               return this;
+            });
+         case "setRotationOrder":
+            return new JsFunction("setRotationOrder", a -> {
+               this.zyx = a.length > 0 && "ZYX".equalsIgnoreCase(String.valueOf(a[0]));
                return this;
             });
          case "setScale":
@@ -228,19 +235,38 @@ public class EffectObject extends AbstractJSObject {
       }
 
       pose.translate(-this.offset[0] / 16.0F, this.offset[1] / 16.0F, this.offset[2] / 16.0F);
-      if (this.rotation[0] != 0.0F) {
-         pose.mulPose(Axis.XP.rotationDegrees(this.rotation[0] * amount));
-      }
-
-      if (this.rotation[1] != 0.0F) {
-         pose.mulPose(Axis.YP.rotationDegrees(-this.rotation[1] * amount));
-      }
-
-      if (this.rotation[2] != 0.0F) {
-         pose.mulPose(Axis.ZP.rotationDegrees(-this.rotation[2] * amount));
-      }
+      this.rotate(pose, this.rotation[0] * amount, -this.rotation[1] * amount, -this.rotation[2] * amount);
 
       pose.scale(this.scale[0], this.scale[1], this.scale[2]);
+   }
+
+   /** Giro del efecto en el orden pedido con setRotationOrder (XYZ por defecto, o ZYX). */
+   private void rotate(PoseStack pose, float x, float y, float z) {
+      if (this.zyx) {
+         if (z != 0.0F) {
+            pose.mulPose(Axis.ZP.rotationDegrees(z));
+         }
+
+         if (y != 0.0F) {
+            pose.mulPose(Axis.YP.rotationDegrees(y));
+         }
+
+         if (x != 0.0F) {
+            pose.mulPose(Axis.XP.rotationDegrees(x));
+         }
+      } else {
+         if (x != 0.0F) {
+            pose.mulPose(Axis.XP.rotationDegrees(x));
+         }
+
+         if (y != 0.0F) {
+            pose.mulPose(Axis.YP.rotationDegrees(y));
+         }
+
+         if (z != 0.0F) {
+            pose.mulPose(Axis.ZP.rotationDegrees(z));
+         }
+      }
    }
 
    protected static void translateAndRotate(ModelPart p, String name, PoseStack pose) {
@@ -281,17 +307,7 @@ public class EffectObject extends AbstractJSObject {
 
       pose.translate(this.offset[0] / 16.0F, this.offset[1] / 16.0F, this.offset[2] / 16.0F);
       if (!this.legacy) {
-         if (this.rotation[0] != 0.0F) {
-            pose.mulPose(Axis.XP.rotationDegrees(this.rotation[0]));
-         }
-
-         if (this.rotation[1] != 0.0F) {
-            pose.mulPose(Axis.YP.rotationDegrees(this.rotation[1]));
-         }
-
-         if (this.rotation[2] != 0.0F) {
-            pose.mulPose(Axis.ZP.rotationDegrees(this.rotation[2]));
-         }
+         this.rotate(pose, this.rotation[0], this.rotation[1], this.rotation[2]);
 
          switch (this.mirrorMode()) {
             case SCALED:

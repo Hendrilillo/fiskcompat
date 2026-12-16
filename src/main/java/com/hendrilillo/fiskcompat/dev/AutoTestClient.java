@@ -202,6 +202,8 @@ public final class AutoTestClient {
                if (ticks == 60) {
                   mc.stop();
                }
+            } else if (AutoTest.MODE.equals("issue")) {
+               IssueTest.tick(mc, ticks);
             } else if (AutoTest.MODE.equals("look")) {
                LookTest.tick(mc, ticks);
             } else if (AutoTest.MODE.equals("dual")) {
@@ -1142,6 +1144,13 @@ public final class AutoTestClient {
          });
       }
 
+      if (ticks == 132 || ticks == 139) {
+         shot(mc, "fiskcompat_sentry_aim" + ticks + ".png");
+         for (SentryEntity se : mc.level.getEntitiesOfClass(SentryEntity.class, mc.player.getBoundingBox().inflate(20.0))) {
+            FiskCompat.LOGGER.info("[autotest] centinela cliente: aiming={} aiming_timer={} target?", DataStore.get(se, "fiskheroes:aiming"), DataStore.get(se, "fiskheroes:aiming_timer"));
+         }
+      }
+
       if (ticks == 135) {
          shot(mc, "fiskcompat_sentry_closed.png");
       }
@@ -1190,6 +1199,12 @@ public final class AutoTestClient {
             mc.player.setPos(se.getX(), se.getY(), se.getZ() + 3.0);
             mc.player.setYRot(180.0F);
             mc.player.setXRot(15.0F);
+         }
+      }
+
+      if (ticks == 150 || ticks == 154) {
+         for (SentryEntity se : mc.level.getEntitiesOfClass(SentryEntity.class, mc.player.getBoundingBox().inflate(20.0))) {
+            FiskCompat.LOGGER.info("[autotest] centinela cliente: open={} timer={} sentry_timer={} interp={}", DataStore.get(se, "fiskheroes:suit_open"), DataStore.get(se, "fiskheroes:suit_open_timer"), DataStore.get(se, "sind:dyn/sentry_timer"), DataStore.getInterpolated(se, "sind:dyn/sentry_timer", 1.0F));
          }
       }
 
