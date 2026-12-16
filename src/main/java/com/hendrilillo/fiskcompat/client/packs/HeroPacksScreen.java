@@ -36,6 +36,7 @@ public class HeroPacksScreen extends Screen {
    private static final ResourceLocation UNSELECT_HL = ResourceLocation.withDefaultNamespace("transferable_list/unselect_highlighted");
    static boolean changed;
    private final Screen parent;
+   private Button baseButton;
    private HeroPacksScreen.PackList available;
    private HeroPacksScreen.PackList enabled;
    private final Map<Path, ResourceLocation> icons = new HashMap<>();
@@ -82,6 +83,14 @@ public class HeroPacksScreen extends Screen {
             .build()
       );
       this.addRenderableWidget(Button.builder(Component.translatable("gui.done"), b -> this.onClose()).bounds(x0 + (bw + 4) * 3, y, bw, 20).build());
+      if (PackInstaller.scan().stream().noneMatch(PackInstaller.Entry::isBase) && !this.inWorld()) {
+         // Falta el pack base de Fisk (no se pudo descargar al arrancar): botón para volver a intentarlo
+         this.baseButton = (Button)this.addRenderableWidget(
+            Button.builder(Component.translatable("gui.fiskcompat.heropacks.base_download"), b -> this.downloadBase())
+               .bounds(this.width / 2 - 120, this.height - 27, 240, 20)
+               .build()
+         );
+      }
       this.refresh();
    }
 
@@ -174,6 +183,33 @@ public class HeroPacksScreen extends Screen {
 
          this.refresh();
       }
+   }
+
+   private void downloadBase() {
+      this.baseButton.active = false;
+      this.baseButton.setMessage(Component.translatable("gui.fiskcompat.heropacks.url.downloading"));
+      releaseFiles();
+      java.util.concurrent.CompletableFuture.runAsync(() -> {
+         String error = null;
+
+         try {
+            com.hendrilillo.fiskcompat.pack.FiskBase.download(net.neoforged.fml.loading.FMLPaths.GAMEDIR.get());
+         } catch (Throwable var3) {
+            error = var3.getMessage() == null ? var3.toString() : var3.getMessage();
+         }
+
+         String err = error;
+         Minecraft.getInstance().execute(() -> {
+            if (err == null) {
+               this.removeWidget(this.baseButton);
+               this.setStatus(Component.translatable("gui.fiskcompat.heropacks.base_done"), 5635925);
+               this.refresh();
+            } else {
+               this.baseButton.active = true;
+               this.baseButton.setMessage(Component.translatable("gui.fiskcompat.heropacks.base_failed", new Object[]{err}));
+            }
+         });
+      });
    }
 
    private void openFolder() {

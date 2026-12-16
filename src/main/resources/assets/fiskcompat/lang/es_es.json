@@ -83,5 +83,8 @@
   "gui.fiskcompat.report.empty": "Nada que contar: todos los heropacks han cargado sin arreglos.",
   "gui.fiskcompat.report.save": "Guardar en archivo",
   "gui.fiskcompat.report.saved": "Guardado en %s",
-  "gui.fiskcompat.heropacks.fixes": "Arreglado solo: %s · Pendiente: %s"
+  "gui.fiskcompat.heropacks.fixes": "Arreglado solo: %s · Pendiente: %s",
+  "gui.fiskcompat.heropacks.base_download": "Falta el pack base de Fisk: descargarlo",
+  "gui.fiskcompat.heropacks.base_done": "Pack base de Fisk descargado. Reinicia el juego para que cargue todo.",
+  "gui.fiskcompat.heropacks.base_failed": "No se pudo descargar (%s). Reintentar"
 }

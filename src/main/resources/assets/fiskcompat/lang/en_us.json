@@ -83,5 +83,8 @@
   "gui.fiskcompat.report.empty": "Nothing to report: every heropack loaded without fixes.",
   "gui.fiskcompat.report.save": "Save to file",
   "gui.fiskcompat.report.saved": "Saved to %s",
-  "gui.fiskcompat.heropacks.fixes": "Auto-fixed: %s · Pending: %s"
+  "gui.fiskcompat.heropacks.fixes": "Auto-fixed: %s · Pending: %s",
+  "gui.fiskcompat.heropacks.base_download": "Fisk's base pack is missing: download it",
+  "gui.fiskcompat.heropacks.base_done": "Fisk's base pack downloaded. Restart the game so everything loads.",
+  "gui.fiskcompat.heropacks.base_failed": "Download failed (%s). Retry"
 }

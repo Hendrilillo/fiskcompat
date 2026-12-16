@@ -39,6 +39,11 @@ public class FiskCompat {
       Cosmic.init();
       Spells.register(modBus);
       reloadHeroPacks();
+      // Sin el pack base de Fisk no hay trajes base ni modelos: si falta, se descarga solo y se vuelve a cargar
+      if (com.hendrilillo.fiskcompat.pack.FiskBase.ensure(FMLPaths.GAMEDIR.get())) {
+         reloadHeroPacks();
+      }
+
       AutoFiskItems.register();
    }
 

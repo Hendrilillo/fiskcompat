@@ -7,10 +7,8 @@ Mod para **Minecraft 1.21.1 (NeoForge)** que carga **heropacks de Fisk's Superhe
 ## Instalación
 
 1. Instala NeoForge para 1.21.1 y pon `fiskcompat-x.y.z.jar` en la carpeta `mods`.
-2. Arranca el juego una vez: se crea la carpeta `.minecraft/heropacks`.
-3. Pon en **`.minecraft/heropacks`** (¡no en `mods`!):
-   - el heropack que quieras (por ejemplo `sind2.2.0.zip`), y
-   - el jar original de Fisk's Superheroes (`FiskHeroes-1.7.10-2.4.0_1.jar`). Muchos heropacks usan sus scripts y texturas base; el mod solo los lee.
+2. Arranca el juego. La primera vez, el mod **descarga solo el pack base de Fisk** (el jar original de Fisk's Superheroes, unos 14 MB) desde su página oficial de Modrinth y lo guarda en `.minecraft/heropacks`. Hace falta conexión a internet esa primera vez; si no la hay, se puede descargar después con el botón que aparece en la pantalla **Heropacks**, o poniendo el jar a mano en esa carpeta.
+3. Pon los heropacks que quieras (por ejemplo `sind2.2.0.zip`) en **`.minecraft/heropacks`** (¡no en `mods`!), o instálalos desde la pantalla **Heropacks** del juego.
 4. Los trajes salen en la pestaña creativa **"FiskCompat - Heropacks"**.
 
 ## Controles
