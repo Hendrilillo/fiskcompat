@@ -162,7 +162,8 @@ public final class ClientKeys {
                }
 
                while (ClientKeys.EQUIP.consumeClick()) {
-                  if (!gui && ActiveHero.of(p) != null) {
+                  if (!gui) {
+                     // El servidor contesta siempre qué ha pasado (guardado, no cabe, falta el traje...)
                      PacketDistributor.sendToServer(new Net.Fire(2), new CustomPacketPayload[0]);
                   }
                }

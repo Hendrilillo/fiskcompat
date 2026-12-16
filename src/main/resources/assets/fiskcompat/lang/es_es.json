@@ -96,5 +96,12 @@
   "gui.fiskcompat.heropacks.all.cf_failed": "CurseForge no respondió (%s): revisa tu clave",
   "gui.fiskcompat.heropacks.all.cf_ok": "CurseForge incluido (%s no permiten descarga externa)",
   "item.fiskcompat.mini_suit": "Traje en miniatura",
-  "item.fiskcompat.mini_suit.of": "%s (en miniatura)"
+  "item.fiskcompat.mini_suit.of": "%s (en miniatura)",
+  "msg.fiskcompat.equip.no_suit": "Ponte las 4 piezas de un traje para guardar cosas en él",
+  "msg.fiskcompat.equip.no_slots": "%s no puede guardar nada",
+  "msg.fiskcompat.equip.not_accepted": "%s no cabe en %s. Acepta: %s",
+  "msg.fiskcompat.equip.occupied": "Ya hay un %s guardado: sácalo antes con la mano vacía",
+  "msg.fiskcompat.equip.stored": "Guardado: %s (%s de %s)",
+  "msg.fiskcompat.equip.empty": "No hay nada guardado en %s",
+  "msg.fiskcompat.equip.taken": "Sacado: %s"
 }

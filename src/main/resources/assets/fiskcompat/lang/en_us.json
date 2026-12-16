@@ -96,5 +96,12 @@
   "gui.fiskcompat.heropacks.all.cf_failed": "CurseForge did not respond (%s): check your key",
   "gui.fiskcompat.heropacks.all.cf_ok": "CurseForge included (%s do not allow external download)",
   "item.fiskcompat.mini_suit": "Miniaturized Suit",
-  "item.fiskcompat.mini_suit.of": "%s (Miniaturized)"
+  "item.fiskcompat.mini_suit.of": "%s (Miniaturized)",
+  "msg.fiskcompat.equip.no_suit": "Wear all 4 pieces of a suit to store things in it",
+  "msg.fiskcompat.equip.no_slots": "%s cannot store anything",
+  "msg.fiskcompat.equip.not_accepted": "%s does not fit in %s. Accepts: %s",
+  "msg.fiskcompat.equip.occupied": "There is already a %s stored: take it out first with an empty hand",
+  "msg.fiskcompat.equip.stored": "Stored: %s (%s of %s)",
+  "msg.fiskcompat.equip.empty": "Nothing stored in %s",
+  "msg.fiskcompat.equip.taken": "Taken out: %s"
 }

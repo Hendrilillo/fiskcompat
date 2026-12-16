@@ -58,10 +58,34 @@ final class IssueTest {
          if (t == 10 + i * 6) {
             server(mc, sp -> {
                sp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, com.hendrilillo.fiskcompat.item.ModItems.suitItems()[piece].create(suit));
-               com.hendrilillo.fiskcompat.hero.SuitEquipment.toggle(sp);
-               log("gantry: pieza {} guardada, mano={} pecho={}", piece, sp.getMainHandItem(), chest(sp));
             });
          }
+
+         // Como un jugador: pulsar la tecla de equipo de verdad
+         if (t == 13 + i * 6) {
+            KeyMapping.click(ClientKeys.EQUIP.getKey());
+         }
+
+         if (t == 14 + i * 6 && i == 1) {
+            AutoTestClient.shot(mc, "gantry_stored.png");
+         }
+
+         if (t == 15 + i * 6) {
+            server(mc, sp -> log("gantry: tras la tecla {}, mano={} pecho={}", piece, sp.getMainHandItem(), chest(sp)));
+         }
+      }
+
+      if (t == 36) {
+         server(mc, sp -> sp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.STONE)));
+      }
+
+      if (t == 38) {
+         KeyMapping.click(ClientKeys.EQUIP.getKey());
+      }
+
+      if (t == 43) {
+         AutoTestClient.shot(mc, "gantry_msg.png");
+         server(mc, sp -> sp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.ItemStack.EMPTY));
       }
 
       if (t == 45) {

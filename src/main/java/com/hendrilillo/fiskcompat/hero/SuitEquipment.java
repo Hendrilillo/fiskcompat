@@ -339,9 +339,38 @@ public final class SuitEquipment {
       }
    }
 
+   private static void say(ServerPlayer p, String key, Object... args) {
+      net.minecraft.network.chat.Component msg = net.minecraft.network.chat.Component.translatable("msg.fiskcompat.equip." + key, args);
+      com.hendrilillo.fiskcompat.FiskCompat.LOGGER.debug("Equipo de {}: {}", p.getScoreboardName(), msg.getString());
+      p.displayClientMessage(msg, true);
+   }
+
+   /** Lo que acepta el traje, en palabras (para explicar por qué no se guarda algo). */
+   private static String accepted(HeroDefinition def) {
+      java.util.LinkedHashSet<String> names = new java.util.LinkedHashSet<>();
+
+      for (Object[] e : def.weapons) {
+         if (e.length > 0 && e[0] instanceof String str) {
+            ItemStack s = stackOf(str, 1);
+            names.add(s.isEmpty() ? clean(str) : s.getHoverName().getString());
+         }
+
+         if (names.size() >= 6) {
+            names.add("...");
+            break;
+         }
+      }
+
+      return String.join(", ", names);
+   }
+
    public static void toggle(ServerPlayer p) {
       ActiveHero hero = ActiveHero.of(p);
-      if (hero != null && !hero.def.weapons.isEmpty()) {
+      if (hero == null) {
+         say(p, "no_suit");
+      } else if (hero.def.weapons.isEmpty()) {
+         say(p, "no_slots", hero.def.name());
+      } else {
          ItemStack chest = p.getItemBySlot(EquipmentSlot.CHEST);
          CustomData data = (CustomData)chest.get(DataComponents.CUSTOM_DATA);
          CompoundTag tag = data == null ? new CompoundTag() : data.copyTag();
@@ -351,19 +380,23 @@ public final class SuitEquipment {
          if (!held.isEmpty()) {
             int idx = weaponIndex(hero.def, held);
             if (idx < 0) {
+               say(p, "not_accepted", held.getHoverName(), hero.def.name(), accepted(hero.def));
                return;
             }
 
             for (int i = 0; i < list.size(); i++) {
                if (list.getCompound(i).getByte("Index") == idx) {
+                  say(p, "occupied", held.getHoverName());
                   return;
                }
             }
 
             list.add(entryFor(idx, held, reg));
+            say(p, "stored", held.getHoverName(), list.size(), hero.def.weapons.size());
             p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
          } else {
             if (list.isEmpty()) {
+               say(p, "empty", hero.def.name());
                return;
             }
 
@@ -372,6 +405,7 @@ public final class SuitEquipment {
             ItemStack s = readItem(entry.getCompound("Item"), reg);
             if (!s.isEmpty()) {
                p.setItemInHand(InteractionHand.MAIN_HAND, s);
+               say(p, "taken", s.getHoverName());
             }
          }
 
