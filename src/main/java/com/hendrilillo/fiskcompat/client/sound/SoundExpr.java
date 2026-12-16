@@ -51,7 +51,7 @@ public interface SoundExpr {
                Throwable t = var8;
                synchronized (REPORTED) {
                   if (REPORTED.add(s)) {
-                     FiskCompat.LOGGER.warn("Error en una expresi\u00f3n de sonido '{}': {}", s, t.toString());
+                     FiskCompat.LOGGER.warn("Error en una expresión de sonido '{}': {}", s, t.toString());
                   }
 
                   return null;
@@ -75,7 +75,7 @@ public interface SoundExpr {
                return m;
             }
          } catch (Throwable var5) {
-            FiskCompat.LOGGER.warn("No se pudo compilar la expresi\u00f3n de sonido '{}': {}", expr, var5.toString());
+            FiskCompat.LOGGER.warn("No se pudo compilar la expresión de sonido '{}': {}", expr, var5.toString());
          }
       }
 

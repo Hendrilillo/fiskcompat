@@ -144,7 +144,7 @@ final class SableTest {
             String tents = Tentacles.tentacles(sp).stream().map(t -> t.getJabbing() + "/" + v(t.anchorPoint())).toList().toString();
             FiskCompat.LOGGER
                .info(
-                  "[autotest] {}: torre={} vel={} masa={} jugador={} vel={} cuerdas={} tiros={} tent\u00e1culos={}",
+                  "[autotest] {}: torre={} vel={} masa={} jugador={} vel={} cuerdas={} tiros={} tentáculos={}",
                   new Object[]{
                      what,
                      v(top),
@@ -268,7 +268,7 @@ final class SableTest {
             press(o.keyUse, t, 98, 1);
             press(o.keyUse, t, 102, 1);
             if (t == 108 || t == 120) {
-               ship(mc, "telara\u00f1as");
+               ship(mc, "telarañas");
             }
 
             if (t == 110) {

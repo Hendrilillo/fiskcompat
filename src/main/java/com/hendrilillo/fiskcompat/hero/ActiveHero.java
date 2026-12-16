@@ -89,6 +89,7 @@ public final class ActiveHero {
    private static void report(String what, Throwable t) {
       if (REPORTED.add(what)) {
          FiskCompat.LOGGER.error("[FiskCompat] Error en {}: {}", what, t.getMessage());
+         com.hendrilillo.fiskcompat.js.ScriptGuard.learn(what, t);
       }
    }
 

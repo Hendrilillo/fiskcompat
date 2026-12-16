@@ -36,7 +36,7 @@ final class GalleryTest {
          if (list == null) {
             String prefix = AutoTest.suits()[0].trim();
             list = HeroRegistry.all().stream().map(hx -> hx.id()).filter(idx -> idx.startsWith(prefix)).sorted().toList();
-            FiskCompat.LOGGER.info("[autotest] galer\u00eda: {} trajes", list.size());
+            FiskCompat.LOGGER.info("[autotest] galería: {} trajes", list.size());
             mc.options.hideGui = false;
             mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
             mc.player.setXRot(10.0F);
@@ -60,6 +60,10 @@ final class GalleryTest {
          int k = t % 40;
          if (i >= list.size()) {
             if (k == 0) {
+               for (String line : com.hendrilillo.fiskcompat.js.AutoFix.report()) {
+                  FiskCompat.LOGGER.info("[autotest][informe] {}", line);
+               }
+
                mc.stop();
             }
          } else {

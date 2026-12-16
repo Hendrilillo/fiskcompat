@@ -237,6 +237,10 @@ public final class AutoTestClient {
 
                   FiskCompat.LOGGER.info("[autotest] renderers: {} bien, {} mal {}", new Object[]{ok, bad, byPack});
                   FiskCompat.LOGGER.info("[autotest] heroes con error: {}", HeroRegistry.errors().size());
+
+                  for (String line : com.hendrilillo.fiskcompat.js.AutoFix.report()) {
+                     FiskCompat.LOGGER.info("[autotest][informe] {}", line);
+                  }
                }
 
                if (ticks == 8) {
@@ -572,7 +576,7 @@ public final class AutoTestClient {
                p.setGameMode(GameType.CREATIVE);
                FiskCompat.LOGGER
                   .info(
-                     "[autotest] golpe con escudo: da\u00f1ado={} vida {} -> {} da\u00f1o_escudo={} bloqueando={}",
+                     "[autotest] golpe con escudo: dañado={} vida {} -> {} daño_escudo={} bloqueando={}",
                      new Object[]{hit, before, p.getHealth(), DataStore.get(p, "fiskheroes:shield_damage"), DataStore.get(p, "fiskheroes:shield_blocking")}
                   );
                z.discard();

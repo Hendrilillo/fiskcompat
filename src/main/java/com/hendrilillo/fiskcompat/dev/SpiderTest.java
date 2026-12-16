@@ -322,11 +322,11 @@ final class SpiderTest {
 
          press(keys[3], t, 165, 2);
          if (t == 175) {
-            FiskCompat.LOGGER.info("[autotest] instant\u00e1nea: rep={} drop={}", d(mc, "sind:dyn/rep"), d(mc, "sind:dyn/drop_timer"));
+            FiskCompat.LOGGER.info("[autotest] instantánea: rep={} drop={}", d(mc, "sind:dyn/rep"), d(mc, "sind:dyn/drop_timer"));
          }
 
          if (t == 190) {
-            zombies(mc, "tras modo instant\u00e1neo");
+            zombies(mc, "tras modo instantáneo");
          }
 
          if (t == 195) {
@@ -775,7 +775,7 @@ final class SpiderTest {
 
          press(keys[0], t, 194, 3);
          if (t == 200) {
-            log(mc, "cintur\u00f3n");
+            log(mc, "cinturón");
          }
 
          press(o.keyUse, t, 202, 1);
@@ -786,7 +786,7 @@ final class SpiderTest {
                   for (Zombie z : sp.serverLevel().getEntitiesOfClass(Zombie.class, sp.getBoundingBox().inflate(10.0))) {
                      FiskCompat.LOGGER
                         .info(
-                           "[autotest] zombi: vida={} velocidad={} telara\u00f1as={}",
+                           "[autotest] zombi: vida={} velocidad={} telarañas={}",
                            new Object[]{
                               z.getHealth(),
                               z.getAttributeValue(Attributes.MOVEMENT_SPEED),
@@ -810,7 +810,7 @@ final class SpiderTest {
          if (t == 226) {
             server(mc, sp -> {
                for (Zombie z : sp.serverLevel().getEntitiesOfClass(Zombie.class, sp.getBoundingBox().inflate(10.0))) {
-                  FiskCompat.LOGGER.info("[autotest] zombi tras telara\u00f1a de impacto: vida={}", z.getHealth());
+                  FiskCompat.LOGGER.info("[autotest] zombi tras telaraña de impacto: vida={}", z.getHealth());
                }
             });
          }
@@ -832,7 +832,7 @@ final class SpiderTest {
                mc,
                sp -> FiskCompat.LOGGER
                      .info(
-                        "[autotest] c\u00e1mara lenta: tickrate={} slow={}",
+                        "[autotest] cámara lenta: tickrate={} slow={}",
                         sp.server.tickRateManager().tickrate(),
                         DataStore.get(sp, "fiskheroes:slow_motion")
                      )
@@ -844,7 +844,7 @@ final class SpiderTest {
          }
 
          if (t == 250) {
-            server(mc, sp -> FiskCompat.LOGGER.info("[autotest] sin c\u00e1mara lenta: tickrate={}", sp.server.tickRateManager().tickrate()));
+            server(mc, sp -> FiskCompat.LOGGER.info("[autotest] sin cámara lenta: tickrate={}", sp.server.tickRateManager().tickrate()));
          }
 
          if (t == 255) {

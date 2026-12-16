@@ -68,7 +68,7 @@ public final class CloudDef {
             d.readColor(o.getAsJsonObject("color"));
          }
       } catch (Exception var8) {
-         FiskCompat.LOGGER.warn("Nube de part\u00edculas {} mal escrita: {}", id, var8.toString());
+         FiskCompat.LOGGER.warn("Nube de partículas {} mal escrita: {}", id, var8.toString());
       }
 
       return d;

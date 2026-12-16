@@ -134,7 +134,7 @@ public final class ParticleEmitters {
                                              emit(mc, e, js, def, now);
                                           } catch (Throwable var16) {
                                              if (AutoTest.ENABLED) {
-                                                FiskCompat.LOGGER.error("[autotest] part\u00edculas", var16);
+                                                FiskCompat.LOGGER.error("[autotest] partículas", var16);
                                              }
                                           }
                                        }
@@ -304,7 +304,7 @@ public final class ParticleEmitters {
                default -> null;
             };
             if (o == null) {
-               Unimplemented.report("part\u00edcula " + type);
+               Unimplemented.report("partícula " + type);
                return null;
             } else {
                return new ParticleEmitters.Kind(o, false, null);
@@ -322,7 +322,7 @@ public final class ParticleEmitters {
             default -> null;
          };
          if (o == null) {
-            Unimplemented.report("part\u00edcula " + type);
+            Unimplemented.report("partícula " + type);
             return null;
          } else {
             return new ParticleEmitters.Kind(o, false, null);

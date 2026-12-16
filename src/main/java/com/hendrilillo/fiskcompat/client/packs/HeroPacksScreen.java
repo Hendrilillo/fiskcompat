@@ -64,20 +64,24 @@ public class HeroPacksScreen extends Screen {
       this.enabled.setX(this.width / 2 + 4);
       this.addRenderableWidget(this.available);
       this.addRenderableWidget(this.enabled);
-      int bw = 98;
+      int bw = 76;
       int y = this.height - 50;
+      int x0 = this.width / 2 - (bw * 4 + 12) / 2;
       this.addRenderableWidget(
-         Button.builder(Component.translatable("gui.fiskcompat.heropacks.folder"), b -> this.openFolder())
-            .bounds(this.width / 2 - bw - bw / 2 - 4, y, bw, 20)
-            .build()
+         Button.builder(Component.translatable("gui.fiskcompat.heropacks.folder"), b -> this.openFolder()).bounds(x0, y, bw, 20).build()
       );
       Button url = (Button)this.addRenderableWidget(
          Button.builder(Component.translatable("gui.fiskcompat.heropacks.url"), b -> this.minecraft.setScreen(new UrlInstallScreen(this)))
-            .bounds(this.width / 2 - bw / 2, y, bw, 20)
+            .bounds(x0 + bw + 4, y, bw, 20)
             .build()
       );
       url.active = !this.inWorld();
-      this.addRenderableWidget(Button.builder(Component.translatable("gui.done"), b -> this.onClose()).bounds(this.width / 2 + bw / 2 + 4, y, bw, 20).build());
+      this.addRenderableWidget(
+         Button.builder(Component.translatable("gui.fiskcompat.report.button"), b -> this.minecraft.setScreen(new ReportScreen(this)))
+            .bounds(x0 + (bw + 4) * 2, y, bw, 20)
+            .build()
+      );
+      this.addRenderableWidget(Button.builder(Component.translatable("gui.done"), b -> this.onClose()).bounds(x0 + (bw + 4) * 3, y, bw, 20).build());
       this.refresh();
    }
 
@@ -137,11 +141,11 @@ public class HeroPacksScreen extends Screen {
    }
 
    static String plain(String s) {
-      return colors(s).replaceAll("\u00a7.", "");
+      return colors(s).replaceAll("§.", "");
    }
 
    static String colors(String s) {
-      return s.replaceAll("&([0-9a-fk-orA-FK-OR])", "\u00a7$1");
+      return s.replaceAll("&([0-9a-fk-orA-FK-OR])", "§$1");
    }
 
    public void onFilesDrop(List<Path> files) {
@@ -336,6 +340,11 @@ public class HeroPacksScreen extends Screen {
                }
 
                tip.add(Component.translatable("gui.fiskcompat.heropacks.domain", new Object[]{this.entry.domain()}).withStyle(ChatFormatting.DARK_GRAY));
+               int fixedN = com.hendrilillo.fiskcompat.js.AutoFix.count(this.entry.domain(), true);
+               int pendingN = com.hendrilillo.fiskcompat.js.AutoFix.count(this.entry.domain(), false);
+               if (fixedN + pendingN > 0) {
+                  tip.add(Component.translatable("gui.fiskcompat.heropacks.fixes", new Object[]{fixedN, pendingN}).withStyle(pendingN > 0 ? ChatFormatting.GOLD : ChatFormatting.GREEN));
+               }
                if (!this.entry.version().isEmpty()) {
                   tip.add(Component.translatable("gui.fiskcompat.heropacks.version", new Object[]{this.entry.version()}).withStyle(ChatFormatting.DARK_GRAY));
                }

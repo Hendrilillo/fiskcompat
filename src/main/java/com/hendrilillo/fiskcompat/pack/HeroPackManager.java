@@ -56,7 +56,7 @@ public final class HeroPackManager {
       if (PACKS.stream().noneMatch(px -> px.domain().equals("fiskheroes"))) {
          FiskCompat.LOGGER
             .warn(
-               "No se ha encontrado el jar de Fisk's Superheroes en /heropacks. Muchos heropacks usan sus scripts base (fiskheroes:external/utils...) y fallar\u00e1n sin \u00e9l."
+               "No se ha encontrado el jar de Fisk's Superheroes en /heropacks. Muchos heropacks usan sus scripts base (fiskheroes:external/utils...) y fallarán sin él."
             );
       }
    }

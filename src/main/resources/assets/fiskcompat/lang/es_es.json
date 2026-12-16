@@ -54,7 +54,7 @@
   "gui.fiskcompat.heropacks.available": "Desactivados",
   "gui.fiskcompat.heropacks.enabled": "Activados",
   "gui.fiskcompat.heropacks.folder": "Abrir carpeta",
-  "gui.fiskcompat.heropacks.url": "Instalar con enlace",
+  "gui.fiskcompat.heropacks.url": "Con enlace",
   "gui.fiskcompat.heropacks.drop": "Arrastra archivos de heropacks (.zip) a esta ventana para instalarlos",
   "gui.fiskcompat.heropacks.reload_hint": "Los heropacks se recargarán al pulsar Hecho",
   "gui.fiskcompat.heropacks.in_world": "Vuelve al menú principal para cambiar los heropacks",
@@ -76,5 +76,12 @@
   "gui.fiskcompat.heropacks.url.progress": "Descargando... %s%%",
   "gui.fiskcompat.heropacks.url.not_pack": "Lo descargado no es un heropack (no tiene heropack.json)",
   "gui.fiskcompat.heropacks.url.html": "Ese enlace abre una página web, no un archivo: usa el enlace de descarga directa",
-  "gui.fiskcompat.heropacks.url.failed": "No se pudo descargar: %s"
+  "gui.fiskcompat.heropacks.url.failed": "No se pudo descargar: %s",
+  "gui.fiskcompat.report.button": "Informe",
+  "gui.fiskcompat.report.title": "Informe del autoarreglo de heropacks",
+  "gui.fiskcompat.report.hint": "Verde: arreglado solo. Naranja: todavía no funciona.",
+  "gui.fiskcompat.report.empty": "Nada que contar: todos los heropacks han cargado sin arreglos.",
+  "gui.fiskcompat.report.save": "Guardar en archivo",
+  "gui.fiskcompat.report.saved": "Guardado en %s",
+  "gui.fiskcompat.heropacks.fixes": "Arreglado solo: %s · Pendiente: %s"
 }

@@ -132,6 +132,7 @@ public class SuitLayer<T extends LivingEntity, M extends HumanoidModel<T>> exten
                      } catch (Throwable var29) {
                         if (REPORTED.add(suitId + ":" + slot)) {
                            FiskCompat.LOGGER.error("Error dibujando {} ({}): {}", new Object[]{suitId, slot, var29.toString()});
+                           com.hendrilillo.fiskcompat.js.ScriptGuard.learn(suitId + " dibujo", var29);
                         }
                      }
                   }

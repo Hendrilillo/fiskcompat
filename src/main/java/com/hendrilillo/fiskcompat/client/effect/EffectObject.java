@@ -144,7 +144,7 @@ public class EffectObject extends AbstractJSObject {
             String key = this.renderer.id() + "|" + this.type;
             if (FAILED.add(key)) {
                FiskCompat.LOGGER
-                  .warn("[FiskCompat] Efecto {} de {} fall\u00f3 al dibujarse (se salta): {}", new Object[]{this.type, this.renderer.id(), var7.toString()});
+                  .warn("[FiskCompat] Efecto {} de {} falló al dibujarse (se salta): {}", new Object[]{this.type, this.renderer.id(), var7.toString()});
             }
          } finally {
             ctx.poseStack.popPose();

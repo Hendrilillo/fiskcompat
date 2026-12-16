@@ -105,7 +105,7 @@ public final class HeroPack implements Closeable {
 
    public String displayName() {
       String n = this.info.has("name") ? this.info.get("name").getAsString() : this.domain;
-      return n.replaceAll("\u00a7.", "");
+      return n.replaceAll("§.", "");
    }
 
    private Path resolve(String rel) {

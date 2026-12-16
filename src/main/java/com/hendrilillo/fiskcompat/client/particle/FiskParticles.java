@@ -82,7 +82,7 @@ public final class FiskParticles {
                sheet.close();
             }
          } catch (Exception var3) {
-            FiskCompat.LOGGER.warn("No se pudieron preparar las texturas de part\u00edculas de Fisk: {}", var3.toString());
+            FiskCompat.LOGGER.warn("No se pudieron preparar las texturas de partículas de Fisk: {}", var3.toString());
          }
       }
    }

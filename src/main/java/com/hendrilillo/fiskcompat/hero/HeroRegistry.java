@@ -33,7 +33,7 @@ public final class HeroRegistry {
       }
 
       FiskCompat.LOGGER
-         .info("FiskCompat: {} h\u00e9roes cargados, {} con errores ({} ms)", new Object[]{HEROES.size(), ERRORS.size(), System.currentTimeMillis() - t});
+         .info("FiskCompat: {} héroes cargados, {} con errores ({} ms)", new Object[]{HEROES.size(), ERRORS.size(), System.currentTimeMillis() - t});
    }
 
    private static void load(String id) {
@@ -50,7 +50,9 @@ public final class HeroRegistry {
 
                String msg = var7.getMessage() != null ? var7.getMessage() : var7.toString();
                ERRORS.put(id, msg);
-               FiskCompat.LOGGER.warn("El h\u00e9roe {} fall\u00f3 a medias al cargar ({}); se usa lo que lleg\u00f3 a cargar", id, msg);
+               FiskCompat.LOGGER.warn("El héroe {} falló a medias al cargar ({}); se usa lo que llegó a cargar", id, msg);
+               com.hendrilillo.fiskcompat.js.AutoFix.note(com.hendrilillo.fiskcompat.js.AutoFix.Kind.PARTIAL_LOAD, id + ": " + msg.split("\n")[0], com.hendrilillo.fiskcompat.js.AutoFix.packOf(id));
+               com.hendrilillo.fiskcompat.js.ScriptGuard.learn(id + " init", var7);
             }
 
             hero.setScript(global);
@@ -58,11 +60,13 @@ public final class HeroRegistry {
             return;
          }
 
-         throw new IllegalStateException("el script no tiene funci\u00f3n init(hero)");
+         throw new IllegalStateException("el script no tiene función init(hero)");
       } catch (Throwable var8) {
          String msg = var8.getMessage() != null ? var8.getMessage() : var8.toString();
          ERRORS.put(id, msg);
-         FiskCompat.LOGGER.error("Error cargando el h\u00e9roe {}: {}", id, msg);
+         FiskCompat.LOGGER.error("Error cargando el héroe {}: {}", id, msg);
+         com.hendrilillo.fiskcompat.js.AutoFix.note(com.hendrilillo.fiskcompat.js.AutoFix.Kind.LOAD_FAILED, "traje " + id + ": " + msg.split("\n")[0], com.hendrilillo.fiskcompat.js.AutoFix.packOf(id));
+         com.hendrilillo.fiskcompat.js.ScriptGuard.learn(id + " carga", var8);
       }
    }
 

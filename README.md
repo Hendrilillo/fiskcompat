@@ -88,6 +88,16 @@ El mod intenta que los heropacks funcionen aunque tengan errores, sin tocar sus 
 - **Efectos que fallan al dibujarse**: se salta ese efecto y el resto del traje se dibuja.
 - **Objetos de Fisk que el mod no tiene** pero que un heropack pide: se crean solos al arrancar, con el nombre y la textura del jar de Fisk.
 
+### Autoarreglo de funciones que el mod no tiene
+
+Si un heropack usa funciones que este mod todavía no tiene, el traje ya no se rompe:
+
+- Al cargar cada script, el mod busca las llamadas a funciones que no conoce y las **protege**: si la función no existe, devuelve un valor vacío y el resto del script sigue funcionando (antes se cortaba todo lo que venía detrás).
+- **Aprende de los errores**: si jugando salta un error de "función que no existe" que no había previsto, lo apunta en `config/fiskcompat-autofix.json` y desde la siguiente carga de heropacks (o al reiniciar) también lo protege.
+- En la pantalla **Heropacks** hay un botón **Informe** que enseña, por heropack, qué se ha arreglado solo (en verde) y qué sigue sin funcionar (en naranja). Se puede guardar en `fiskcompat-informe.txt`.
+
+Lo que no puede hacer es inventarse una habilidad que el mod no tiene programada: el traje carga y funciona, pero esa función concreta no hace nada.
+
 ## Compatibilidad con Sable (opcional)
 
 Con [Sable](https://modrinth.com/mod/sable) instalado, las telarañas, los tentáculos, la pistola gancho, los rayos, las balas, el escudo y los proyectiles funcionan sobre sus barcos (se pegan, los siguen y los empujan). Sin Sable el mod funciona igual.

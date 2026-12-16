@@ -261,7 +261,7 @@ public class SuitFabricatorScreen extends AbstractContainerScreen<SuitFabricator
             List<Component> list = new ArrayList<>();
 
             for (FabRegistry.Entry e : recipe.items()) {
-               list.add(Component.literal("\u00a7e" + e.count() + "\u00a77x \u00a7r").append(e.ref().display(1).getHoverName()));
+               list.add(Component.literal("§e" + e.count() + "§7x §r").append(e.ref().display(1).getHoverName()));
             }
 
             g.renderComponentTooltip(this.font, list, mouseX, mouseY);

@@ -295,7 +295,7 @@ public final class HeroDefinition {
    }
 
    public String plainName() {
-      return this.name().replaceAll("\u00a7.", "");
+      return this.name().replaceAll("§.", "");
    }
 
    public int tier() {

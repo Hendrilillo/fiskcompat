@@ -85,11 +85,11 @@ public class SuitItem extends ArmorItem {
          if (alt != null) {
             String altName = ModItems.alts(hero.id()).get(alt);
             if (altName != null) {
-               name = name + " \u00a7r(" + PackLang.get(altName) + "\u00a7r)";
+               name = name + " §r(" + PackLang.get(altName) + "§r)";
             }
          }
 
-         return Component.literal(name + "\u00a7r " + hero.pieceDisplayName(this.pieceIndex()));
+         return Component.literal(name + "§r " + hero.pieceDisplayName(this.pieceIndex()));
       }
    }
 
@@ -100,12 +100,12 @@ public class SuitItem extends ArmorItem {
    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
       String id = heroId(stack);
       if (id != null) {
-         tooltip.add(Component.literal("\u00a78" + id));
+         tooltip.add(Component.literal("§8" + id));
       }
 
       HeroDefinition hero = hero(stack);
       if (hero == null && id != null) {
-         tooltip.add(Component.literal("\u00a7cH\u00e9roe no cargado"));
+         tooltip.add(Component.literal("§cHéroe no cargado"));
       }
 
       if (hero != null) {

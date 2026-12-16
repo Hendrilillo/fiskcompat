@@ -58,7 +58,7 @@ public final class SoundPacks {
                try {
                   repos.add(new SoundPacks.Repo(pack.domain(), d.get("repository").getAsString(), (int)d.get("version").getAsDouble()));
                } catch (Exception var8) {
-                  FiskCompat.LOGGER.warn("heropack.json de {}: 'sounds.download' no v\u00e1lido", pack.domain());
+                  FiskCompat.LOGGER.warn("heropack.json de {}: 'sounds.download' no válido", pack.domain());
                }
             }
 
@@ -151,7 +151,7 @@ public final class SoundPacks {
       try {
          ready.get(120L, TimeUnit.SECONDS);
       } catch (Exception var1) {
-         FiskCompat.LOGGER.warn("Los sonidos de los heropacks a\u00fan no est\u00e1n listos: {}", var1.toString());
+         FiskCompat.LOGGER.warn("Los sonidos de los heropacks aún no están listos: {}", var1.toString());
       }
    }
 
@@ -219,7 +219,7 @@ public final class SoundPacks {
 
          return root.toString().getBytes(StandardCharsets.UTF_8);
       } catch (Exception var12) {
-         FiskCompat.LOGGER.error("sounds.json de {} no v\u00e1lido: {}", namespace, var12.toString());
+         FiskCompat.LOGGER.error("sounds.json de {} no válido: {}", namespace, var12.toString());
          return text.getBytes(StandardCharsets.UTF_8);
       }
    }

@@ -99,7 +99,7 @@ final class BeltTest {
             }
 
             if (s == 30) {
-               log("errores del int\u00e9rprete: {}", FiskVM.reported());
+               log("errores del intérprete: {}", FiskVM.reported());
                mc.stop();
             }
          } else {

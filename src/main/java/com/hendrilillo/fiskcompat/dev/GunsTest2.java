@@ -143,7 +143,7 @@ final class GunsTest2 {
 
          if (t == 70) {
             mc.options.keyUse.setDown(false);
-            log("pos despu\u00e9s: {}", mc.player.position());
+            log("pos después: {}", mc.player.position());
             server(
                mc,
                sp -> log(
@@ -159,7 +159,7 @@ final class GunsTest2 {
 
          if (t == 75) {
             mc.options.keyAttack.setDown(false);
-            log("errores del int\u00e9rprete: {}", FiskVM.reported());
+            log("errores del intérprete: {}", FiskVM.reported());
             mc.stop();
          }
       }

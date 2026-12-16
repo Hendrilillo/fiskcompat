@@ -52,7 +52,7 @@ public final class ParticleEmitterDef {
             }
          } catch (Exception var4) {
             if (REPORTED.add(id)) {
-               FiskCompat.LOGGER.warn("Emisor de part\u00edculas {} no v\u00e1lido: {}", id, var4.toString());
+               FiskCompat.LOGGER.warn("Emisor de partículas {} no válido: {}", id, var4.toString());
             }
          }
 
@@ -74,7 +74,7 @@ public final class ParticleEmitterDef {
                .getResource(rl.withPath("models/particles/emitters/" + rl.getPath() + ".json"));
             if (res.isEmpty()) {
                if (REPORTED.add(id)) {
-                  FiskCompat.LOGGER.warn("No existe el emisor de part\u00edculas {}", id);
+                  FiskCompat.LOGGER.warn("No existe el emisor de partículas {}", id);
                }
 
                return null;
@@ -125,7 +125,7 @@ public final class ParticleEmitterDef {
             return m;
          }
       } catch (Throwable var3) {
-         FiskCompat.LOGGER.warn("No se pudo compilar la condici\u00f3n de part\u00edculas '{}': {}", expr, var3.toString());
+         FiskCompat.LOGGER.warn("No se pudo compilar la condición de partículas '{}': {}", expr, var3.toString());
       }
 
       return null;
@@ -160,7 +160,7 @@ public final class ParticleEmitterDef {
       Emitter(JsonObject o) throws Exception {
          this.type = o.has("type") ? o.get("type").getAsString() : null;
          if (this.type == null) {
-            throw new Exception("part\u00edcula sin tipo");
+            throw new Exception("partícula sin tipo");
          } else {
             this.anchor = o.has("anchor") && o.get("anchor").isJsonPrimitive() ? o.get("anchor").getAsString() : null;
             this.maxDistance = o.has("maxDistance") ? o.get("maxDistance").getAsDouble() : 64.0;
@@ -226,7 +226,7 @@ public final class ParticleEmitterDef {
                         return var10000;
                      } catch (Throwable var7) {
                         if (ParticleEmitterDef.REPORTED.add(s)) {
-                           FiskCompat.LOGGER.warn("Error en la condici\u00f3n de part\u00edculas '{}': {}", s, var7.toString());
+                           FiskCompat.LOGGER.warn("Error en la condición de partículas '{}': {}", s, var7.toString());
                         }
 
                         return false;

@@ -131,7 +131,7 @@ final class GunsTest {
             ActiveHero h = ActiveHero.of(mc.player);
             JSEntity js = JSEntity.of(mc.player);
             log(
-               "h\u00e9roe={} teclas1={} teclas-1={} isGun={}",
+               "héroe={} teclas1={} teclas-1={} isGun={}",
                h == null ? null : h.suitId,
                h == null ? null : h.keysInSlot(js, 1),
                h == null ? null : h.keysInSlot(js, -1),
@@ -201,7 +201,7 @@ final class GunsTest {
          }
 
          if (t == 96) {
-            log("munici\u00f3n: {}", ammo(mc));
+            log("munición: {}", ammo(mc));
          }
 
          if (t == 97) {
@@ -252,7 +252,7 @@ final class GunsTest {
          }
 
          if (t == 165) {
-            log("beretta tras r\u00e1faga: {}", ammo(mc));
+            log("beretta tras ráfaga: {}", ammo(mc));
          }
 
          if (t == 170) {
@@ -379,7 +379,7 @@ final class GunsTest {
             }
 
             log("balas en el inventario: {}", bullets);
-            log("errores del int\u00e9rprete: {}", FiskVM.reported());
+            log("errores del intérprete: {}", FiskVM.reported());
             mc.stop();
          }
       }

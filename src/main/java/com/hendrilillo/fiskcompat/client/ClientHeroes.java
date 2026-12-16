@@ -34,6 +34,8 @@ public final class ClientHeroes {
             return Optional.of(HeroRendererScript.load(toLoad));
          } catch (Throwable var4) {
             FiskCompat.LOGGER.error("Error cargando el renderer de {}: {}", id, var4.getMessage());
+            com.hendrilillo.fiskcompat.js.AutoFix.note(com.hendrilillo.fiskcompat.js.AutoFix.Kind.LOAD_FAILED, "aspecto de " + id + ": " + String.valueOf(var4.getMessage()).split("\n")[0], com.hendrilillo.fiskcompat.js.AutoFix.packOf(id));
+            com.hendrilillo.fiskcompat.js.ScriptGuard.learn(id + " aspecto", var4);
             return Optional.empty();
          }
       }).orElse(null);

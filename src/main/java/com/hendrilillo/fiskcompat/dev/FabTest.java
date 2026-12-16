@@ -435,7 +435,7 @@ final class FabTest {
                         Arrays.toString(be.missing(FabRegistry.recipe(be.result().id())))
                      );
                      be.setItem(3, new ItemStack(Items.COAL, 6));
-                     log("con carb\u00f3n: puede={}", be.canPrint());
+                     log("con carbón: puede={}", be.canPrint());
                      p.openMenu(be, buf -> buf.writeBlockPos(be.getBlockPos()));
                   }
                }

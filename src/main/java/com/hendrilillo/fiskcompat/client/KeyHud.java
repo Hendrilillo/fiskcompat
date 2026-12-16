@@ -60,7 +60,7 @@ public final class KeyHud {
                   HeroDefinition.KeyBind kb = hero.def.keyBinds().get(keys.get(0));
                   String name = kb.name().startsWith("key.") ? PackLang.get(kb.name()) : kb.name();
                   String bind = ClientKeys.ABILITIES[slot - 1].getTranslatedKeyMessage().getString();
-                  String line = "\u00a7e" + bind + "\u00a77 - \u00a7r" + name;
+                  String line = "§e" + bind + "§7 - §r" + name;
                   int w = mc.font.width(line);
                   g.fill(18, 18 + y, 18 + w + 4, 18 + y + 9 + 2, 1291845632);
                   g.drawString(mc.font, line, 20, 20 + y, 16777215, false);
@@ -77,7 +77,7 @@ public final class KeyHud {
                   name = info.type().substring(info.type().indexOf(58) + 1);
                }
 
-               String line = "\u00a7b" + name + " \u00a77(" + info.uses() + "/" + info.maxUses() + ")";
+               String line = "§b" + name + " §7(" + info.uses() + "/" + info.maxUses() + ")";
                int w = mc.font.width(line);
                y += 4;
                g.fill(18, 18 + y, 18 + w + 4, 18 + y + 9 + 4, 1291845632);
@@ -187,7 +187,7 @@ public final class KeyHud {
                g.pose().translate(tx, ty, 0.0F);
                g.pose().scale(0.75F, 0.75F, 1.0F);
                g.drawCenteredString(mc.font, name, 0, -10, ta << 24 | 16777215);
-               String uses = (info.uses() == 0 ? "\u00a7c" : "\u00a77") + info.uses() + "/" + info.maxUses();
+               String uses = (info.uses() == 0 ? "§c" : "§7") + info.uses() + "/" + info.maxUses();
                g.drawCenteredString(mc.font, uses, 0, 1, ta << 24 | 16777215);
                if (info.cooldown() > 0.0F) {
                   g.fill(-18, 12, 18, 14, ta / 2 << 24);

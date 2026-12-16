@@ -391,7 +391,7 @@ public final class FiskVM {
                case 169:
                case 196:
                default:
-                  throw new IllegalStateException("instrucci\u00f3n no soportada " + op);
+                  throw new IllegalStateException("instrucción no soportada " + op);
                case 21:
                case 22:
                case 23:

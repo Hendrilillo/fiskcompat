@@ -204,7 +204,7 @@ public final class FskScript {
                   }
                }
 
-               throw new IllegalStateException("Sentencia no v\u00e1lida: " + this.s);
+               throw new IllegalStateException("Sentencia no válida: " + this.s);
             }
          }
       }
@@ -399,7 +399,7 @@ public final class FskScript {
                double d = Double.parseDouble(this.s.substring(start, this.i));
                return v -> d;
             } else if (!Character.isLetter(c) && c != '_') {
-               throw new IllegalStateException("S\u00edmbolo inesperado '" + c + "' en: " + this.s);
+               throw new IllegalStateException("Símbolo inesperado '" + c + "' en: " + this.s);
             } else {
                int start = this.i;
 

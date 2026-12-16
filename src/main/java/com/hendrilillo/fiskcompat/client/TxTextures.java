@@ -115,7 +115,7 @@ public final class TxTextures {
                return Optional.of(tx);
             }
          } catch (Exception var15) {
-            FiskCompat.LOGGER.error("Error leyendo la textura din\u00e1mica {}: {}", fiskPath, var15.toString());
+            FiskCompat.LOGGER.error("Error leyendo la textura dinámica {}: {}", fiskPath, var15.toString());
             return Optional.empty();
          }
       }

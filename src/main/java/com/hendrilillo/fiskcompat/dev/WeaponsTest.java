@@ -198,7 +198,7 @@ final class WeaponsTest {
 
          if (t == base + 120) {
             server(mc, sp -> log("escudo de vuelta en la mano: {}", sp.getMainHandItem().getItem() == FiskContent.CAPTAIN_AMERICAS_SHIELD.get()));
-            log("errores del int\u00e9rprete: {}", FiskVM.reported());
+            log("errores del intérprete: {}", FiskVM.reported());
          }
 
          if (t == base + 125) {

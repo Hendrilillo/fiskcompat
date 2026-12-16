@@ -68,10 +68,12 @@ public final class HeroRendererScript {
 
          FiskCompat.LOGGER
             .warn(
-               "El renderer de {} fall\u00f3 a medias al cargar ({}); se usa lo que lleg\u00f3 a cargar",
+               "El renderer de {} falló a medias al cargar ({}); se usa lo que llegó a cargar",
                heroId,
                var5.getMessage() != null ? var5.getMessage() : var5.toString()
             );
+         com.hendrilillo.fiskcompat.js.AutoFix.note(com.hendrilillo.fiskcompat.js.AutoFix.Kind.PARTIAL_LOAD, "aspecto de " + heroId + ": " + String.valueOf(var5.getMessage()).split("\n")[0], com.hendrilillo.fiskcompat.js.AutoFix.packOf(heroId));
+         com.hendrilillo.fiskcompat.js.ScriptGuard.learn(heroId + " aspecto", var5);
       }
 
       return r;

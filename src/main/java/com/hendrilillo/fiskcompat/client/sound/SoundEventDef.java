@@ -62,7 +62,7 @@ public final class SoundEventDef {
             }
          } catch (Exception var4) {
             if (REPORTED.add(id)) {
-               FiskCompat.LOGGER.warn("Evento de sonido {} no v\u00e1lido: {}", id, var4.getMessage());
+               FiskCompat.LOGGER.warn("Evento de sonido {} no válido: {}", id, var4.getMessage());
             }
 
             def = null;
@@ -312,7 +312,7 @@ public final class SoundEventDef {
          }
 
          if (o == null) {
-            throw new Exception("no existe la funci\u00f3n " + path);
+            throw new Exception("no existe la función " + path);
          } else {
             FUNCS.put(path, o);
             return o;

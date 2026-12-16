@@ -49,7 +49,7 @@ final class PacksTest {
                mc.setScreen(new HeroPacksScreen(mc.screen));
             }
 
-            if (t == 50) {
+if (t == 50) {
                AutoTestClient.shot(mc, "packs_screen.png");
             }
 
@@ -123,6 +123,14 @@ final class PacksTest {
 
             if (t == 190) {
                FiskCompat.LOGGER.info("[autotest] packs: al final knights={} trajes", count("knights"));
+               mc.setScreen(new com.hendrilillo.fiskcompat.client.packs.ReportScreen(mc.screen));
+            }
+
+            if (t == 215) {
+               AutoTestClient.shot(mc, "packs_report.png");
+            }
+
+            if (t == 225) {
                mc.stop();
             }
          }

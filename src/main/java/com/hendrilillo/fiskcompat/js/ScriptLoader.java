@@ -74,6 +74,7 @@ public final class ScriptLoader {
    public ScriptObjectMirror load(String id, BiConsumer<ScriptObjectMirror, ScriptLoader> globals) throws ScriptException {
       ScriptObjectMirror global = ScriptEngines.newGlobal();
       global.put("$SUIT_NAME", id);
+      global.put("__fcx", new ScriptGuard.Bridge(id));
       globals.accept(global, this);
       global.put("implement", new JsFunction("implement", args -> this.implement(String.valueOf(args[0]), globals)));
       global.put("extend", new JsFunction("extend", args -> null));

@@ -13,7 +13,8 @@ public final class Unimplemented {
 
    public static void report(String what) {
       if (SEEN.merge(what, 1, Integer::sum) == 1) {
-         FiskCompat.LOGGER.debug("[FiskCompat] Sin implementar todav\u00eda: {}", what);
+         FiskCompat.LOGGER.debug("[FiskCompat] Sin implementar todavía: {}", what);
+         AutoFix.note(AutoFix.Kind.UNIMPLEMENTED, what, AutoFix.GENERAL);
       }
    }
 

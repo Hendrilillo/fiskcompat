@@ -43,6 +43,8 @@ public class FiskCompat {
    }
 
    public static void reloadHeroPacks() {
+      com.hendrilillo.fiskcompat.js.AutoFix.clear();
+      com.hendrilillo.fiskcompat.js.ScriptGuard.reset();
       HeroPackManager.load(FMLPaths.GAMEDIR.get());
       DataVars.load();
       PackLang.clear();

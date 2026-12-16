@@ -102,7 +102,7 @@ public class SuitDriveItem extends Item {
 
          for (int i = 0; i < heroes.size(); i++) {
             String name = PackLang.get(heroes.get(i).name());
-            tooltip.add(Component.literal(i == sel ? "> \u00a7e" + name : "  " + name));
+            tooltip.add(Component.literal(i == sel ? "> §e" + name : "  " + name));
          }
       }
    }

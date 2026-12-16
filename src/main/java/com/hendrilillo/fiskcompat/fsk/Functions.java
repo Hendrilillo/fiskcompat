@@ -139,7 +139,7 @@ final class Functions {
 
          return r;
       };
-         default -> throw new IllegalStateException("Funci\u00f3n desconocida: " + name);
+         default -> throw new IllegalStateException("Función desconocida: " + name);
       };
    }
 }

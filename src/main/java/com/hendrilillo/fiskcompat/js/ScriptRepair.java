@@ -16,7 +16,7 @@ public final class ScriptRepair {
 
    public static Object eval(String src, String fileName, ScriptObjectMirror global) throws ScriptException {
       try {
-         return ScriptEngines.eval(src, fileName, global);
+         return ScriptEngines.eval(ScriptGuard.apply(src, fileName, global), fileName, global);
       } catch (ScriptException var9) {
          if (!isSyntaxError(src)) {
             throw var9;
@@ -30,8 +30,9 @@ public final class ScriptRepair {
             for (int i = 0; i < 40; i++) {
                ScriptException err = syntaxError(fixed);
                if (err == null) {
-                  Object r = ScriptEngines.eval(fixed, fileName, global);
-                  FiskCompat.LOGGER.info("[FiskCompat] {} arreglado autom\u00e1ticamente ({})", fileName, String.join(", ", applied));
+                  Object r = ScriptEngines.eval(ScriptGuard.apply(fixed, fileName, global), fileName, global);
+                  FiskCompat.LOGGER.info("[FiskCompat] {} arreglado automáticamente ({})", fileName, String.join(", ", applied));
+                  AutoFix.note(AutoFix.Kind.SYNTAX_FIXED, fileName + ": " + String.join(", ", applied), AutoFix.current(fileName));
                   return r;
                }
 
@@ -39,7 +40,7 @@ public final class ScriptRepair {
                if (next == null || next.equals(fixed)) {
                   FiskCompat.LOGGER.debug("[FiskCompat] No se pudo arreglar {} ({}): {}", new Object[]{fileName, applied, err.getMessage()});
                   if (AutoTest.ENABLED) {
-                     FiskCompat.LOGGER.info("[autotest] reparaci\u00f3n de {} parada en: {} tras {}", new Object[]{fileName, err.getMessage(), applied});
+                     FiskCompat.LOGGER.info("[autotest] reparación de {} parada en: {} tras {}", new Object[]{fileName, err.getMessage(), applied});
                   }
                   break;
                }
@@ -138,22 +139,22 @@ public final class ScriptRepair {
             int prev = prevCode(src, pos - 1);
             if (c != ',' || prev >= 0 && ",;{(".indexOf(src.charAt(prev)) < 0) {
                if ((c == ')' || c == ']') && prev >= 0 && src.charAt(prev) == ',') {
-                  applied.add("coma final (l\u00ednea " + e.getLineNumber() + ")");
+                  applied.add("coma final (línea " + e.getLineNumber() + ")");
                   return src.substring(0, prev) + " " + src.substring(prev + 1);
                } else if (c == ';' && prev >= 0 && src.charAt(prev) == ',') {
-                  applied.add("coma antes de ; (l\u00ednea " + e.getLineNumber() + ")");
+                  applied.add("coma antes de ; (línea " + e.getLineNumber() + ")");
                   return src.substring(0, prev) + " " + src.substring(prev + 1);
                } else if (c == ';' && prev >= 0 && "{[(".indexOf(src.charAt(prev)) >= 0) {
-                  applied.add("punto y coma de m\u00e1s (l\u00ednea " + e.getLineNumber() + ")");
+                  applied.add("punto y coma de más (línea " + e.getLineNumber() + ")");
                   return src.substring(0, pos) + " " + src.substring(pos + 1);
                } else if (c == '}' && msg.contains("Expected") && nextCode(src, pos + 1) < 0) {
-                  applied.add("llave de m\u00e1s al final");
+                  applied.add("llave de más al final");
                   return src.substring(0, pos) + " " + src.substring(pos + 1);
                } else {
                   return null;
                }
             } else {
-               applied.add("coma de m\u00e1s (l\u00ednea " + e.getLineNumber() + ")");
+               applied.add("coma de más (línea " + e.getLineNumber() + ")");
                return src.substring(0, pos) + " " + src.substring(pos + 1);
             }
          } else {

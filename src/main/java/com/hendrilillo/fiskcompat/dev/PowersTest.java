@@ -99,7 +99,7 @@ final class PowersTest {
          }
 
          if (t == 1) {
-            log("h\u00e9roe {} modificadores {}", suit, h == null ? null : h.modifiers.stream().map(m -> m.type).toList());
+            log("héroe {} modificadores {}", suit, h == null ? null : h.modifiers.stream().map(m -> m.type).toList());
             mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
             mc.options.hideGui = false;
             server(mc, sp -> {
@@ -487,7 +487,7 @@ final class PowersTest {
 
       press(keys[2], t, 135, 2);
       if (t == 150) {
-         log("s\u00f3lido otra vez: intangible={} pos={}", d(mc, "fiskheroes:intangible"), pos(mc));
+         log("sólido otra vez: intangible={} pos={}", d(mc, "fiskheroes:intangible"), pos(mc));
       }
 
       if (t == 155) {
@@ -587,7 +587,7 @@ final class PowersTest {
       }
 
       if (t >= 12 && t <= 36 && t % 6 == 0) {
-         log("cargando fr\u00edo: charging={} carga={}", d(mc, "fiskheroes:cryo_charging"), d(mc, "fiskheroes:cryo_charge"));
+         log("cargando frío: charging={} carga={}", d(mc, "fiskheroes:cryo_charging"), d(mc, "fiskheroes:cryo_charge"));
       }
 
       if (t == 36) {
@@ -601,7 +601,7 @@ final class PowersTest {
       }
 
       if (t == 42) {
-         targetLog(mc, "car\u00e1mbanos disparados");
+         targetLog(mc, "carámbanos disparados");
       }
 
       if (t == 43) {
@@ -609,7 +609,7 @@ final class PowersTest {
       }
 
       if (t == 50) {
-         targetLog(mc, "tras los car\u00e1mbanos");
+         targetLog(mc, "tras los carámbanos");
       }
 
       if (t == 51) {
@@ -781,7 +781,7 @@ final class PowersTest {
 
       press(keys[0], t, 10, 2);
       if (t == 15) {
-         log("modo pu\u00f1etazo={}", d(mc, "fiskheroes:punchmode"));
+         log("modo puñetazo={}", d(mc, "fiskheroes:punchmode"));
          mc.options.keyShift.setDown(true);
       }
 
@@ -799,7 +799,7 @@ final class PowersTest {
       }
 
       if (t == 70) {
-         targetLog(mc, "tras el pu\u00f1etazo");
+         targetLog(mc, "tras el puñetazo");
          log("cargado tras golpear={}", d(mc, "fiskheroes:punch_charged"));
       }
 
@@ -899,7 +899,7 @@ final class PowersTest {
             sp -> {
                List<CactusEntity> list = sp.level().getEntitiesOfClass(CactusEntity.class, sp.getBoundingBox().inflate(20.0));
                log(
-                  "cactus reclutados: {} tama\u00f1o={} bloque={}",
+                  "cactus reclutados: {} tamaño={} bloque={}",
                   list.size(),
                   list.isEmpty() ? 0 : list.get(0).cactusSize(),
                   sp.level().getBlockState(new BlockPos(0, y0(), 5)).getBlock()
@@ -1000,7 +1000,7 @@ final class PowersTest {
       }
 
       if (t == 95) {
-         targetLog(mc, "tras el rayo de energ\u00eda");
+         targetLog(mc, "tras el rayo de energía");
       }
 
       if (t == 96) {
@@ -1025,7 +1025,7 @@ final class PowersTest {
       }
 
       if (t == 30) {
-         log("cargando energ\u00eda: charging={} carga={}", d(mc, "fiskheroes:energy_charging"), d(mc, "fiskheroes:energy_charge"));
+         log("cargando energía: charging={} carga={}", d(mc, "fiskheroes:energy_charging"), d(mc, "fiskheroes:energy_charge"));
       }
 
       if (t == 31) {
@@ -1213,7 +1213,7 @@ final class PowersTest {
       }
 
       if (t == 45) {
-         zombieLog(mc, "m\u00e1s lejos");
+         zombieLog(mc, "más lejos");
       }
 
       if (t == 46) {
@@ -1253,7 +1253,7 @@ final class PowersTest {
             sp.removeEffect(MobEffects.DAMAGE_RESISTANCE);
             List<Zombie> z = sp.level().getEntitiesOfClass(Zombie.class, sp.getBoundingBox().inflate(40.0));
             boolean hit = !z.isEmpty() && sp.hurt(sp.damageSources().mobAttack((LivingEntity)z.get(0)), 4.0F);
-            log("golpe de zombi en forma de sombra: da\u00f1o={} vida={}", hit, sp.getHealth());
+            log("golpe de zombi en forma de sombra: daño={} vida={}", hit, sp.getHealth());
          });
       }
 
@@ -1268,7 +1268,7 @@ final class PowersTest {
       }
 
       if (t == 60) {
-         log("cargando c\u00fapula: lightsout={} timer={}", d(mc, "fiskheroes:lightsout"), d(mc, "fiskheroes:lightsout_timer"));
+         log("cargando cúpula: lightsout={} timer={}", d(mc, "fiskheroes:lightsout"), d(mc, "fiskheroes:lightsout_timer"));
       }
 
       if (t == 90) {
@@ -1279,7 +1279,7 @@ final class PowersTest {
          server(
             mc,
             sp -> log(
-                  "c\u00fapula: id={} entidades={}",
+                  "cúpula: id={} entidades={}",
                   DataStore.get(sp, "fiskheroes:lightsout_id"),
                   sp.level().getEntitiesOfClass(ShadowDomeEntity.class, sp.getBoundingBox().inflate(40.0)).size()
                )
@@ -1348,7 +1348,7 @@ final class PowersTest {
 
       if (t == 62) {
          int[] c = TrailFx.debugCounts(mc.player);
-         log("tama\u00f1o={} chispas={}", d(mc, "fiskheroes:size_state"), c[1]);
+         log("tamaño={} chispas={}", d(mc, "fiskheroes:size_state"), c[1]);
          AutoTestClient.shot(mc, "fiskcompat_anti_monitor_flicker.png");
       }
 
@@ -1391,7 +1391,7 @@ final class PowersTest {
       }
 
       if (t == at + 2) {
-         log("men\u00fa: {}", mc.screen == null ? null : mc.screen.getClass().getSimpleName());
+         log("menú: {}", mc.screen == null ? null : mc.screen.getClass().getSimpleName());
          log("elegido {}: {}", index, SpellClient.testChoose(index));
       }
 
@@ -1404,7 +1404,7 @@ final class PowersTest {
          }
 
          if (k == 1) {
-            log("fracci\u00f3n={}", d(mc, "fiskheroes:spell_fraction"));
+            log("fracción={}", d(mc, "fiskheroes:spell_fraction"));
          }
       }
    }
@@ -1420,13 +1420,13 @@ final class PowersTest {
       if (t == 29) {
          face(mc, 30.0F);
          List<SpellWhipEntity> ws = mc.level.getEntitiesOfClass(SpellWhipEntity.class, mc.player.getBoundingBox().inflate(30.0));
-         log("cliente: l\u00e1tigos={} enganchado={} caster={}", ws.size(), ws.isEmpty() ? null : ws.get(0).hooked(), ws.isEmpty() ? null : ws.get(0).caster());
+         log("cliente: látigos={} enganchado={} caster={}", ws.size(), ws.isEmpty() ? null : ws.get(0).hooked(), ws.isEmpty() ? null : ws.get(0).caster());
       }
 
       if (t == 30) {
          AutoTestClient.shot(mc, "fiskcompat_strange_whip.png");
-         server(mc, sp -> log("l\u00e1tigos={}", sp.level().getEntitiesOfClass(SpellWhipEntity.class, sp.getBoundingBox().inflate(30.0)).size()));
-         zombieLog(mc, "l\u00e1tigo");
+         server(mc, sp -> log("látigos={}", sp.level().getEntitiesOfClass(SpellWhipEntity.class, sp.getBoundingBox().inflate(30.0)).size()));
+         zombieLog(mc, "látigo");
       }
 
       if (t == 34) {
@@ -1434,7 +1434,7 @@ final class PowersTest {
       }
 
       if (t == 45) {
-         zombieLog(mc, "tir\u00f3n del l\u00e1tigo");
+         zombieLog(mc, "tirón del látigo");
       }
 
       if (t == 50) {
@@ -1447,7 +1447,7 @@ final class PowersTest {
       }
 
       if (t == 70) {
-         zombieLog(mc, "atmosf\u00e9rico");
+         zombieLog(mc, "atmosférico");
       }
 
       if (t == 75) {

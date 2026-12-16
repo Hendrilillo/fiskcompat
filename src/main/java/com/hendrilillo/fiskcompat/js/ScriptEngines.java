@@ -30,6 +30,12 @@ public final class ScriptEngines {
       } catch (Exception var2) {
       }
 
+      try {
+         g.eval(ScriptGuard.HELPERS);
+         g.put("__fcx", new ScriptGuard.Bridge(null));
+      } catch (Exception var3) {
+      }
+
       return g;
    }
 

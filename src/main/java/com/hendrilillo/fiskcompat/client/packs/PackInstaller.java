@@ -47,7 +47,7 @@ public final class PackInstaller {
 
       scanDir(deselectedDir(), false, out);
       out.sort(
-         Comparator.<PackInstaller.Entry, Boolean>comparing(e -> !e.isBase()).thenComparing(e -> e.name().replaceAll("\u00a7.", "").toLowerCase(Locale.ROOT))
+         Comparator.<PackInstaller.Entry, Boolean>comparing(e -> !e.isBase()).thenComparing(e -> e.name().replaceAll("§.", "").toLowerCase(Locale.ROOT))
       );
       return out;
    }

@@ -54,7 +54,7 @@
   "gui.fiskcompat.heropacks.available": "Disabled",
   "gui.fiskcompat.heropacks.enabled": "Enabled",
   "gui.fiskcompat.heropacks.folder": "Open Folder",
-  "gui.fiskcompat.heropacks.url": "Install from Link",
+  "gui.fiskcompat.heropacks.url": "From Link",
   "gui.fiskcompat.heropacks.drop": "Drag heropack files (.zip) into this window to install them",
   "gui.fiskcompat.heropacks.reload_hint": "Heropacks will reload when you press Done",
   "gui.fiskcompat.heropacks.in_world": "Go back to the main menu to change heropacks",
@@ -76,5 +76,12 @@
   "gui.fiskcompat.heropacks.url.progress": "Downloading... %s%%",
   "gui.fiskcompat.heropacks.url.not_pack": "The downloaded file is not a heropack (no heropack.json inside)",
   "gui.fiskcompat.heropacks.url.html": "That link opens a web page, not a file: use the direct download link",
-  "gui.fiskcompat.heropacks.url.failed": "Download failed: %s"
+  "gui.fiskcompat.heropacks.url.failed": "Download failed: %s",
+  "gui.fiskcompat.report.button": "Report",
+  "gui.fiskcompat.report.title": "Heropack auto-fix report",
+  "gui.fiskcompat.report.hint": "Green: fixed automatically. Orange: not working yet.",
+  "gui.fiskcompat.report.empty": "Nothing to report: every heropack loaded without fixes.",
+  "gui.fiskcompat.report.save": "Save to file",
+  "gui.fiskcompat.report.saved": "Saved to %s",
+  "gui.fiskcompat.heropacks.fixes": "Auto-fixed: %s · Pending: %s"
 }
