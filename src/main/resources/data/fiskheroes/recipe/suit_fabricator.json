@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GTG",
+    "tWt",
+    "tTt"
+  ],
+  "key": {
+    "G": {
+      "item": "fiskheroes:tutridium_gem"
+    },
+    "T": {
+      "item": "fiskheroes:titanium_block"
+    },
+    "t": {
+      "item": "fiskheroes:titanium_ingot"
+    },
+    "W": {
+      "item": "minecraft:glass"
+    }
+  },
+  "result": {
+    "id": "fiskheroes:suit_fabricator",
+    "count": 1
+  }
+}

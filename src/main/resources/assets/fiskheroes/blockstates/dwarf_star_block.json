@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "fiskheroes:block/dwarf_star_block"
+    },
+    "axis=z": {
+      "model": "fiskheroes:block/dwarf_star_block",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "fiskheroes:block/dwarf_star_block",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

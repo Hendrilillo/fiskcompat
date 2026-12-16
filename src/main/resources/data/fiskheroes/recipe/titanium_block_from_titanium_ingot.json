@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "fiskheroes:titanium_ingot"
+    }
+  },
+  "result": {
+    "id": "fiskheroes:titanium_block",
+    "count": 1
+  }
+}

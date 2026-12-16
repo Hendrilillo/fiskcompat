@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fiskheroes:block/bullet_press"
+    },
+    "facing=south": {
+      "model": "fiskheroes:block/bullet_press"
+    },
+    "facing=east": {
+      "model": "fiskheroes:block/bullet_press"
+    },
+    "facing=west": {
+      "model": "fiskheroes:block/bullet_press"
+    }
+  }
+}

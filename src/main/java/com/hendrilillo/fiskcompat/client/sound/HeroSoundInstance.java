@@ -1,10 +1,12 @@
 package com.hendrilillo.fiskcompat.client.sound;
 
 import com.hendrilillo.fiskcompat.data.DataStore;
+import java.util.Locale;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.client.resources.sounds.Sound;
 import net.minecraft.client.resources.sounds.SoundInstance;
+import net.minecraft.client.resources.sounds.SoundInstance.Attenuation;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.client.sounds.WeighedSoundEvents;
 import net.minecraft.resources.ResourceLocation;
@@ -14,148 +16,213 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
-/** Un sonido de un evento de Fisk que sigue a una entidad y se actualiza cada tick. */
 public final class HeroSoundInstance extends AbstractTickableSoundInstance {
-    final Entity entity;
-    final SoundEventDef def;
-    final float range;
-    final boolean beam;
-    final Object context;
-    int ticks;
-    int fade;
-    float volumeF = 1, pitchF = 1;
-    private boolean pitchSet;
-    private final JSSound js = new JSSound();
+   final Entity entity;
+   final SoundEventDef def;
+   final float range;
+   final boolean beam;
+   final Object context;
+   int ticks;
+   int fade;
+   float volumeF = 1.0F;
+   float pitchF = 1.0F;
+   private boolean pitchSet;
+   private final HeroSoundInstance.JSSound js = new HeroSoundInstance.JSSound();
 
-    public HeroSoundInstance(Entity entity, SoundEventDef def, Object context, float range, boolean beam) {
-        super(SoundEvent.createVariableRangeEvent(ResourceLocation.parse(def.sound())), SoundSource.PLAYERS, SoundInstance.createUnseededRandom());
-        this.entity = entity;
-        this.def = def;
-        this.context = context;
-        this.range = range;
-        this.beam = beam;
-        this.looping = def.loop();
-        this.delay = 0;
-        if (Float.isInfinite(range)) this.attenuation = Attenuation.NONE;
-        // valores iniciales (Fisk los calcula en el primer tick)
-        if (def.override() == null) {
-            volumeF = def.volume(entity, context);
-            pitchF = def.pitch(entity, context);
-            pitchSet = true;
-        }
-        this.volume = Math.max(0, volumeF * fadeProgress());
-        this.pitch = pitchF;
-        updatePos();
-    }
+   public HeroSoundInstance(Entity entity, SoundEventDef def, Object context, float range, boolean beam) {
+      super(
+         SoundEvent.createVariableRangeEvent(ResourceLocation.parse(def.sound().toLowerCase(Locale.ROOT))),
+         SoundSource.PLAYERS,
+         SoundInstance.createUnseededRandom()
+      );
+      this.entity = entity;
+      this.def = def;
+      this.context = context;
+      this.range = range;
+      this.beam = beam;
+      this.looping = def.loop();
+      this.delay = 0;
+      if (Float.isInfinite(range)) {
+         this.attenuation = Attenuation.NONE;
+      }
 
-    @java.lang.Override
-    public WeighedSoundEvents resolve(SoundManager manager) {
-        WeighedSoundEvents w = super.resolve(manager);
-        // La distancia a la que se oye la marca el heropack ("range"), no el sounds.json
-        if (sound != null && sound != SoundManager.EMPTY_SOUND && sound != SoundManager.INTENTIONALLY_EMPTY_SOUND
-                && !Float.isInfinite(range)) {
-            int dist = Math.max(1, Math.round(range * scaleFactor()));
-            sound = new Sound(sound.getLocation(), sound.getVolume(), sound.getPitch(), sound.getWeight(), sound.getType(),
-                    sound.shouldStream(), sound.shouldPreload(), dist);
-        }
-        return w;
-    }
+      if (def.override() == null) {
+         this.volumeF = def.volume(entity, context);
+         this.pitchF = def.pitch(entity, context);
+         this.pitchSet = true;
+      }
 
-    private float scaleFactor() {
-        if (!def.scale() || entity == null || entity == Minecraft.getInstance().player) return 1;
-        Object s = DataStore.get(entity, "fiskheroes:scale");
-        float scale = s instanceof Number n && n.floatValue() > 0 ? n.floatValue() : 1;
-        return scale < 1 ? (float) Math.pow(scale, 2 / 3.0) : scale;
-    }
+      this.volume = Math.max(0.0F, this.volumeF * this.fadeProgress());
+      this.pitch = this.pitchF;
+      this.updatePos();
+   }
 
-    @java.lang.Override
-    public boolean canStartSilent() {
-        return true;
-    }
+   public WeighedSoundEvents resolve(SoundManager manager) {
+      WeighedSoundEvents w = super.resolve(manager);
+      if (this.sound != null && this.sound != SoundManager.EMPTY_SOUND && this.sound != SoundManager.INTENTIONALLY_EMPTY_SOUND && !Float.isInfinite(this.range)
+         )
+       {
+         int dist = Math.max(1, Math.round(this.range * this.scaleFactor()));
+         this.sound = new Sound(
+            this.sound.getLocation(),
+            this.sound.getVolume(),
+            this.sound.getPitch(),
+            this.sound.getWeight(),
+            this.sound.getType(),
+            this.sound.shouldStream(),
+            this.sound.shouldPreload(),
+            dist
+         );
+      }
 
-    @java.lang.Override
-    public boolean canPlaySound() {
-        return entity == null || !entity.isSilent();
-    }
+      return w;
+   }
 
-    float fadeProgress() {
-        if (fade > 0) return def.fadeOut() <= 0 ? 0 : fade / (float) def.fadeOut();
-        if (ticks < def.fadeIn()) return Mth.clamp(ticks / (float) def.fadeIn(), 0, 1);
-        return 1;
-    }
-
-    @java.lang.Override
-    public void tick() {
-        if (isStopped()) return;
-        if (entity != null && entity.isRemoved()) {
-            stop();
-            return;
-        }
-        ticks++;
-        boolean keep = (def.override() == null || entity == null || def.override().continuePlaying(entity, js))
-                && fade == 0
-                && (ticks <= 1 || entity == null || def.shouldContinue(entity, context));
-        if (!keep) {
-            if (def.fadeOut() == 0) {
-                stop();
-                return;
+   private float scaleFactor() {
+      if (this.def.scale() && this.entity != null && this.entity != Minecraft.getInstance().player) {
+         float var10000;
+         label21: {
+            if (DataStore.get(this.entity, "fiskheroes:scale") instanceof Number n && n.floatValue() > 0.0F) {
+               var10000 = n.floatValue();
+               break label21;
             }
-            if (fade == 0) fade = def.fadeOut();
-        }
-        if (fade > 0 && --fade == 0) {
-            stop();
-            return;
-        }
-        if (def.override() == null && entity != null) {
-            volumeF = def.volume(entity, context);
-            if (looping || !pitchSet) {
-                pitchF = def.pitch(entity, context);
-                pitchSet = true;
-            }
-        }
-        this.volume = Math.max(0, volumeF * fadeProgress());
-        this.pitch = pitchF;
-        updatePos();
-    }
 
-    private void updatePos() {
-        if (entity == null) return;
-        Minecraft mc = Minecraft.getInstance();
-        if (beam && entity != mc.player && mc.player != null) {
-            Vec3 src = entity.getEyePosition();
-            Object len = DataStore.get(entity, "fiskheroes:heat_vision_length");
-            double l = len instanceof Number n ? n.doubleValue() : 0;
-            Vec3 dst = src.add(entity.getLookAngle().scale(l));
+            var10000 = 1.0F;
+         }
+
+         float scale = var10000;
+         return scale < 1.0F ? (float)Math.pow((double)scale, 0.6666666666666666) : scale;
+      } else {
+         return 1.0F;
+      }
+   }
+
+   public boolean canStartSilent() {
+      return true;
+   }
+
+   public boolean canPlaySound() {
+      return this.entity == null || !this.entity.isSilent();
+   }
+
+   float fadeProgress() {
+      if (this.fade > 0) {
+         return this.def.fadeOut() <= 0 ? 0.0F : (float)this.fade / (float)this.def.fadeOut();
+      } else {
+         return this.ticks < this.def.fadeIn() ? Mth.clamp((float)this.ticks / (float)this.def.fadeIn(), 0.0F, 1.0F) : 1.0F;
+      }
+   }
+
+   public void tick() {
+      if (!this.isStopped()) {
+         if (this.entity != null && this.entity.isRemoved()) {
+            this.stop();
+         } else {
+            this.ticks++;
+            boolean keep = (this.def.override() == null || this.entity == null || this.def.override().continuePlaying(this.entity, this.js))
+               && this.fade == 0
+               && (this.ticks <= 1 || this.entity == null || this.def.shouldContinue(this.entity, this.context));
+            if (!keep) {
+               if (this.def.fadeOut() == 0) {
+                  this.stop();
+                  return;
+               }
+
+               if (this.fade == 0) {
+                  this.fade = this.def.fadeOut();
+               }
+            }
+
+            if (this.fade > 0 && --this.fade == 0) {
+               this.stop();
+            } else {
+               if (this.def.override() == null && this.entity != null) {
+                  this.volumeF = this.def.volume(this.entity, this.context);
+                  if (this.looping || !this.pitchSet) {
+                     this.pitchF = this.def.pitch(this.entity, this.context);
+                     this.pitchSet = true;
+                  }
+               }
+
+               this.volume = Math.max(0.0F, this.volumeF * this.fadeProgress());
+               this.pitch = this.pitchF;
+               this.updatePos();
+            }
+         }
+      }
+   }
+
+   private void updatePos() {
+      if (this.entity != null) {
+         Minecraft mc = Minecraft.getInstance();
+         if (this.beam && this.entity != mc.player && mc.player != null) {
+            Vec3 src = this.entity.getEyePosition();
+            double l = DataStore.get(this.entity, "fiskheroes:heat_vision_length") instanceof Number n ? n.doubleValue() : 0.0;
+            Vec3 dst = src.add(this.entity.getLookAngle().scale(l));
             Vec3 p = nearest(src, dst, mc.player.getEyePosition());
-            x = p.x;
-            y = p.y;
-            z = p.z;
-            return;
-        }
-        x = entity.getX();
-        y = entity.getY();
-        z = entity.getZ();
-    }
+            this.x = p.x;
+            this.y = p.y;
+            this.z = p.z;
+         } else {
+            this.x = this.entity.getX();
+            this.y = this.entity.getY();
+            this.z = this.entity.getZ();
+         }
+      }
+   }
 
-    private static Vec3 nearest(Vec3 a, Vec3 b, Vec3 p) {
-        Vec3 ab = b.subtract(a);
-        double len = ab.lengthSqr();
-        if (len < 1e-9) return a;
-        double t = Mth.clamp(p.subtract(a).dot(ab) / len, 0, 1);
-        return a.add(ab.scale(t));
-    }
+   private static Vec3 nearest(Vec3 a, Vec3 b, Vec3 p) {
+      Vec3 ab = b.subtract(a);
+      double len = ab.lengthSqr();
+      if (len < 1.0E-9) {
+         return a;
+      } else {
+         double t = Mth.clamp(p.subtract(a).dot(ab) / len, 0.0, 1.0);
+         return a.add(ab.scale(t));
+      }
+   }
 
-    /** Lo que ven las funciones "override" como "sound". */
-    public final class JSSound {
-        public String id() { return def.id; }
-        public Object context() { return context; }
-        public int ticksPlaying() { return ticks; }
-        public double volume() { return volumeF; }
-        public double pitch() { return pitchF; }
-        public double range() { return range; }
-        public double fadeProgress() { return HeroSoundInstance.this.fadeProgress(); }
-        public void setVolume(double v) { volumeF = (float) v; }
-        public void setPitch(double p) { pitchF = (float) p; }
-        public void setRange(double r) {}
-    }
+   public final class JSSound {
+      public JSSound() {
+      }
+
+      public String id() {
+         return HeroSoundInstance.this.def.id;
+      }
+
+      public Object context() {
+         return HeroSoundInstance.this.context;
+      }
+
+      public int ticksPlaying() {
+         return HeroSoundInstance.this.ticks;
+      }
+
+      public double volume() {
+         return (double)HeroSoundInstance.this.volumeF;
+      }
+
+      public double pitch() {
+         return (double)HeroSoundInstance.this.pitchF;
+      }
+
+      public double range() {
+         return (double)HeroSoundInstance.this.range;
+      }
+
+      public double fadeProgress() {
+         return (double)HeroSoundInstance.this.fadeProgress();
+      }
+
+      public void setVolume(double v) {
+         HeroSoundInstance.this.volumeF = (float)v;
+      }
+
+      public void setPitch(double p) {
+         HeroSoundInstance.this.pitchF = (float)p;
+      }
+
+      public void setRange(double r) {
+      }
+   }
 }

@@ -1,0 +1,8 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#c:is_hot/overworld",
+  "features": [
+    "fiskheroes:dwarf_star_ore"
+  ],
+  "step": "underground_ores"
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "fiskheroes:items/bullets/bullet_casing_iron",
+    "layer1": "fiskheroes:items/bullets/bullet_tip_dwarf_star"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "tTt",
+    "PRP",
+    "TAT"
+  ],
+  "key": {
+    "t": {
+      "item": "fiskheroes:titanium_ingot"
+    },
+    "T": {
+      "item": "fiskheroes:titanium_block"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    },
+    "A": {
+      "item": "minecraft:anvil"
+    }
+  },
+  "result": {
+    "id": "fiskheroes:bullet_press",
+    "count": 1
+  }
+}

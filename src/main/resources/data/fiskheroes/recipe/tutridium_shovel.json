@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "T",
+    "O",
+    "S"
+  ],
+  "key": {
+    "T": {
+      "item": "fiskheroes:tutridium_gem"
+    },
+    "O": {
+      "item": "minecraft:obsidian"
+    },
+    "S": {
+      "item": "minecraft:iron_shovel"
+    }
+  },
+  "result": {
+    "id": "fiskheroes:tutridium_shovel",
+    "count": 1
+  }
+}

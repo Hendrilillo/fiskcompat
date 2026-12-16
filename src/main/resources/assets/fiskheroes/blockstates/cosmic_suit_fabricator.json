@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,part=foot": {
+      "model": "fiskheroes:block/cosmic_suit_fabricator_foot"
+    },
+    "facing=north,part=head": {
+      "model": "fiskheroes:block/cosmic_suit_fabricator_head"
+    },
+    "facing=east,part=foot": {
+      "model": "fiskheroes:block/cosmic_suit_fabricator_foot",
+      "y": 90
+    },
+    "facing=east,part=head": {
+      "model": "fiskheroes:block/cosmic_suit_fabricator_head",
+      "y": 90
+    },
+    "facing=south,part=foot": {
+      "model": "fiskheroes:block/cosmic_suit_fabricator_foot",
+      "y": 180
+    },
+    "facing=south,part=head": {
+      "model": "fiskheroes:block/cosmic_suit_fabricator_head",
+      "y": 180
+    },
+    "facing=west,part=foot": {
+      "model": "fiskheroes:block/cosmic_suit_fabricator_foot",
+      "y": 270
+    },
+    "facing=west,part=head": {
+      "model": "fiskheroes:block/cosmic_suit_fabricator_head",
+      "y": 270
+    }
+  }
+}

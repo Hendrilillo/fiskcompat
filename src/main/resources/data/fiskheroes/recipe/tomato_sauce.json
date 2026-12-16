@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "fiskheroes:tomato"
+    },
+    {
+      "item": "fiskheroes:tomato"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "result": {
+    "id": "fiskheroes:tomato_sauce",
+    "count": 1
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "fiskheroes:dwarf_star_ore"
+  },
+  "result": {
+    "id": "fiskheroes:raw_dwarf_star"
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

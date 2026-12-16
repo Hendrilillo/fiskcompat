@@ -63,6 +63,10 @@ dependencies {
     // Motor JavaScript: NeoForge ya incluye Nashorn (lo usa para sus coremods), así que no se empaqueta.
     compileOnly "org.openjdk.nashorn:nashorn-core:${nashorn_version}"
     testImplementation "org.openjdk.nashorn:nashorn-core:${nashorn_version}"
+    // Compatibilidad opcional con Sable: solo para compilar (el jar no se incluye en el mod)
+    if (file("libs/sable-neoforge-1.21.1-2.0.6.jar").exists()) {
+        compileOnly files("libs/sable-neoforge-1.21.1-2.0.6.jar", "libs/sable-companion-common-1.21.1-1.6.0.jar")
+    }
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
@@ -89,6 +93,7 @@ neoForge.ideSyncTask generateModMetadata
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+    options.compilerArgs += ['-Xmaxerrs', '5000']
 }
 
 dependencies {
@@ -101,4 +106,9 @@ test {
     systemProperty 'fiskcompat.testGameDir', System.getProperty('fiskcompat.testGameDir', "${rootDir}/../testgame")
     testLogging { showStandardStreams = true }
     onlyIf { file(System.getProperty('fiskcompat.testGameDir', "${rootDir}/../testgame")).exists() }
+}
+
+// Sin el jar de Sable en libs/ no se compila la parte que lo usa (el mod funciona igual, sin la compatibilidad)
+if (!file("libs/sable-neoforge-1.21.1-2.0.6.jar").exists()) {
+    sourceSets.main.java.exclude "com/hendrilillo/fiskcompat/compat/sable/**"
 }

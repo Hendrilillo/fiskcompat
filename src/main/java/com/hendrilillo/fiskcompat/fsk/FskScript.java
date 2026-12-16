@@ -4,370 +4,444 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Pattern;
 
-/**
- * Intérprete del lenguaje de animación .fsk de Fisk.
- *
- * <pre>
- * {var} = expr            asignar          {var} += expr / -= / *= / /=
- * {var} @ peso -&gt; expr     interpolar       {var} @ peso -'&gt; expr  (interpolación de ángulos)
- * out "canal" (a, b, ...)  salida para animaciones del cuerpo
- * ; comentario
- * </pre>
- * Expresiones: + - * / % ^, comparaciones, &amp;&amp; ||, !, multiplicación implícita ("5{data}"),
- * grados con ' ("90'" = π/2), funciones (sin, clamp, animate2, curve, if...) también sin paréntesis
- * ("curve {data}").
- */
 public final class FskScript {
-    /** Índices de variables de este script. */
-    final Map<String, Integer> slots = new HashMap<>();
-    final List<String> names = new ArrayList<>();
-    private final List<Stmt> statements = new ArrayList<>();
-    /** Líneas que no se pudieron compilar (para diagnóstico). */
-    public final List<String> errors = new ArrayList<>();
+   final Map<String, Integer> slots = new HashMap<>();
+   final List<String> names = new ArrayList<>();
+   private final List<FskScript.Stmt> statements = new ArrayList<>();
+   public final List<String> errors = new ArrayList<>();
+   private static final Pattern DROPPED = Pattern.compile("[+*/^%<>=!]\\s*-");
+   private static final Pattern TARGET = Pattern.compile("^\\{[^}]*}\\s*(?:[+\\-*/]?=)?");
 
-    public static FskScript compile(String source) {
-        FskScript s = new FskScript();
-        for (String raw : source.split("\\r?\\n")) {
-            String line = raw;
-            int c = line.indexOf(';');
-            if (c >= 0) line = line.substring(0, c);
-            line = line.trim();
-            if (line.isEmpty()) continue;
-            // Como Fisk: si un operador (+ * / ^ % < > ==...) va seguido de un menos, la línea no hace nada
-            if (DROPPED.matcher(expressionPart(line)).find()) continue;
+   public FskScript() {
+   }
+
+   public static FskScript compile(String source) {
+      FskScript s = new FskScript();
+
+      for (String raw : source.split("\\r?\\n")) {
+         String line = raw;
+         int c = raw.indexOf(59);
+         if (c >= 0) {
+            line = raw.substring(0, c);
+         }
+
+         line = line.trim();
+         if (!line.isEmpty() && !DROPPED.matcher(expressionPart(line)).find()) {
             try {
-                s.statements.add(new Parser(s, line).statement());
-            } catch (RuntimeException e) {
-                s.errors.add(line + "  <- " + e.getMessage());
+               s.statements.add(new FskScript.Parser(s, line).statement());
+            } catch (RuntimeException var9) {
+               s.errors.add(line + "  <- " + var9.getMessage());
             }
-        }
-        return s;
-    }
+         }
+      }
 
-    private static final java.util.regex.Pattern DROPPED = java.util.regex.Pattern.compile("[+*/^%<>=!]\\s*-");
-    private static final java.util.regex.Pattern TARGET = java.util.regex.Pattern.compile("^\\{[^}]*}\\s*(?:[+\\-*/]?=)?");
+      return s;
+   }
 
-    /** La línea sin la variable de destino ni su "=", "+="..., y sin las flechas "->" / "-'>". */
-    static String expressionPart(String line) {
-        String rest = TARGET.matcher(line).replaceFirst("");
-        rest = rest.replaceAll("\"[^\"]*\"", "\"\"");
-        return rest.replace("-'>", " ~ ").replace("->", " ~ ");
-    }
+   static String expressionPart(String line) {
+      String rest = TARGET.matcher(line).replaceFirst("");
+      rest = rest.replaceAll("\"[^\"]*\"", "\"\"");
+      return rest.replace("-'>", " ~ ").replace("->", " ~ ");
+   }
 
-    public int slot(String name) {
-        return slots.computeIfAbsent(name, n -> {
-            names.add(n);
-            return names.size() - 1;
-        });
-    }
+   public int slot(String name) {
+      return this.slots.computeIfAbsent(name, n -> {
+         this.names.add(n);
+         return this.names.size() - 1;
+      });
+   }
 
-    public Integer find(String name) {
-        return slots.get(name);
-    }
+   public Integer find(String name) {
+      return this.slots.get(name);
+   }
 
-    public int size() {
-        return names.size();
-    }
+   public int size() {
+      return this.names.size();
+   }
 
-    public List<String> names() {
-        return names;
-    }
+   public List<String> names() {
+      return this.names;
+   }
 
-    /** Ejecuta el script sobre las variables dadas (indexadas con slot()). */
-    public void run(double[] vars, List<Output> outputs) {
-        for (Stmt st : statements) st.exec(vars, outputs);
-    }
+   public void run(double[] vars, List<FskScript.Output> outputs) {
+      for (FskScript.Stmt st : this.statements) {
+         st.exec(vars, outputs);
+      }
+   }
 
-    public record Output(String channel, double[] args) {}
+   static double bool(boolean b) {
+      return b ? 1.0 : 0.0;
+   }
 
-    // ------------------------------------------------------------------ AST
+   static double interpolateRot(double a, double b, double t) {
+      double d = b - a;
 
-    interface Expr {
-        double eval(double[] v);
-    }
+      while (d < -Math.PI) {
+         d += Math.PI * 2;
+      }
 
-    interface Stmt {
-        void exec(double[] v, List<Output> out);
-    }
+      while (d >= Math.PI) {
+         d -= Math.PI * 2;
+      }
 
-    static double bool(boolean b) {
-        return b ? 1 : 0;
-    }
+      return a + t * d;
+   }
 
-    static double interpolateRot(double a, double b, double t) {
-        double d = b - a;
-        while (d < -Math.PI) d += Math.PI * 2;
-        while (d >= Math.PI) d -= Math.PI * 2;
-        return a + t * d;
-    }
+   interface Expr {
+      double eval(double[] var1);
+   }
 
-    // ------------------------------------------------------------------ parser
+   public static record Output(String channel, double[] args) {
+   }
 
-    private static final class Parser {
-        private final FskScript script;
-        private final String s;
-        private int i;
+   private static final class Parser {
+      private final FskScript script;
+      private final String s;
+      private int i;
 
-        Parser(FskScript script, String s) {
-            this.script = script;
-            this.s = s;
-        }
+      Parser(FskScript script, String s) {
+         this.script = script;
+         this.s = s;
+      }
 
-        private void ws() {
-            while (i < s.length() && Character.isWhitespace(s.charAt(i))) i++;
-        }
+      private void ws() {
+         while (this.i < this.s.length() && Character.isWhitespace(this.s.charAt(this.i))) {
+            this.i++;
+         }
+      }
 
-        private boolean peek(String t) {
-            ws();
-            return s.startsWith(t, i);
-        }
+      private boolean peek(String t) {
+         this.ws();
+         return this.s.startsWith(t, this.i);
+      }
 
-        private boolean eat(String t) {
-            if (peek(t)) {
-                i += t.length();
-                return true;
-            }
+      private boolean eat(String t) {
+         if (this.peek(t)) {
+            this.i = this.i + t.length();
+            return true;
+         } else {
             return false;
-        }
+         }
+      }
 
-        private void expect(String t) {
-            if (!eat(t)) throw new IllegalStateException("Se esperaba " + t + " en: " + s);
-        }
+      private void expect(String t) {
+         if (!this.eat(t)) {
+            throw new IllegalStateException("Se esperaba " + t + " en: " + this.s);
+         }
+      }
 
-        private String varName() {
-            expect("{");
-            int end = s.indexOf('}', i);
-            String name = s.substring(i, end).trim();
-            i = end + 1;
-            return name;
-        }
+      private String varName() {
+         this.expect("{");
+         int end = this.s.indexOf(125, this.i);
+         String name = this.s.substring(this.i, end).trim();
+         this.i = end + 1;
+         return name;
+      }
 
-        Stmt statement() {
-            ws();
-            if (s.startsWith("out", i) && !s.startsWith("out_", i)) {
-                i += 3;
-                ws();
-                expect("\"");
-                int end = s.indexOf('"', i);
-                String channel = s.substring(i, end);
-                i = end + 1;
-                expect("(");
-                List<Expr> args = new ArrayList<>();
-                if (!peek(")")) {
-                    do args.add(or()); while (eat(","));
-                }
-                expect(")");
-                Expr[] a = args.toArray(new Expr[0]);
-                return (v, out) -> {
-                    if (out == null) return;
-                    double[] vals = new double[a.length];
-                    for (int k = 0; k < a.length; k++) vals[k] = a[k].eval(v);
-                    out.add(new Output(channel, vals));
-                };
+      FskScript.Stmt statement() {
+         this.ws();
+         if (this.s.startsWith("out", this.i) && !this.s.startsWith("out_", this.i)) {
+            this.i += 3;
+            this.ws();
+            this.expect("\"");
+            int end = this.s.indexOf(34, this.i);
+            String channel = this.s.substring(this.i, end);
+            this.i = end + 1;
+            this.expect("(");
+            List<FskScript.Expr> args = new ArrayList<>();
+            if (!this.peek(")")) {
+               do {
+                  args.add(this.or());
+               } while (this.eat(","));
             }
-            int slot = script.slot(varName());
-            if (eat("@")) {
-                Expr weight = or();
-                boolean rot;
-                if (eat("-'>")) rot = true;
-                else {
-                    expect("->");
-                    rot = false;
-                }
-                Expr target = or();
-                return rot
-                        ? (v, out) -> v[slot] = interpolateRot(v[slot], target.eval(v), weight.eval(v))
-                        : (v, out) -> {
-                            double w = weight.eval(v);
-                            v[slot] = v[slot] + (target.eval(v) - v[slot]) * w;
-                        };
-            }
-            String[] ops = {"+=", "-=", "*=", "/=", "="};
-            for (String op : ops) {
-                if (eat(op)) {
-                    Expr e = or();
-                    return switch (op) {
+
+            this.expect(")");
+            FskScript.Expr[] a = args.toArray(new FskScript.Expr[0]);
+            return (v, out) -> {
+               if (out != null) {
+                  double[] vals = new double[a.length];
+
+                  for (int k = 0; k < a.length; k++) {
+                     vals[k] = a[k].eval(v);
+                  }
+
+                  out.add(new FskScript.Output(channel, vals));
+               }
+            };
+         } else {
+            int slot = this.script.slot(this.varName());
+            if (this.eat("@")) {
+               FskScript.Expr weight = this.or();
+               boolean rot;
+               if (this.eat("-'>")) {
+                  rot = true;
+               } else {
+                  this.expect("->");
+                  rot = false;
+               }
+
+               FskScript.Expr target = this.or();
+               return rot ? (v, out) -> v[slot] = FskScript.interpolateRot(v[slot], target.eval(v), weight.eval(v)) : (v, out) -> {
+                  double w = weight.eval(v);
+                  v[slot] += (target.eval(v) - v[slot]) * w;
+               };
+            } else {
+               String[] ops = new String[]{"+=", "-=", "*=", "/=", "="};
+
+               for (String op : ops) {
+                  if (this.eat(op)) {
+                     FskScript.Expr e = this.or();
+
+                     return switch (op) {
                         case "+=" -> (v, out) -> v[slot] += e.eval(v);
                         case "-=" -> (v, out) -> v[slot] -= e.eval(v);
                         case "*=" -> (v, out) -> v[slot] *= e.eval(v);
                         case "/=" -> (v, out) -> v[slot] /= e.eval(v);
                         default -> (v, out) -> v[slot] = e.eval(v);
-                    };
-                }
+                     };
+                  }
+               }
+
+               throw new IllegalStateException("Sentencia no v\u00e1lida: " + this.s);
             }
-            throw new IllegalStateException("Sentencia no válida: " + s);
-        }
+         }
+      }
 
-        Expr or() {
-            Expr l = and();
-            while (eat("||")) {
-                Expr a = l, b = and();
-                l = v -> bool(a.eval(v) != 0 || b.eval(v) != 0);
+      FskScript.Expr or() {
+         FskScript.Expr l = this.and();
+
+         while (this.eat("||")) {
+            FskScript.Expr a = l;
+            FskScript.Expr b = this.and();
+            l = v -> FskScript.bool(a.eval(v) != 0.0 || b.eval(v) != 0.0);
+         }
+
+         return l;
+      }
+
+      FskScript.Expr and() {
+         FskScript.Expr l = this.cmp();
+
+         while (this.eat("&&")) {
+            FskScript.Expr a = l;
+            FskScript.Expr b = this.cmp();
+            l = v -> FskScript.bool(a.eval(v) != 0.0 && b.eval(v) != 0.0);
+         }
+
+         return l;
+      }
+
+      FskScript.Expr cmp() {
+         FskScript.Expr a = this.add();
+         String[] ops = new String[]{"==", "!=", "<=", ">=", "<", ">"};
+
+         for (String op : ops) {
+            if (this.peek(op)) {
+               if (op.equals(">")) {
+               }
+
+               this.i = this.i + op.length();
+               FskScript.Expr b = this.add();
+
+               return switch (op) {
+                  case "==" -> v -> FskScript.bool(a.eval(v) == b.eval(v));
+                  case "!=" -> v -> FskScript.bool(a.eval(v) != b.eval(v));
+                  case "<=" -> v -> FskScript.bool(a.eval(v) <= b.eval(v));
+                  case ">=" -> v -> FskScript.bool(a.eval(v) >= b.eval(v));
+                  case "<" -> v -> FskScript.bool(a.eval(v) < b.eval(v));
+                  default -> v -> FskScript.bool(a.eval(v) > b.eval(v));
+               };
             }
-            return l;
-        }
+         }
 
-        Expr and() {
-            Expr l = cmp();
-            while (eat("&&")) {
-                Expr a = l, b = cmp();
-                l = v -> bool(a.eval(v) != 0 && b.eval(v) != 0);
+         return a;
+      }
+
+      private boolean atBinaryMinus() {
+         return this.peek("-") && !this.peek("->") && !this.peek("-'>") && !this.peek("-=");
+      }
+
+      FskScript.Expr add() {
+         FskScript.Expr l = this.mul();
+
+         while (true) {
+            while (!this.peek("+") || this.peek("+=")) {
+               if (!this.atBinaryMinus()) {
+                  return l;
+               }
+
+               this.i++;
+               FskScript.Expr a = l;
+               FskScript.Expr b = this.mul();
+               l = v -> a.eval(v) - b.eval(v);
             }
-            return l;
-        }
 
-        Expr cmp() {
-            Expr a = add();
-            String[] ops = {"==", "!=", "<=", ">=", "<", ">"};
-            for (String op : ops) {
-                if (peek(op) && !(op.equals(">") && false)) {
-                    i += op.length();
-                    Expr b = add();
-                    Expr x = a;
-                    return switch (op) {
-                        case "==" -> v -> bool(x.eval(v) == b.eval(v));
-                        case "!=" -> v -> bool(x.eval(v) != b.eval(v));
-                        case "<=" -> v -> bool(x.eval(v) <= b.eval(v));
-                        case ">=" -> v -> bool(x.eval(v) >= b.eval(v));
-                        case "<" -> v -> bool(x.eval(v) < b.eval(v));
-                        default -> v -> bool(x.eval(v) > b.eval(v));
-                    };
-                }
-            }
-            return a;
-        }
+            this.i++;
+            FskScript.Expr a = l;
+            FskScript.Expr b = this.mul();
+            l = v -> a.eval(v) + b.eval(v);
+         }
+      }
 
-        private boolean atBinaryMinus() {
-            // "-" seguido de ">" o "'>" es una flecha, no una resta
-            return peek("-") && !peek("->") && !peek("-'>") && !peek("-=");
-        }
-
-        Expr add() {
-            Expr l = mul();
-            while (true) {
-                if (peek("+") && !peek("+=")) {
-                    i++;
-                    Expr a = l, b = mul();
-                    l = v -> a.eval(v) + b.eval(v);
-                } else if (atBinaryMinus()) {
-                    i++;
-                    Expr a = l, b = mul();
-                    l = v -> a.eval(v) - b.eval(v);
-                } else return l;
-            }
-        }
-
-        private boolean startsPrimary() {
-            ws();
-            if (i >= s.length()) return false;
-            char c = s.charAt(i);
+      private boolean startsPrimary() {
+         this.ws();
+         if (this.i >= this.s.length()) {
+            return false;
+         } else {
+            char c = this.s.charAt(this.i);
             return c == '{' || c == '(' || Character.isDigit(c) || c == '.' || Character.isLetter(c);
-        }
+         }
+      }
 
-        Expr mul() {
-            Expr l = unary();
-            while (true) {
-                if (peek("*") && !peek("*=")) {
-                    i++;
-                    Expr a = l, b = unary();
-                    l = v -> a.eval(v) * b.eval(v);
-                } else if (peek("/") && !peek("/=")) {
-                    i++;
-                    Expr a = l, b = unary();
-                    l = v -> a.eval(v) / b.eval(v);
-                } else if (peek("%")) {
-                    i++;
-                    Expr a = l, b = unary();
-                    l = v -> a.eval(v) % b.eval(v);
-                } else if (startsPrimary()) {
-                    Expr a = l, b = pow();
-                    l = v -> a.eval(v) * b.eval(v);
-                } else return l;
-            }
-        }
+      FskScript.Expr mul() {
+         FskScript.Expr l = this.unary();
 
-        Expr unary() {
-            if (atBinaryMinus()) {
-                i++;
-                Expr e = unary();
-                return v -> -e.eval(v);
-            }
-            if (peek("!") && !peek("!=")) {
-                i++;
-                Expr e = unary();
-                return v -> bool(e.eval(v) == 0);
-            }
-            return pow();
-        }
+         while (true) {
+            while (!this.peek("*") || this.peek("*=")) {
+               if (this.peek("/") && !this.peek("/=")) {
+                  this.i++;
+                  FskScript.Expr a = l;
+                  FskScript.Expr b = this.unary();
+                  l = v -> a.eval(v) / b.eval(v);
+               } else if (this.peek("%")) {
+                  this.i++;
+                  FskScript.Expr a = l;
+                  FskScript.Expr b = this.unary();
+                  l = v -> a.eval(v) % b.eval(v);
+               } else {
+                  if (!this.startsPrimary()) {
+                     return l;
+                  }
 
-        Expr pow() {
-            Expr base = postfix();
-            if (eat("^")) {
-                Expr e = unary();
-                return v -> Math.pow(base.eval(v), e.eval(v));
+                  FskScript.Expr a = l;
+                  FskScript.Expr b = this.pow();
+                  l = v -> a.eval(v) * b.eval(v);
+               }
             }
+
+            this.i++;
+            FskScript.Expr a = l;
+            FskScript.Expr b = this.unary();
+            l = v -> a.eval(v) * b.eval(v);
+         }
+      }
+
+      FskScript.Expr unary() {
+         if (this.atBinaryMinus()) {
+            this.i++;
+            FskScript.Expr e = this.unary();
+            return v -> -e.eval(v);
+         } else if (this.peek("!") && !this.peek("!=")) {
+            this.i++;
+            FskScript.Expr e = this.unary();
+            return v -> FskScript.bool(e.eval(v) == 0.0);
+         } else {
+            return this.pow();
+         }
+      }
+
+      FskScript.Expr pow() {
+         FskScript.Expr base = this.postfix();
+         if (this.eat("^")) {
+            FskScript.Expr e = this.unary();
+            return v -> Math.pow(base.eval(v), e.eval(v));
+         } else {
             return base;
-        }
+         }
+      }
 
-        Expr postfix() {
-            Expr e = primary();
-            while (peek("'") && !peek("'>")) {
-                i++;
-                Expr x = e;
-                e = v -> Math.toRadians(x.eval(v));
-            }
-            return e;
-        }
+      FskScript.Expr postfix() {
+         FskScript.Expr e = this.primary();
 
-        Expr primary() {
-            ws();
-            if (i >= s.length()) throw new IllegalStateException("Fin inesperado: " + s);
-            char c = s.charAt(i);
+         while (this.peek("'") && !this.peek("'>")) {
+            this.i++;
+            FskScript.Expr x = e;
+            e = v -> Math.toRadians(x.eval(v));
+         }
+
+         return e;
+      }
+
+      FskScript.Expr primary() {
+         this.ws();
+         if (this.i >= this.s.length()) {
+            throw new IllegalStateException("Fin inesperado: " + this.s);
+         } else {
+            char c = this.s.charAt(this.i);
             if (c == '(') {
-                i++;
-                Expr e = or();
-                expect(")");
-                return e;
+               this.i++;
+               FskScript.Expr e = this.or();
+               this.expect(")");
+               return e;
+            } else if (c == '{') {
+               int slot = this.script.slot(this.varName());
+               return v -> v[slot];
+            } else if (Character.isDigit(c) || c == '.') {
+               int start = this.i;
+
+               while (this.i < this.s.length() && (Character.isDigit(this.s.charAt(this.i)) || this.s.charAt(this.i) == '.')) {
+                  this.i++;
+               }
+
+               if (this.i < this.s.length()
+                  && (this.s.charAt(this.i) == 'E' || this.s.charAt(this.i) == 'e')
+                  && this.i + 1 < this.s.length()
+                  && (Character.isDigit(this.s.charAt(this.i + 1)) || this.s.charAt(this.i + 1) == '-')) {
+                  this.i += 2;
+
+                  while (this.i < this.s.length() && Character.isDigit(this.s.charAt(this.i))) {
+                     this.i++;
+                  }
+               }
+
+               double d = Double.parseDouble(this.s.substring(start, this.i));
+               return v -> d;
+            } else if (!Character.isLetter(c) && c != '_') {
+               throw new IllegalStateException("S\u00edmbolo inesperado '" + c + "' en: " + this.s);
+            } else {
+               int start = this.i;
+
+               while (this.i < this.s.length() && (Character.isLetterOrDigit(this.s.charAt(this.i)) || this.s.charAt(this.i) == '_')) {
+                  this.i++;
+               }
+
+               String name = this.s.substring(start, this.i);
+               switch (name) {
+                  case "pi":
+                     if (this.peek("(") && this.s.startsWith("()", this.i)) {
+                        this.i += 2;
+                     }
+
+                     return v -> Math.PI;
+                  case "true":
+                     return v -> 1.0;
+                  case "false":
+                     return v -> 0.0;
+                  default:
+                     List<FskScript.Expr> args = new ArrayList<>();
+                     if (this.peek("(")) {
+                        this.expect("(");
+                        if (!this.peek(")")) {
+                           do {
+                              args.add(this.or());
+                           } while (this.eat(","));
+                        }
+
+                        this.expect(")");
+                     } else {
+                        args.add(this.postfix());
+                     }
+
+                     return Functions.create(name, args.toArray(new FskScript.Expr[0]));
+               }
             }
-            if (c == '{') {
-                int slot = script.slot(varName());
-                return v -> v[slot];
-            }
-            if (Character.isDigit(c) || c == '.') {
-                int start = i;
-                while (i < s.length() && (Character.isDigit(s.charAt(i)) || s.charAt(i) == '.')) i++;
-                if (i < s.length() && (s.charAt(i) == 'E' || s.charAt(i) == 'e')
-                        && i + 1 < s.length() && (Character.isDigit(s.charAt(i + 1)) || s.charAt(i + 1) == '-')) {
-                    i += 2;
-                    while (i < s.length() && Character.isDigit(s.charAt(i))) i++;
-                }
-                double d = Double.parseDouble(s.substring(start, i));
-                return v -> d;
-            }
-            if (Character.isLetter(c) || c == '_') {
-                int start = i;
-                while (i < s.length() && (Character.isLetterOrDigit(s.charAt(i)) || s.charAt(i) == '_')) i++;
-                String name = s.substring(start, i);
-                switch (name) {
-                    case "pi": if (peek("(") && s.startsWith("()", i)) i += 2; return v -> Math.PI;
-                    case "true": return v -> 1;
-                    case "false": return v -> 0;
-                    default: break;
-                }
-                List<Expr> args = new ArrayList<>();
-                if (peek("(")) {
-                    expect("(");
-                    if (!peek(")")) {
-                        do args.add(or()); while (eat(","));
-                    }
-                    expect(")");
-                } else {
-                    args.add(postfix()); // función sin paréntesis: "curve {data}"
-                }
-                return Functions.create(name, args.toArray(new Expr[0]));
-            }
-            throw new IllegalStateException("Símbolo inesperado '" + c + "' en: " + s);
-        }
-    }
+         }
+      }
+   }
+
+   interface Stmt {
+      void exec(double[] var1, List<FskScript.Output> var2);
+   }
 }

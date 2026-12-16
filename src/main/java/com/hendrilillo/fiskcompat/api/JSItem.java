@@ -1,44 +1,112 @@
 package com.hendrilillo.fiskcompat.api;
 
+import com.hendrilillo.fiskcompat.content.weapon.Weapons;
+import com.hendrilillo.fiskcompat.content.weapon.gun.GunItem;
+import com.hendrilillo.fiskcompat.hero.HeroAttributes;
 import com.hendrilillo.fiskcompat.item.SuitItem;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 
-/** Un ItemStack visto desde los scripts (JSItem en Fisk). */
 public final class JSItem {
-    private final ItemStack stack;
+   private final ItemStack stack;
 
-    public JSItem(ItemStack stack) { this.stack = stack == null ? ItemStack.EMPTY : stack; }
+   public JSItem(ItemStack stack) {
+      this.stack = stack == null ? ItemStack.EMPTY : stack;
+   }
 
-    public ItemStack stack() { return stack; }
-    public boolean matches(JSItem o) { return o != null && ItemStack.isSameItemSameComponents(stack, o.stack); }
-    public boolean isEmpty() { return stack.isEmpty(); }
-    public String name() { return stack.isEmpty() ? "minecraft:air" : BuiltInRegistries.ITEM.getKey(stack.getItem()).toString(); }
-    public int stackSize() { return stack.getCount(); }
-    public int maxStackSize() { return stack.getMaxStackSize(); }
-    public int damage() { return stack.getDamageValue(); }
-    public int maxDamage() { return stack.getMaxDamage(); }
-    public String displayName() { return stack.getHoverName().getString(); }
-    public boolean isWeapon() { return false; }
-    public boolean isRifle() { return false; }
-    public boolean isGun() { return false; }
-    public boolean isLaserGun() { return false; }
-    public boolean doesNeedTwoHands() { return false; }
-    public boolean isRenamed() { return stack.has(DataComponents.CUSTOM_NAME); }
-    public boolean isEnchanted() { return stack.isEnchanted(); }
-    public int getEnchantmentLevel(int id) { return 0; }
-    public boolean hasEnchantment(int id) { return false; }
+   public ItemStack stack() {
+      return this.stack;
+   }
 
-    /** Id del héroe ("sind:mark2" o una variante "sind:mark3/gm"), o null si no es un traje. */
-    public String suitType() { return SuitItem.heroId(stack); }
+   public boolean matches(JSItem o) {
+      return o != null && ItemStack.isSameItemSameComponents(this.stack, o.stack);
+   }
 
-    public JSNbt nbt() {
-        CustomData data = stack.get(DataComponents.CUSTOM_DATA);
-        net.minecraft.nbt.CompoundTag tag = data == null ? new net.minecraft.nbt.CompoundTag() : data.copyTag();
-        return new JSNbt(tag, () -> { if (!stack.isEmpty()) stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag)); });
-    }
+   public boolean isEmpty() {
+      return this.stack.isEmpty();
+   }
 
-    @Override public String toString() { return stack.toString(); }
+   public String name() {
+      return this.stack.isEmpty() ? "minecraft:air" : BuiltInRegistries.ITEM.getKey(this.stack.getItem()).toString();
+   }
+
+   public int stackSize() {
+      return this.stack.getCount();
+   }
+
+   public int maxStackSize() {
+      return this.stack.getMaxStackSize();
+   }
+
+   public int damage() {
+      return this.stack.getDamageValue();
+   }
+
+   public int maxDamage() {
+      return this.stack.getMaxDamage();
+   }
+
+   public String displayName() {
+      return this.stack.getHoverName().getString();
+   }
+
+   public boolean isWeapon() {
+      return HeroAttributes.isWeapon(this.stack);
+   }
+
+   public boolean isRifle() {
+      return false;
+   }
+
+   public boolean isGun() {
+      return this.stack.getItem() instanceof GunItem;
+   }
+
+   public boolean isLaserGun() {
+      String n = this.name();
+      return n.equals("fiskheroes:rip_hunters_gun") || n.equals("fiskheroes:chronos_rifle");
+   }
+
+   public boolean doesNeedTwoHands() {
+      return Weapons.isDual(this.stack);
+   }
+
+   public boolean isRenamed() {
+      return this.stack.has(DataComponents.CUSTOM_NAME);
+   }
+
+   public boolean isEnchanted() {
+      return this.stack.isEnchanted();
+   }
+
+   public int getEnchantmentLevel(int id) {
+      return 0;
+   }
+
+   public boolean hasEnchantment(int id) {
+      return false;
+   }
+
+   public String suitType() {
+      String id = SuitItem.heroId(this.stack);
+      return id == null ? "null" : id;
+   }
+
+   public JSNbt nbt() {
+      CustomData data = (CustomData)this.stack.get(DataComponents.CUSTOM_DATA);
+      CompoundTag tag = data == null ? new CompoundTag() : data.copyTag();
+      return new JSNbt(tag, () -> {
+         if (!this.stack.isEmpty()) {
+            this.stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+         }
+      });
+   }
+
+   @Override
+   public String toString() {
+      return this.stack.toString();
+   }
 }

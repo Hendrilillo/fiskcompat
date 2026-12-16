@@ -2,43 +2,38 @@ package com.hendrilillo.fiskcompat.js;
 
 import org.openjdk.nashorn.api.scripting.AbstractJSObject;
 
-/** Función global expuesta a los scripts, implementada en Java. */
 public final class JsFunction extends AbstractJSObject {
-    public interface Body {
-        Object call(Object[] args) throws Exception;
-    }
+   private final String name;
+   private final JsFunction.Body body;
 
-    private final String name;
-    private final Body body;
+   public JsFunction(String name, JsFunction.Body body) {
+      this.name = name;
+      this.body = body;
+   }
 
-    public JsFunction(String name, Body body) {
-        this.name = name;
-        this.body = body;
-    }
+   public Object call(Object thiz, Object... args) {
+      try {
+         return this.body.call(args);
+      } catch (RuntimeException var4) {
+         throw var4;
+      } catch (Exception var5) {
+         throw new RuntimeException(this.name + ": " + var5.getMessage(), var5);
+      }
+   }
 
-    @Override
-    public Object call(Object thiz, Object... args) {
-        try {
-            return body.call(args);
-        } catch (RuntimeException e) {
-            throw e;
-        } catch (Exception e) {
-            throw new RuntimeException(name + ": " + e.getMessage(), e);
-        }
-    }
+   public boolean isFunction() {
+      return true;
+   }
 
-    @Override
-    public boolean isFunction() {
-        return true;
-    }
+   public String getClassName() {
+      return "Function";
+   }
 
-    @Override
-    public String getClassName() {
-        return "Function";
-    }
+   public String toString() {
+      return "function " + this.name + "() { [native code] }";
+   }
 
-    @Override
-    public String toString() {
-        return "function " + name + "() { [native code] }";
-    }
+   public interface Body {
+      Object call(Object[] var1) throws Exception;
+   }
 }

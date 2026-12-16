@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    "fiskheroes:tutridium_ore",
+    "fiskheroes:tutridium_stone",
+    "fiskheroes:titanium_ore",
+    "fiskheroes:eternium_ore",
+    "fiskheroes:tutridium_block",
+    "fiskheroes:titanium_block",
+    "fiskheroes:gold_titanium_block",
+    "fiskheroes:vibranium_block",
+    "fiskheroes:eternium_block",
+    "fiskheroes:iridescent_gold_block",
+    "fiskheroes:vibranium_ore",
+    "fiskheroes:supercharged_eternium",
+    "fiskheroes:suit_database",
+    "fiskheroes:alloy_smeltery",
+    "fiskheroes:suit_fabricator",
+    "fiskheroes:cosmic_suit_fabricator",
+    "fiskheroes:dwarf_star_ore",
+    "fiskheroes:dwarf_star_block"
+  ]
+}

@@ -11,13 +11,31 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** No dibuja la capa del jugador si lleva puesta la pechera de un traje. */
-@Mixin(CapeLayer.class)
+@Mixin({CapeLayer.class})
 public class CapeLayerMixin {
-    @Inject(method = "render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/client/player/AbstractClientPlayer;FFFFFF)V",
-            at = @At("HEAD"), cancellable = true)
-    private void fiskcompat$hideCape(PoseStack poseStack, MultiBufferSource buffer, int light, AbstractClientPlayer player,
-                                     float a, float b, float c, float d, float e, float f, CallbackInfo ci) {
-        if (SkinLayers.wearing(player, EquipmentSlot.CHEST)) ci.cancel();
-    }
+   public CapeLayerMixin() {
+   }
+
+   @Inject(
+      method = {"render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/client/player/AbstractClientPlayer;FFFFFF)V"},
+      at = {@At("HEAD")},
+      cancellable = true
+   )
+   private void fiskcompat$hideCape(
+      PoseStack poseStack,
+      MultiBufferSource buffer,
+      int light,
+      AbstractClientPlayer player,
+      float a,
+      float b,
+      float c,
+      float d,
+      float e,
+      float f,
+      CallbackInfo ci
+   ) {
+      if (SkinLayers.wearing(player, EquipmentSlot.CHEST)) {
+         ci.cancel();
+      }
+   }
 }

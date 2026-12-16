@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "B",
+    "H",
+    "G"
+  ],
+  "key": {
+    "B": {
+      "item": "fiskheroes:sword_blade"
+    },
+    "H": {
+      "item": "fiskheroes:handle"
+    },
+    "G": {
+      "item": "minecraft:gold_nugget"
+    }
+  },
+  "result": {
+    "id": "fiskheroes:katana",
+    "count": 1
+  }
+}

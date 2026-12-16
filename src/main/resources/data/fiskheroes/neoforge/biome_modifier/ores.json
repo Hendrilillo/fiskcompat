@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": [
+    "fiskheroes:tutridium_ore",
+    "fiskheroes:titanium_ore",
+    "fiskheroes:eternium_ore"
+  ],
+  "step": "underground_ores"
+}

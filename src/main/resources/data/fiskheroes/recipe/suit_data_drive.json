@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "tTt",
+    "tRt",
+    " I "
+  ],
+  "key": {
+    "t": {
+      "item": "fiskheroes:titanium_nugget"
+    },
+    "T": {
+      "item": "fiskheroes:titanium_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "id": "fiskheroes:suit_data_drive",
+    "count": 1
+  }
+}

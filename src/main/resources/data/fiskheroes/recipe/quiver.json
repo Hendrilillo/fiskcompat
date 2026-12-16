@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "GLI",
+    "L L",
+    "LL "
+  ],
+  "key": {
+    "G": {
+      "tag": "c:dyes/green"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    }
+  },
+  "result": {
+    "id": "fiskheroes:quiver",
+    "count": 1
+  }
+}

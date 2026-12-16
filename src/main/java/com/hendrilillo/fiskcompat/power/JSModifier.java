@@ -1,23 +1,39 @@
 package com.hendrilillo.fiskcompat.power;
 
 import com.google.gson.JsonElement;
+import com.google.gson.JsonPrimitive;
 
-/** Un modificador visto desde los scripts (setModifierEnabled). */
 public final class JSModifier {
-    private final ModifierEntry entry;
+   private final ModifierEntry entry;
 
-    public JSModifier(ModifierEntry entry) { this.entry = entry; }
+   public JSModifier(ModifierEntry entry) {
+      this.entry = entry;
+   }
 
-    public String name() { return entry.type; }
-    public String id() { return entry.id; }
-    public String power() { return entry.power; }
+   public String name() {
+      return this.entry.type;
+   }
 
-    public Object getProperty(String name) {
-        JsonElement e = entry.json.get(name);
-        if (e == null || !e.isJsonPrimitive()) return null;
-        var p = e.getAsJsonPrimitive();
-        return p.isBoolean() ? p.getAsBoolean() : p.isNumber() ? p.getAsDouble() : p.getAsString();
-    }
+   public String id() {
+      return this.entry.id;
+   }
 
-    @Override public String toString() { return entry.toString(); }
+   public String power() {
+      return this.entry.power;
+   }
+
+   public Object getProperty(String name) {
+      JsonElement e = this.entry.json.get(name);
+      if (e != null && e.isJsonPrimitive()) {
+         JsonPrimitive p = e.getAsJsonPrimitive();
+         return p.isBoolean() ? p.getAsBoolean() : (p.isNumber() ? p.getAsDouble() : p.getAsString());
+      } else {
+         return null;
+      }
+   }
+
+   @Override
+   public String toString() {
+      return this.entry.toString();
+   }
 }

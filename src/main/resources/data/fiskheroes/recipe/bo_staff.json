@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  H",
+    " I ",
+    "H  "
+  ],
+  "key": {
+    "H": {
+      "item": "fiskheroes:handle"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    }
+  },
+  "result": {
+    "id": "fiskheroes:bo_staff",
+    "count": 1
+  }
+}

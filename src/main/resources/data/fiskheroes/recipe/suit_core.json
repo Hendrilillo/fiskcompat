@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "tDt",
+    "DTD",
+    "tDt"
+  ],
+  "key": {
+    "t": {
+      "item": "fiskheroes:titanium_nugget"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "T": {
+      "item": "fiskheroes:tutridium_gem"
+    }
+  },
+  "result": {
+    "id": "fiskheroes:suit_core",
+    "count": 1
+  }
+}

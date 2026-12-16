@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "TTT",
+    " I ",
+    "I  "
+  ],
+  "key": {
+    "T": {
+      "item": "fiskheroes:titanium_ingot"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    }
+  },
+  "result": {
+    "id": "fiskheroes:ruptures_scythe",
+    "count": 1
+  }
+}

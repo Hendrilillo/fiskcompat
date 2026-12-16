@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": {
+    "item": "fiskheroes:tutridium_ore"
+  },
+  "result": {
+    "id": "fiskheroes:tutridium_gem"
+  },
+  "experience": 1.0,
+  "cookingtime": 100
+}

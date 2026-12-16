@@ -1,0 +1,232 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "fiskheroes:items/suit_data_drive_black"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "fiskcompat:drive_color": 0,
+        "fiskcompat:drive_active": 0
+      },
+      "model": "fiskheroes:item/suit_data_drive_black"
+    },
+    {
+      "predicate": {
+        "fiskcompat:drive_color": 0,
+        "fiskcompat:drive_active": 1
+      },
+      "model": "fiskheroes:item/suit_data_drive_black_active"
+    },
+    {
+      "predicate": {
+        "fiskcompat:drive_color": 1,
+        "fiskcompat:drive_active": 0
+      },
+      "model": "fiskheroes:item/suit_data_drive_red"
+    },
+    {
+      "predicate": {
+        "fiskcompat:drive_color": 1,
+        "fiskcompat:drive_active": 1
+      },
+      "model": "fiskheroes:item/suit_data_drive_red_active"
+    },
+    {
+      "predicate": {
+        "fiskcompat:drive_color": 2,
+        "fiskcompat:drive_active": 0
+      },
+      "model": "fiskheroes:item/suit_data_drive_green"
+    },
+    {
+      "predicate": {
+        "fiskcompat:drive_color": 2,
+        "fiskcompat:drive_active": 1
+      },
+      "model": "fiskheroes:item/suit_data_drive_green_active"
+    },
+    {
+      "predicate": {
+        "fiskcompat:drive_color": 3,
+        "fiskcompat:drive_active": 0
+      },
+      "model": "fiskheroes:item/suit_data_drive_brown"
+    },
+    {
+      "predicate": {
+        "fiskcompat:drive_color": 3,
+        "fiskcompat:drive_active": 1
+      },
+      "model": "fiskheroes:item/suit_data_drive_brown_active"
+    },
+    {
+      "predicate": {
+        "fiskcompat:drive_color": 4,
+        "fiskcompat:drive_active": 0
+      },
+      "model": "fiskheroes:item/suit_data_drive_blue"
+    },
+    {
+      "predicate": {
+        "fiskcompat:drive_color": 4,
+        "fiskcompat:drive_active": 1
+      },
+      "model": "fiskheroes:item/suit_data_drive_blue_active"
+    },
+    {
+      "predicate": {
+        "fiskcompat:drive_color": 5,
+        "fiskcompat:drive_active": 0
+      },
+      "model": "fiskheroes:item/suit_data_drive_purple"
+    },
+    {
+      "predicate": {
+        "fiskcompat:drive_color": 5,
+        "fiskcompat:drive_active": 1
+      },
+      "model": "fiskheroes:item/suit_data_drive_purple_active"
+    },
+    {
+      "predicate": {
+        "fiskcompat:drive_color": 6,
+        "fiskcompat:drive_active": 0
+      },
+      "model": "fiskheroes:item/suit_data_drive_cyan"
+    },
+    {
+      "predicate": {
+        "fiskcompat:drive_color": 6,
+        "fiskcompat:drive_active": 1
+      },
+      "model": "fiskheroes:item/suit_data_drive_cyan_active"
+    },
+    {
+      "predicate": {
+        "fiskcompat:drive_color": 7,
+        "fiskcompat:drive_active": 0
+      },
+      "model": "fiskheroes:item/suit_data_drive_silver"
+    },
+    {
+      "predicate": {
+        "fiskcompat:drive_color": 7,
+        "fiskcompat:drive_active": 1
+      },
+      "model": "fiskheroes:item/suit_data_drive_silver_active"
+    },
+    {
+      "predicate": {
+        "fiskcompat:drive_color": 8,
+        "fiskcompat:drive_active": 0
+      },
+      "model": "fiskheroes:item/suit_data_drive_gray"
+    },
+    {
+      "predicate": {
+        "fiskcompat:drive_color": 8,
+        "fiskcompat:drive_active": 1
+      },
+      "model": "fiskheroes:item/suit_data_drive_gray_active"
+    },
+    {
+      "predicate": {
+        "fiskcompat:drive_color": 9,
+        "fiskcompat:drive_active": 0
+      },
+      "model": "fiskheroes:item/suit_data_drive_pink"
+    },
+    {
+      "predicate": {
+        "fiskcompat:drive_color": 9,
+        "fiskcompat:drive_active": 1
+      },
+      "model": "fiskheroes:item/suit_data_drive_pink_active"
+    },
+    {
+      "predicate": {
+        "fiskcompat:drive_color": 10,
+        "fiskcompat:drive_active": 0
+      },
+      "model": "fiskheroes:item/suit_data_drive_lime"
+    },
+    {
+      "predicate": {
+        "fiskcompat:drive_color": 10,
+        "fiskcompat:drive_active": 1
+      },
+      "model": "fiskheroes:item/suit_data_drive_lime_active"
+    },
+    {
+      "predicate": {
+        "fiskcompat:drive_color": 11,
+        "fiskcompat:drive_active": 0
+      },
+      "model": "fiskheroes:item/suit_data_drive_yellow"
+    },
+    {
+      "predicate": {
+        "fiskcompat:drive_color": 11,
+        "fiskcompat:drive_active": 1
+      },
+      "model": "fiskheroes:item/suit_data_drive_yellow_active"
+    },
+    {
+      "predicate": {
+        "fiskcompat:drive_color": 12,
+        "fiskcompat:drive_active": 0
+      },
+      "model": "fiskheroes:item/suit_data_drive_light_blue"
+    },
+    {
+      "predicate": {
+        "fiskcompat:drive_color": 12,
+        "fiskcompat:drive_active": 1
+      },
+      "model": "fiskheroes:item/suit_data_drive_light_blue_active"
+    },
+    {
+      "predicate": {
+        "fiskcompat:drive_color": 13,
+        "fiskcompat:drive_active": 0
+      },
+      "model": "fiskheroes:item/suit_data_drive_magenta"
+    },
+    {
+      "predicate": {
+        "fiskcompat:drive_color": 13,
+        "fiskcompat:drive_active": 1
+      },
+      "model": "fiskheroes:item/suit_data_drive_magenta_active"
+    },
+    {
+      "predicate": {
+        "fiskcompat:drive_color": 14,
+        "fiskcompat:drive_active": 0
+      },
+      "model": "fiskheroes:item/suit_data_drive_orange"
+    },
+    {
+      "predicate": {
+        "fiskcompat:drive_color": 14,
+        "fiskcompat:drive_active": 1
+      },
+      "model": "fiskheroes:item/suit_data_drive_orange_active"
+    },
+    {
+      "predicate": {
+        "fiskcompat:drive_color": 15,
+        "fiskcompat:drive_active": 0
+      },
+      "model": "fiskheroes:item/suit_data_drive_white"
+    },
+    {
+      "predicate": {
+        "fiskcompat:drive_color": 15,
+        "fiskcompat:drive_active": 1
+      },
+      "model": "fiskheroes:item/suit_data_drive_white_active"
+    }
+  ]
+}

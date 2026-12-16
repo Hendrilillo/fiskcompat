@@ -3,7 +3,29 @@
   "minVersion": "0.8",
   "package": "com.hendrilillo.fiskcompat.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["ServerGamePacketListenerAccessor", "EntityStepMixin"],
-  "client": ["CapeLayerMixin", "LivingEntityRendererMixin", "NightVisionMixin"],
-  "injectors": { "defaultRequire": 1 }
+  "mixins": [
+    "ServerGamePacketListenerAccessor",
+    "EntityStepMixin",
+    "LivingTravelMixin",
+    "FoodRegenMixin",
+    "PlayerPoseMixin",
+    "EntityCollideMixin",
+    "ServerMoveCheckMixin",
+    "LiquidCollisionMixin",
+    "DualSwingMixin"
+  ],
+  "client": [
+    "CapeLayerMixin",
+    "LivingEntityRendererMixin",
+    "NightVisionMixin",
+    "MouseTurnMixin",
+    "LocalPushOutMixin",
+    "PlayerSkinMixin",
+    "HeldItemEntityMixin",
+    "DualOffhandLayerMixin",
+    "DualOffhandFirstPersonMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
 }

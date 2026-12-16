@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "OI ",
+    "LGI",
+    "BW "
+  ],
+  "key": {
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "O": {
+      "tag": "c:storage_blocks/iron"
+    },
+    "L": {
+      "item": "minecraft:lead"
+    },
+    "G": {
+      "item": "fiskheroes:gun_base"
+    },
+    "B": {
+      "item": "minecraft:stone_button"
+    },
+    "W": {
+      "item": "minecraft:spruce_planks"
+    }
+  },
+  "result": {
+    "id": "fiskheroes:grappling_gun",
+    "count": 1
+  }
+}

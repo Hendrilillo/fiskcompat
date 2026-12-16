@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "  T",
+    " TT",
+    "T  "
+  ],
+  "key": {
+    "T": {
+      "item": "fiskheroes:titanium_ingot"
+    }
+  },
+  "result": {
+    "id": "fiskheroes:scimitar_blade",
+    "count": 1
+  }
+}

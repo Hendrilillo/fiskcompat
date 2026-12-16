@@ -67,3 +67,31 @@ Como en Fisk, los sonidos no van dentro del heropack: el heropack dice de dónde
 - `gradle test` carga los heropacks de `../testgame/heropacks` fuera del juego e imprime los errores y la API de Fisk que aún falta.
 - `gradle runAutotest` (con `run/saves/test` creado) abre el juego, monta una escena con trajes, hace capturas en `run/screenshots` y se cierra. Se puede elegir qué trajes con `-Dsuits=sind:mark2,sind:mark3`; con `-Dmode=attacks` prueba los ataques.
 - `docs/api/` tiene las firmas de la API JS de Fisk (para saber qué implementar) y `docs/sind-inventory.md` lo que usa el pack Sind.
+
+## Instalador de heropacks (dentro del juego)
+
+En el menú principal, el botón pequeño a la izquierda del de idioma (o **Mods → FiskCompat → Configurar**) abre la pantalla **Heropacks**:
+
+- A la derecha están los **activados** y a la izquierda los **desactivados**. Para pasar uno de lado, pulsa la flecha de su icono (o haz doble clic). Los desactivados se guardan en `heropacks/.deselected`.
+- **Arrastra** archivos `.zip` de heropacks a la ventana del juego para instalarlos.
+- **Instalar con enlace**: pega un enlace de descarga directa al `.zip`. Si ya tenías ese heropack (mismo dominio), la versión antigua se desactiva.
+- Un nombre en rojo indica que hay dos heropacks activados con el mismo dominio.
+- Al pulsar **Hecho**, los heropacks se recargan sin reiniciar el juego.
+
+## Heropacks con fallos
+
+El mod intenta que los heropacks funcionen aunque tengan errores, sin tocar sus archivos:
+
+- **Scripts que no se pueden leer** (comas o puntos y coma de más, comillas tipográficas, llaves sin cerrar...): se arreglan solos al cargarlos.
+- **JSON con comas de más o que faltan**: se leen igual.
+- **Trajes que fallan a medias**: se usa lo que llegó a cargar.
+- **Efectos que fallan al dibujarse**: se salta ese efecto y el resto del traje se dibuja.
+- **Objetos de Fisk que el mod no tiene** pero que un heropack pide: se crean solos al arrancar, con el nombre y la textura del jar de Fisk.
+
+## Compatibilidad con Sable (opcional)
+
+Con [Sable](https://modrinth.com/mod/sable) instalado, las telarañas, los tentáculos, la pistola gancho, los rayos, las balas, el escudo y los proyectiles funcionan sobre sus barcos (se pegan, los siguen y los empujan). Sin Sable el mod funciona igual.
+
+## Nota sobre el código
+
+El código de las versiones 0.9 a 0.18 se recuperó a partir del jar 0.18.0 (descompilado), así que ha perdido los comentarios y algunos nombres de variables. Para compilar la parte de Sable hay que poner su jar en `libs/` (no se incluye en el repositorio).

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "fiskheroes:blocks/dwarf_star_block_top",
+    "side": "fiskheroes:blocks/dwarf_star_block"
+  }
+}

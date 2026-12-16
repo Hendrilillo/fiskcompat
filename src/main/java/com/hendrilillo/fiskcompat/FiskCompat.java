@@ -1,38 +1,55 @@
 package com.hendrilillo.fiskcompat;
 
+import com.hendrilillo.fiskcompat.content.AutoFiskItems;
+import com.hendrilillo.fiskcompat.content.FiskContent;
 import com.hendrilillo.fiskcompat.data.DataVars;
+import com.hendrilillo.fiskcompat.entity.ModEntities;
+import com.hendrilillo.fiskcompat.fab.Fab;
+import com.hendrilillo.fiskcompat.fab.FabRegistry;
+import com.hendrilillo.fiskcompat.hero.ActiveHero;
 import com.hendrilillo.fiskcompat.hero.HeroRegistry;
 import com.hendrilillo.fiskcompat.item.ModItems;
+import com.hendrilillo.fiskcompat.item.ModParticles;
+import com.hendrilillo.fiskcompat.net.Net;
 import com.hendrilillo.fiskcompat.pack.HeroPackManager;
+import com.hendrilillo.fiskcompat.pack.PackLang;
+import com.hendrilillo.fiskcompat.power.Attacks;
+import com.hendrilillo.fiskcompat.power.Cosmic;
+import com.hendrilillo.fiskcompat.power.PowerRegistry;
+import com.hendrilillo.fiskcompat.power.Spells;
 import com.mojang.logging.LogUtils;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLPaths;
 import org.slf4j.Logger;
 
-/**
- * FiskCompat: carga heropacks de Fisk's Superheroes (1.7.10) en NeoForge 1.21.1.
- * Los heropacks (y el jar original de Fisk, para los recursos base) van en la carpeta "heropacks".
- */
-@Mod(FiskCompat.MODID)
+@Mod("fiskcompat")
 public class FiskCompat {
-    public static final String MODID = "fiskcompat";
-    public static final Logger LOGGER = LogUtils.getLogger();
+   public static final String MODID = "fiskcompat";
+   public static final Logger LOGGER = LogUtils.getLogger();
 
-    public FiskCompat(IEventBus modBus) {
-        ModItems.register(modBus);
-        com.hendrilillo.fiskcompat.entity.ModEntities.register(modBus);
-        com.hendrilillo.fiskcompat.item.ModParticles.register(modBus);
-        com.hendrilillo.fiskcompat.net.Net.register(modBus);
-        reloadHeroPacks();
-    }
+   public FiskCompat(IEventBus modBus) {
+      ModItems.register(modBus);
+      FiskContent.register(modBus);
+      Fab.register(modBus);
+      ModEntities.register(modBus);
+      ModParticles.register(modBus);
+      Net.register(modBus);
+      Attacks.register(modBus);
+      Cosmic.init();
+      Spells.register(modBus);
+      reloadHeroPacks();
+      AutoFiskItems.register();
+   }
 
-    public static void reloadHeroPacks() {
-        HeroPackManager.load(FMLPaths.GAMEDIR.get());
-        DataVars.load();
-        com.hendrilillo.fiskcompat.pack.PackLang.clear();
-        com.hendrilillo.fiskcompat.power.PowerRegistry.clear();
-        com.hendrilillo.fiskcompat.hero.ActiveHero.clearCache();
-        HeroRegistry.loadAll();
-    }
+   public static void reloadHeroPacks() {
+      HeroPackManager.load(FMLPaths.GAMEDIR.get());
+      DataVars.load();
+      PackLang.clear();
+      PowerRegistry.clear();
+      ActiveHero.clearCache();
+      HeroRegistry.loadAll();
+      FabRegistry.clear();
+      Fab.reset();
+   }
 }

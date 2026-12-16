@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "fiskheroes:eternium_shard"
+    }
+  },
+  "result": {
+    "id": "fiskheroes:eternium_block",
+    "count": 1
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "fiskheroes:blocks/suit_database_top",
+    "bottom": "fiskheroes:blocks/suit_database_bottom",
+    "side": "fiskheroes:blocks/suit_database_side"
+  }
+}

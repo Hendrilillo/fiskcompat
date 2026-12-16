@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "fiskheroes:katana"
+    }
+  ],
+  "result": {
+    "id": "fiskheroes:chokuto",
+    "count": 1
+  }
+}

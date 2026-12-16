@@ -1,37 +1,32 @@
 package com.hendrilillo.fiskcompat.hero;
 
+import com.hendrilillo.fiskcompat.util.EntityMap;
 import net.minecraft.world.entity.Entity;
 
-import java.util.Map;
-import java.util.WeakHashMap;
-
-/**
- * Teclas que tiene pulsadas cada jugador (bits). En el servidor llegan por red;
- * en el cliente las rellena ClientKeys para el jugador local.
- */
 public final class KeyState {
-    /** Bits 0-4: habilidades 1-5. */
-    public static final int USE = 1 << 5, ATTACK = 1 << 6, JUMP = 1 << 7, MASK = 1 << 8;
+   public static final int USE = 32;
+   public static final int ATTACK = 64;
+   public static final int JUMP = 128;
+   public static final int MASK = 256;
+   private static final EntityMap<Entity, Integer> HELD = new EntityMap<>();
 
-    private static final com.hendrilillo.fiskcompat.util.EntityMap<Entity, Integer> HELD = new com.hendrilillo.fiskcompat.util.EntityMap<>();
+   private KeyState() {
+   }
 
-    private KeyState() {}
+   public static synchronized void set(Entity e, int mask) {
+      HELD.put(e, mask);
+   }
 
-    public static synchronized void set(Entity e, int mask) {
-        HELD.put(e, mask);
-    }
+   public static synchronized int get(Entity e) {
+      Integer v = HELD.get(e);
+      return v == null ? 0 : v;
+   }
 
-    public static synchronized int get(Entity e) {
-        Integer v = HELD.get(e);
-        return v == null ? 0 : v;
-    }
+   public static int slotBit(int slot) {
+      return slot == -1 ? 64 : abilityBit(slot);
+   }
 
-    /** Bit de una ranura de tecla de Fisk: 1-5 habilidades, -1 el clic izquierdo (atacar). */
-    public static int slotBit(int slot) {
-        return slot == -1 ? ATTACK : abilityBit(slot);
-    }
-
-    public static int abilityBit(int slot) {
-        return slot >= 1 && slot <= 5 ? 1 << (slot - 1) : 0;
-    }
+   public static int abilityBit(int slot) {
+      return slot >= 1 && slot <= 5 ? 1 << slot - 1 : 0;
+   }
 }

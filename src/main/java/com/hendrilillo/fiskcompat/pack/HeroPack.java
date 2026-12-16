@@ -1,8 +1,7 @@
 package com.hendrilillo.fiskcompat.pack;
 
 import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
-
+import com.hendrilillo.fiskcompat.util.LenientJson;
 import java.io.Closeable;
 import java.io.IOException;
 import java.io.InputStream;
@@ -17,107 +16,158 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Stream;
 
-/**
- * Un heropack de Fisk (carpeta, .zip o .jar) que contiene un heropack.json en la raíz
- * y sus recursos bajo assets/&lt;dominio&gt;/.
- */
 public final class HeroPack implements Closeable {
-    private final Path source;
-    private final FileSystem fileSystem;
-    private final Path root;
-    private final JsonObject info;
-    private final String domain;
+   private final Path source;
+   private final FileSystem fileSystem;
+   private final Path root;
+   private final JsonObject info;
+   private final String domain;
 
-    private HeroPack(Path source, FileSystem fileSystem, Path root, JsonObject info) {
-        this.source = source;
-        this.fileSystem = fileSystem;
-        this.root = root;
-        this.info = info;
-        this.domain = info.has("domain") ? info.get("domain").getAsString() : "unknown";
-    }
+   private HeroPack(Path source, FileSystem fileSystem, Path root, JsonObject info) {
+      this.source = source;
+      this.fileSystem = fileSystem;
+      this.root = root;
+      this.info = info;
+      this.domain = info.has("domain") ? info.get("domain").getAsString() : "unknown";
+   }
 
-    /** Abre un heropack o devuelve null si la ruta no es uno. */
-    public static HeroPack open(Path path) throws IOException {
-        FileSystem fs = null;
-        Path root;
-        if (Files.isDirectory(path)) {
-            root = path;
-        } else {
-            String name = path.getFileName().toString().toLowerCase();
-            if (!name.endsWith(".zip") && !name.endsWith(".jar")) return null;
-            fs = FileSystems.newFileSystem(path);
-            root = fs.getPath("/");
-        }
-        Path infoFile = root.resolve("heropack.json");
-        if (!Files.isRegularFile(infoFile)) {
-            if (fs != null) fs.close();
+   public static HeroPack open(Path path) throws IOException {
+      FileSystem fs = null;
+      Path root;
+      if (Files.isDirectory(path)) {
+         root = path;
+      } else {
+         String name = path.getFileName().toString().toLowerCase();
+         if (!name.endsWith(".zip") && !name.endsWith(".jar")) {
             return null;
-        }
-        JsonObject info = JsonParser.parseString(Files.readString(infoFile, StandardCharsets.UTF_8)).getAsJsonObject();
-        return new HeroPack(path, fs, root, info);
-    }
+         }
 
-    public String domain() { return domain; }
-    public JsonObject info() { return info; }
-    public Path source() { return source; }
+         fs = FileSystems.newFileSystem(path);
+         root = fs.getPath("/");
+      }
 
-    public String displayName() {
-        String n = info.has("name") ? info.get("name").getAsString() : domain;
-        return n.replaceAll("§.", "");
-    }
+      Path infoFile = root.resolve("heropack.json");
+      if (!Files.isRegularFile(infoFile)) {
+         Path nested = null;
 
-    private Path resolve(String rel) {
-        return root.resolve(rel.startsWith("/") ? rel.substring(1) : rel);
-    }
+         try (Stream<Path> s = Files.list(root)) {
+            nested = s.filter(x$0 -> Files.isDirectory(x$0))
+               .filter(d -> !d.getFileName().toString().startsWith("__MACOSX"))
+               .filter(d -> Files.isRegularFile(d.resolve("heropack.json")))
+               .findFirst()
+               .orElse(null);
+         } catch (IOException var11) {
+         }
 
-    public boolean has(String rel) {
-        return Files.isRegularFile(resolve(rel));
-    }
-
-    public InputStream open(String rel) throws IOException {
-        return Files.newInputStream(resolve(rel));
-    }
-
-    public String readString(String rel) throws IOException {
-        return Files.readString(resolve(rel), StandardCharsets.UTF_8);
-    }
-
-    /** Lista recursivamente los archivos bajo un directorio relativo (rutas relativas a la raíz, con '/'). */
-    public List<String> listFiles(String relDir) {
-        Path dir = resolve(relDir);
-        List<String> out = new ArrayList<>();
-        if (!Files.isDirectory(dir)) return out;
-        try (Stream<Path> walk = Files.walk(dir)) {
-            walk.filter(Files::isRegularFile).forEach(p -> out.add(root.relativize(p).toString().replace('\\', '/')));
-        } catch (IOException ignored) {
-        }
-        return out;
-    }
-
-    /** Namespaces presentes bajo assets/. */
-    public Set<String> namespaces() {
-        Set<String> out = new LinkedHashSet<>();
-        Path assets = resolve("assets");
-        if (Files.isDirectory(assets)) {
-            try (Stream<Path> s = Files.list(assets)) {
-                s.filter(Files::isDirectory).forEach(p -> {
-                    String n = p.getFileName().toString();
-                    if (n.endsWith("/")) n = n.substring(0, n.length() - 1);
-                    out.add(n);
-                });
-            } catch (IOException ignored) {
+         if (nested == null) {
+            if (fs != null) {
+               fs.close();
             }
-        }
-        return out;
-    }
 
-    @Override
-    public void close() throws IOException {
-        if (fileSystem != null) fileSystem.close();
-    }
+            return null;
+         }
 
-    @Override
-    public String toString() {
-        return domain + " (" + source.getFileName() + ")";
-    }
+         root = nested;
+         infoFile = nested.resolve("heropack.json");
+      }
+
+      JsonObject info;
+      try {
+         info = LenientJson.parse(Files.readString(infoFile, StandardCharsets.UTF_8)).getAsJsonObject();
+      } catch (Exception var8) {
+         info = new JsonObject();
+      }
+
+      HeroPack pack = new HeroPack(path, fs, root, info);
+      if (!info.has("domain")) {
+         for (String ns : pack.namespaces()) {
+            if (!ns.equals("fiskheroes") && !ns.equals("minecraft")) {
+               info.addProperty("domain", ns);
+               return new HeroPack(path, fs, root, info);
+            }
+         }
+      }
+
+      return pack;
+   }
+
+   public String domain() {
+      return this.domain;
+   }
+
+   public JsonObject info() {
+      return this.info;
+   }
+
+   public Path source() {
+      return this.source;
+   }
+
+   public String displayName() {
+      String n = this.info.has("name") ? this.info.get("name").getAsString() : this.domain;
+      return n.replaceAll("\u00a7.", "");
+   }
+
+   private Path resolve(String rel) {
+      return this.root.resolve(rel.startsWith("/") ? rel.substring(1) : rel);
+   }
+
+   public boolean has(String rel) {
+      return Files.isRegularFile(this.resolve(rel));
+   }
+
+   public InputStream open(String rel) throws IOException {
+      return Files.newInputStream(this.resolve(rel));
+   }
+
+   public String readString(String rel) throws IOException {
+      return Files.readString(this.resolve(rel), StandardCharsets.UTF_8);
+   }
+
+   public List<String> listFiles(String relDir) {
+      Path dir = this.resolve(relDir);
+      List<String> out = new ArrayList<>();
+      if (!Files.isDirectory(dir)) {
+         return out;
+      } else {
+         try (Stream<Path> walk = Files.walk(dir)) {
+            walk.filter(x$0 -> Files.isRegularFile(x$0)).forEach(p -> out.add(this.root.relativize(p).toString().replace('\\', '/')));
+         } catch (IOException var9) {
+         }
+
+         return out;
+      }
+   }
+
+   public Set<String> namespaces() {
+      Set<String> out = new LinkedHashSet<>();
+      Path assets = this.resolve("assets");
+      if (Files.isDirectory(assets)) {
+         try (Stream<Path> s = Files.list(assets)) {
+            s.filter(x$0 -> Files.isDirectory(x$0)).forEach(p -> {
+               String n = p.getFileName().toString();
+               if (n.endsWith("/")) {
+                  n = n.substring(0, n.length() - 1);
+               }
+
+               out.add(n);
+            });
+         } catch (IOException var8) {
+         }
+      }
+
+      return out;
+   }
+
+   @Override
+   public void close() throws IOException {
+      if (this.fileSystem != null) {
+         this.fileSystem.close();
+      }
+   }
+
+   @Override
+   public String toString() {
+      return this.domain + " (" + this.source.getFileName() + ")";
+   }
 }

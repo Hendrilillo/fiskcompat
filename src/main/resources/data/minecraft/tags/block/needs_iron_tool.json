@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "fiskheroes:tutridium_ore",
+    "fiskheroes:titanium_ore",
+    "fiskheroes:vibranium_ore",
+    "fiskheroes:titanium_block",
+    "fiskheroes:gold_titanium_block",
+    "fiskheroes:vibranium_block"
+  ]
+}

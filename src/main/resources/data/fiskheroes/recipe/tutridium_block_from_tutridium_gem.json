@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "fiskheroes:tutridium_gem"
+    }
+  },
+  "result": {
+    "id": "fiskheroes:tutridium_block",
+    "count": 1
+  }
+}

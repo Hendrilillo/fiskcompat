@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "fiskheroes:items/quiver"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "fiskcompat:auto": 1
+      },
+      "model": "fiskheroes:item/quiver_auto"
+    }
+  ]
+}
