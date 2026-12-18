@@ -107,7 +107,7 @@ public class BoosterEffect extends EffectObject {
       double e9 = (double)x + 0.5 + 0.4;
       double e10 = (double)z + 0.5 - 0.4;
       double e11 = (double)z + 0.5 + 0.4;
-      VertexConsumer a = ctx.buffers.getBuffer(RenderType.entityTranslucentEmissive(l0.texture()));
+      VertexConsumer a = ctx.buffers.getBuffer(Types.fire(l0.texture()));
       quad(
          a,
          m,
@@ -212,7 +212,7 @@ public class BoosterEffect extends EffectObject {
          (double)v0[0],
          (double)alpha
       );
-      VertexConsumer b = ctx.buffers.getBuffer(RenderType.entityTranslucentEmissive(l1.texture()));
+      VertexConsumer b = ctx.buffers.getBuffer(Types.fire(l1.texture()));
       quad(
          b,
          m,
@@ -330,6 +330,40 @@ public class BoosterEffect extends EffectObject {
             .setOverlay(OverlayTexture.NO_OVERLAY)
             .setLight(15728880)
             .setNormal(n, 0.0F, 1.0F, 0.0F);
+      }
+   }
+
+   /**
+    * Fuego de los propulsores: como en Fisk, a brillo completo y sin la sombra de la luz del mundo (con la de las
+    * entidades normales los dos planos cruzados salían oscuros, como rectángulos marrones o grises).
+    */
+   public static final class Types extends RenderType {
+      private static final java.util.function.Function<net.minecraft.resources.ResourceLocation, RenderType> FIRE = net.minecraft.Util.memoize(
+         tex -> create(
+            "fiskcompat_booster_fire",
+            com.mojang.blaze3d.vertex.DefaultVertexFormat.NEW_ENTITY,
+            com.mojang.blaze3d.vertex.VertexFormat.Mode.QUADS,
+            1536,
+            false,
+            true,
+            CompositeState.builder()
+               .setShaderState(RENDERTYPE_EYES_SHADER)
+               .setTextureState(new TextureStateShard(tex, false, false))
+               .setTransparencyState(TRANSLUCENT_TRANSPARENCY)
+               .setCullState(NO_CULL)
+               .setWriteMaskState(COLOR_WRITE)
+               .createCompositeState(false)
+         )
+      );
+
+      private Types() {
+         super("fiskcompat_dummy", com.mojang.blaze3d.vertex.DefaultVertexFormat.NEW_ENTITY, com.mojang.blaze3d.vertex.VertexFormat.Mode.QUADS, 256, false, false, () -> {
+         }, () -> {
+         });
+      }
+
+      public static RenderType fire(net.minecraft.resources.ResourceLocation tex) {
+         return FIRE.apply(tex);
       }
    }
 }

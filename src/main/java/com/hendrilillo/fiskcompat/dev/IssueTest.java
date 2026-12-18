@@ -487,7 +487,9 @@ final class IssueTest {
       if (System.getProperty("vars", "").startsWith("tspfly")) {
          String[] fv = System.getProperty("vars").split(",");
          if (t == 0) {
-            mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+            mc.options.setCameraType(fv.length > 5 && fv[5].equals("front") ? CameraType.THIRD_PERSON_FRONT : CameraType.THIRD_PERSON_BACK);
+            mc.options.hideGui = true;
+            mc.options.particles().set(net.minecraft.client.ParticleStatus.MINIMAL);
             server(mc, sp -> {
                var key2 = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, net.minecraft.resources.ResourceLocation.parse(fv[1]));
                var dim = sp.server.getLevel(key2);
@@ -498,31 +500,32 @@ final class IssueTest {
                }
                sp.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
                if (dim != null) {
-                  sp.teleportTo(dim, 182754.5, fv.length > 4 ? Double.parseDouble(fv[4]) : 1490.0, -43910.5, 142.5F, 43.5F);
+                  sp.teleportTo(dim, 182754.5, fv.length > 4 ? Double.parseDouble(fv[4]) : 1490.0, -43910.5, 142.5F, fv.length > 5 && (fv[5].equals("front") || fv[5].equals("backlevel")) ? 10.0F : 43.5F);
                }
             });
          }
 
-         if (t == 60 || t == 62) {
-            KeyMapping.click(mc.options.keyJump.getKey());
-            mc.options.keyJump.setDown(true);
-         }
-
-         if (t == 61 || t == 63) {
-            mc.options.keyJump.setDown(false);
+         if (t >= 20 && t <= 60 && mc.player != null && !Boolean.TRUE.equals(DataStore.get(mc.player, "fiskheroes:flying"))) {
+            DataStore.set(mc.player, "fiskheroes:flying", true);
+            server(mc, sp -> DataStore.set(sp, "fiskheroes:flying", true));
          }
 
          boolean fwd = fv.length > 3 && fv[3].equals("fwd");
          if (fwd && t == 90) {
             mc.options.keyUp.setDown(true);
+            if (fv.length > 6 && fv[6].equals("sprint")) {
+               mc.options.keySprint.setDown(true);
+               mc.player.setSprinting(true);
+            }
          }
 
          if (t >= 70 && t <= 160 && mc.player != null) {
             var p = mc.player;
-            log("tspfly: t={} dim={} pos={} {} {} dm={} yRot={} body={} head={} xRot={} pose={} flying={} noGrav={} onGround={} grav={} frozen={}",
+            if (t % 10 == 0) log("tspfly: t={} dim={} pos={} {} {} dm={} yRot={} body={} head={} xRot={} pose={} flying={} noGrav={} onGround={} grav={} frozen={} boost={} r={} l={}",
                t, p.level().dimension().location(), String.format("%.3f", p.getX()), String.format("%.3f", p.getY()), String.format("%.3f", p.getZ()),
                p.getDeltaMovement(), String.format("%.1f", p.getYRot()), String.format("%.1f", p.yBodyRot), String.format("%.1f", p.yHeadRot), String.format("%.1f", p.getXRot()),
-               p.getPose(), DataStore.get(p, "fiskheroes:flying"), p.isNoGravity(), p.onGround(), p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.GRAVITY), p.getTicksFrozen());
+               p.getPose(), DataStore.get(p, "fiskheroes:flying"), p.isNoGravity(), p.onGround(), p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.GRAVITY), p.getTicksFrozen(),
+               DataStore.get(p, "fiskheroes:dyn/booster_timer"), DataStore.get(p, "fiskheroes:dyn/booster_r_timer"), DataStore.get(p, "fiskheroes:dyn/booster_l_timer"));
          }
 
          if (t == 100 || t == 101 || t == 130 || t == 131 || t == 150) {
