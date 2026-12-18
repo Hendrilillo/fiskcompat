@@ -1,7 +1,6 @@
 package com.hendrilillo.fiskcompat.mixin.compat;
 
-import com.hendrilillo.fiskcompat.api.JSEntity;
-import com.hendrilillo.fiskcompat.hero.ActiveHero;
+import com.hendrilillo.fiskcompat.compat.SpaceSuits;
 import net.minecraft.world.entity.LivingEntity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
@@ -12,7 +11,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 /**
  * Tizio's Space Project (opcional): un traje de heropack que puede respirar en el espacio (propiedad BREATHE_SPACE de
  * Fisk, la que usan los Iron Man con el casco cerrado, Superman...) cuenta como traje espacial completo: da oxígeno y
- * aísla del frío y el calor del espacio. Si el mod no está instalado, esto no hace nada.
+ * aísla del frío y el calor del espacio. También cuentan los trajes de config/fiskcompat-espacio.txt (ver SpaceSuits).
+ * Si el mod no está instalado, esto no hace nada.
  */
 @Pseudo
 @Mixin(targets = "tizio.dev.tsp.core.handlers.oxygen.OxygenManager", remap = false)
@@ -32,16 +32,10 @@ public abstract class TizioSpaceSuitMixin {
    }
 
    private static boolean spaceProof(LivingEntity entity) {
-      if (entity == null) {
+      try {
+         return SpaceSuits.protects(entity);
+      } catch (Throwable e) {
          return false;
-      } else {
-         ActiveHero hero = ActiveHero.of(entity);
-
-         try {
-            return hero != null && hero.hasProperty(JSEntity.of(entity), "BREATHE_SPACE");
-         } catch (Throwable var3) {
-            return false;
-         }
       }
    }
 }

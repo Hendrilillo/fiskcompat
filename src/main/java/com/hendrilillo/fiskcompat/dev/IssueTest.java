@@ -450,6 +450,92 @@ final class IssueTest {
          return;
       }
 
+      if (System.getProperty("vars", "").startsWith("tspsuit")) {
+         String[] fv = System.getProperty("vars").split(",");
+         if (t == 0) {
+            server(mc, sp -> {
+               var dim = sp.server.getLevel(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, net.minecraft.resources.ResourceLocation.parse("tsp:space")));
+               com.hendrilillo.fiskcompat.item.SuitItem[] items = com.hendrilillo.fiskcompat.item.ModItems.suitItems();
+               net.minecraft.world.entity.EquipmentSlot[] slots = {net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST, net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET};
+               for (int i = 0; i < 4; i++) {
+                  sp.setItemSlot(slots[i], items[i].create(fv[1]));
+               }
+               sp.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+               sp.getAbilities().flying = false;
+               sp.teleportTo(dim, 182754.5, 1490.0, -43910.5, 0.0F, 0.0F);
+            });
+         }
+
+         if (fv.length > 2 && t == 300) {
+            server(mc, sp -> DataStore.set(sp, "fiskheroes:mask_open", true));
+         }
+
+         if (t > 0 && t % 50 == 0 && t <= 500) {
+            final int tt = t;
+            server(mc, sp -> log("tspsuit: {} t={} en {} oxígeno={} temperatura={} congelado={} vida={} casco_abierto={}", fv[1], tt, sp.level().dimension().location(),
+               String.format("%.2f", sp.getPersistentData().getFloat("tsp_oxygen")), String.format("%.2f", sp.getPersistentData().getFloat("tsp_temperature")),
+               sp.getTicksFrozen(), sp.getHealth(), DataStore.get(sp, "fiskheroes:mask_open")));
+         }
+
+         if (t == 510) {
+            mc.stop();
+         }
+
+         return;
+      }
+
+      if (System.getProperty("vars", "").startsWith("tspfly")) {
+         String[] fv = System.getProperty("vars").split(",");
+         if (t == 0) {
+            mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+            server(mc, sp -> {
+               var key2 = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, net.minecraft.resources.ResourceLocation.parse(fv[1]));
+               var dim = sp.server.getLevel(key2);
+               com.hendrilillo.fiskcompat.item.SuitItem[] items = com.hendrilillo.fiskcompat.item.ModItems.suitItems();
+               net.minecraft.world.entity.EquipmentSlot[] slots = {net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST, net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET};
+               for (int i = 0; i < 4; i++) {
+                  sp.setItemSlot(slots[i], items[i].create(fv[2]));
+               }
+               sp.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+               if (dim != null) {
+                  sp.teleportTo(dim, 182754.5, fv.length > 4 ? Double.parseDouble(fv[4]) : 1490.0, -43910.5, 142.5F, 43.5F);
+               }
+            });
+         }
+
+         if (t == 60 || t == 62) {
+            KeyMapping.click(mc.options.keyJump.getKey());
+            mc.options.keyJump.setDown(true);
+         }
+
+         if (t == 61 || t == 63) {
+            mc.options.keyJump.setDown(false);
+         }
+
+         boolean fwd = fv.length > 3 && fv[3].equals("fwd");
+         if (fwd && t == 90) {
+            mc.options.keyUp.setDown(true);
+         }
+
+         if (t >= 70 && t <= 160 && mc.player != null) {
+            var p = mc.player;
+            log("tspfly: t={} dim={} pos={} {} {} dm={} yRot={} body={} head={} xRot={} pose={} flying={} noGrav={} onGround={} grav={} frozen={}",
+               t, p.level().dimension().location(), String.format("%.3f", p.getX()), String.format("%.3f", p.getY()), String.format("%.3f", p.getZ()),
+               p.getDeltaMovement(), String.format("%.1f", p.getYRot()), String.format("%.1f", p.yBodyRot), String.format("%.1f", p.yHeadRot), String.format("%.1f", p.getXRot()),
+               p.getPose(), DataStore.get(p, "fiskheroes:flying"), p.isNoGravity(), p.onGround(), p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.GRAVITY), p.getTicksFrozen());
+         }
+
+         if (t == 100 || t == 101 || t == 130 || t == 131 || t == 150) {
+            AutoTestClient.shot(mc, "tspfly_" + t + ".png");
+         }
+
+         if (t == 170) {
+            mc.stop();
+         }
+
+         return;
+      }
+
       if (System.getProperty("vars", "").startsWith("tspexit")) {
          if (t == 0) {
             server(mc, sp -> {

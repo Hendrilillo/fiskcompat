@@ -14,7 +14,8 @@
     "LiquidCollisionMixin",
     "DualSwingMixin",
     "compat.AviateColdMixin",
-    "compat.TizioSpaceSuitMixin"
+    "compat.TizioSpaceSuitMixin",
+    "compat.TizioTemperatureMixin"
   ],
   "client": [
     "CapeLayerMixin",

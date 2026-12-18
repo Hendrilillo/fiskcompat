@@ -166,3 +166,10 @@ altura de Aviate: la nieve polvo congela igual que siempre. Sin Aviate instalado
 Si tienes Tizio's Space Project, los trajes que pueden respirar en el espacio (la propiedad `BREATHE_SPACE` de los
 heropacks: Iron Man con el casco cerrado, Superman...) cuentan como traje espacial completo: dan oxígeno y aíslan del
 frío y el calor del espacio, igual que los trajes del propio mod. Sin ese mod instalado no hace nada.
+
+Además, `config/fiskcompat-espacio.txt` añade más trajes. Por defecto: todos los Iron Man del Mark 4 en adelante, War
+Machine (menos el Mk1) e Iron Spider de Soul Industries. Esos dan oxígeno con el casco cerrado y protegen del frío
+siempre. Una línea con `frio:` delante solo protege del frío; con `-` delante excluye un traje. Se aplica al guardar.
+
+Para usar Tizio en un mundo de Earth Platform hace falta un datapack que diga que la Tierra es `earthplatform:cubic`
+(sobrescribe `data/tsp/solar_systems/solar_system.json`).
