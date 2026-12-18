@@ -44,7 +44,11 @@ public class EffectObject extends AbstractJSObject {
    protected boolean zyx;
 
    public static double num(Object o) {
-      return o instanceof Number n ? n.doubleValue() : 0.0;
+      if (o instanceof Number n) {
+         return n.doubleValue();
+      } else {
+         return o instanceof Boolean b ? (b ? 1.0 : 0.0) : 0.0;
+      }
    }
 
    static double arg(Object[] a, int i, double def) {
