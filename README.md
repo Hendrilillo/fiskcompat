@@ -160,3 +160,9 @@ creativo), aldeanos, gólems y amigos.
 
 Si tienes Create: Aviate, los trajes que pueden volar (o planear) no pasan frío por la altura. Solo afecta al frío de
 altura de Aviate: la nieve polvo congela igual que siempre. Sin Aviate instalado no hace nada.
+
+## Tizio's Space Project
+
+Si tienes Tizio's Space Project, los trajes que pueden respirar en el espacio (la propiedad `BREATHE_SPACE` de los
+heropacks: Iron Man con el casco cerrado, Superman...) cuentan como traje espacial completo: dan oxígeno y aíslan del
+frío y el calor del espacio, igual que los trajes del propio mod. Sin ese mod instalado no hace nada.

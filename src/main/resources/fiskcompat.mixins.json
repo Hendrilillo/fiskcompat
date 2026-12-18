@@ -13,7 +13,8 @@
     "ServerMoveCheckMixin",
     "LiquidCollisionMixin",
     "DualSwingMixin",
-    "compat.AviateColdMixin"
+    "compat.AviateColdMixin",
+    "compat.TizioSpaceSuitMixin"
   ],
   "client": [
     "CapeLayerMixin",

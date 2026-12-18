@@ -466,6 +466,7 @@ final class IssueTest {
 
          if (t == 20 || t == 50) {
             server(mc, sp -> {
+               log("tizio: traje espacial={} piezas={}", tizio.dev.tsp.core.handlers.oxygen.OxygenManager.hasFullSpaceSuit(sp), tizio.dev.tsp.core.handlers.oxygen.OxygenManager.getEquippedSpaceSuitPieces(sp));
                for (int i = 0; i < 20; i++) {
                   com.cappe.aviate.content.AltitudeCold.chill(sp);
                }

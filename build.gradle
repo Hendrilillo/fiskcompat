@@ -117,4 +117,5 @@ if (!file("libs/sable-neoforge-1.21.1-2.0.6.jar").exists()) {
 // Copia de prueba de la función de frío de Create: Aviate: solo para el entorno de pruebas, nunca dentro del mod
 tasks.named('jar') {
     exclude 'com/cappe/**'
+    exclude 'tizio/**'
 }
