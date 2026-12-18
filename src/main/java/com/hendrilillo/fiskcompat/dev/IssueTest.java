@@ -450,6 +450,38 @@ final class IssueTest {
          return;
       }
 
+      if (System.getProperty("vars", "").startsWith("aviate")) {
+         if (t == 10 || t == 40) {
+            String suit = t == 10 ? System.getProperty("vars").split(",")[1] : System.getProperty("vars").split(",")[2];
+            server(mc, sp -> {
+               com.hendrilillo.fiskcompat.item.SuitItem[] items = com.hendrilillo.fiskcompat.item.ModItems.suitItems();
+               net.minecraft.world.entity.EquipmentSlot[] slots = {net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST, net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET};
+               for (int i = 0; i < 4; i++) {
+                  sp.setItemSlot(slots[i], items[i].create(suit));
+               }
+
+               sp.setTicksFrozen(0);
+            });
+         }
+
+         if (t == 20 || t == 50) {
+            server(mc, sp -> {
+               for (int i = 0; i < 20; i++) {
+                  com.cappe.aviate.content.AltitudeCold.chill(sp);
+               }
+
+               var hero = com.hendrilillo.fiskcompat.hero.ActiveHero.of(sp);
+               log("aviate: traje {} frío acumulado={} (0 = protegido)", hero == null ? null : hero.def.id(), sp.getTicksFrozen());
+            });
+         }
+
+         if (t == 60) {
+            mc.stop();
+         }
+
+         return;
+      }
+
       if (System.getProperty("vars", "").startsWith("sweep")) {
          sweep(mc, t);
          return;

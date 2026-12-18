@@ -155,3 +155,8 @@ probabilidad de soltar piezas). Respeta la regla `doMobSpawning` y la dificultad
 
 Los amigos se quedan cerca de donde los pusiste y atacan a monstruos y villanos; los enemigos atacan a jugadores (no en
 creativo), aldeanos, gólems y amigos.
+
+## Create: Aviate
+
+Si tienes Create: Aviate, los trajes que pueden volar (o planear) no pasan frío por la altura. Solo afecta al frío de
+altura de Aviate: la nieve polvo congela igual que siempre. Sin Aviate instalado no hace nada.

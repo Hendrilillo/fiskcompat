@@ -12,7 +12,8 @@
     "EntityCollideMixin",
     "ServerMoveCheckMixin",
     "LiquidCollisionMixin",
-    "DualSwingMixin"
+    "DualSwingMixin",
+    "compat.AviateColdMixin"
   ],
   "client": [
     "CapeLayerMixin",
