@@ -103,5 +103,6 @@
   "msg.fiskcompat.equip.occupied": "There is already a %s stored: take it out first with an empty hand",
   "msg.fiskcompat.equip.stored": "Stored: %s (%s of %s)",
   "msg.fiskcompat.equip.empty": "Nothing stored in %s",
-  "msg.fiskcompat.equip.taken": "Taken out: %s"
+  "msg.fiskcompat.equip.taken": "Taken out: %s",
+  "gui.fiskcompat.report.mypacks": "Your heropacks (automatic install)"
 }

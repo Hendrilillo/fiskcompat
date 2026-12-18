@@ -127,3 +127,14 @@ defecto). Con la mano vacía, la misma tecla saca lo último que guardaste.
 Gantry: ponte las 4 piezas del gantry, guarda las 4 piezas de un traje compatible (Mark 2, 3, 4, 6 o War Machine Mk 1), ponte
 sobre un cuadrado de 5x5 pistones y pulsa la tecla 1. Al terminar, el gantry queda guardado como "traje en miniatura" en el
 equipo del traje nuevo; al usar un traje en miniatura (clic derecho) te lo pones.
+
+## Tus heropacks se instalan solos
+
+Al arrancar, FiskCompat instala los heropacks que faltan de esta lista (los que se han probado con el mod): Soul Industries,
+Secret Heroes, Knights, JMCT, Advanced Heroes, Burden, CW Heropack, DFisk, Spider Addon, Spider Freaks, Spiders Heropack,
+Superior (Iron Spider), The Pack With Things y The Melon Farm.
+
+- Se bajan de CurseForge con **tu** clave (`config/fiskcompat-curseforge.txt`); el mod no lleva ninguna ni ningún heropack.
+- Los que su autor no deja descargar desde otros programas se saltan; el **Informe** dice cuáles son para bajarlos a mano.
+- Cada uno se instala una sola vez (queda apuntado en `config/fiskcompat-mispacks.txt`): si lo borras, no vuelve.
+- Puede bajar una versión más nueva que la que se probó.

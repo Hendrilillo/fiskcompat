@@ -50,6 +50,16 @@ public class ReportScreen extends Screen {
    private void build() {
       this.lines.clear();
       Map<String, Map<AutoFix.Kind, Map<String, Integer>>> snap = AutoFix.snapshot();
+      if (!com.hendrilillo.fiskcompat.pack.MyPacks.lastReport.isEmpty()) {
+         this.add(Component.translatable("gui.fiskcompat.report.mypacks").getString(), 0xFFFFFF, 0);
+
+         for (String l : com.hendrilillo.fiskcompat.pack.MyPacks.lastReport) {
+            this.add(l, l.contains(": instalado") ? 0x55FF55 : 0xFFAA00, 8);
+         }
+
+         this.lines.add(new Line(FormattedCharSequence.EMPTY, 0, 0));
+      }
+
       if (snap.isEmpty()) {
          this.add(Component.translatable("gui.fiskcompat.report.empty").getString(), 0x55FF55, 0);
       } else {

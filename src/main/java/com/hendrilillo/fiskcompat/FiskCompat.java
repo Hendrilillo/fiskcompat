@@ -44,6 +44,11 @@ public class FiskCompat {
          reloadHeroPacks();
       }
 
+      // Tus heropacks de siempre, si faltan y hay clave de CurseForge
+      if (com.hendrilillo.fiskcompat.pack.MyPacks.ensure()) {
+         reloadHeroPacks();
+      }
+
       AutoFiskItems.register();
    }
 

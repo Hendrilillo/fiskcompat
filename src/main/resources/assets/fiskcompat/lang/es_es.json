@@ -103,5 +103,6 @@
   "msg.fiskcompat.equip.occupied": "Ya hay un %s guardado: sácalo antes con la mano vacía",
   "msg.fiskcompat.equip.stored": "Guardado: %s (%s de %s)",
   "msg.fiskcompat.equip.empty": "No hay nada guardado en %s",
-  "msg.fiskcompat.equip.taken": "Sacado: %s"
+  "msg.fiskcompat.equip.taken": "Sacado: %s",
+  "gui.fiskcompat.report.mypacks": "Tus heropacks (instalación automática)"
 }
