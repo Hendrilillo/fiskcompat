@@ -466,7 +466,12 @@ final class IssueTest {
 
          if (t == 20 || t == 50) {
             server(mc, sp -> {
-               log("tizio: traje espacial={} piezas={}", tizio.dev.tsp.core.handlers.oxygen.OxygenManager.hasFullSpaceSuit(sp), tizio.dev.tsp.core.handlers.oxygen.OxygenManager.getEquippedSpaceSuitPieces(sp));
+               try {
+                  Class<?> om = Class.forName("tizio.dev.tsp.core.handlers.oxygen.OxygenManager");
+                  log("tizio: traje espacial={} piezas={}", om.getMethod("hasFullSpaceSuit", net.minecraft.world.entity.LivingEntity.class).invoke(null, sp), om.getMethod("getEquippedSpaceSuitPieces", net.minecraft.world.entity.LivingEntity.class).invoke(null, sp));
+               } catch (Throwable e) {
+                  log("tizio: no está ({})", e.toString());
+               }
                for (int i = 0; i < 20; i++) {
                   com.cappe.aviate.content.AltitudeCold.chill(sp);
                }
