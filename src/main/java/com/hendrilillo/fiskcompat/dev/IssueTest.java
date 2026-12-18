@@ -122,6 +122,117 @@ final class IssueTest {
       }
    }
 
+   private static int[] SWEEP = new int[]{0, 1, 2, 3, 4, 5, 4, 3, 5, 4, 3, 5, 4};
+
+   static {
+      String[] v = System.getProperty("vars", "").split(",");
+      if (v.length > 1 && v[0].equals("sweep")) {
+         SWEEP = new int[v.length - 1];
+         for (int i = 1; i < v.length; i++) {
+            SWEEP[i - 1] = Integer.parseInt(v[i]);
+         }
+      }
+   }
+   private static java.util.Map<String, Object> before;
+
+   /** Prueba cada tecla del traje: la mantiene con clics contra un gólem y apunta el daño y lo que se activa. */
+   private static void sweep(Minecraft mc, int t) {
+      if (t == 0) {
+         mc.options.hideGui = false;
+         mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+         server(mc, sp -> {
+            int y = sp.blockPosition().getY();
+            for (int x = -8; x <= 8; x++) {
+               for (int z = -6; z <= 16; z++) {
+                  sp.level().setBlockAndUpdate(new BlockPos(sp.getBlockX() + x, y - 1, sp.getBlockZ() + z), Blocks.STONE.defaultBlockState());
+               }
+            }
+
+            sp.getInventory().items.replaceAll(i -> net.minecraft.world.item.ItemStack.EMPTY);
+            for (net.minecraft.world.entity.Entity old : sp.level().getEntities(sp, sp.getBoundingBox().inflate(60.0), x -> !(x instanceof net.minecraft.world.entity.player.Player))) {
+               old.discard();
+            }
+
+            sp.connection.teleport(sp.getX(), sp.getY(), sp.getZ(), 0.0F, 10.0F);
+            IronGolem g = EntityType.IRON_GOLEM.create(sp.serverLevel());
+            g.setNoAi(true);
+            g.setPos(sp.getX(), sp.getY(), sp.getZ() + 3.0);
+            g.setPersistenceRequired();
+            sp.level().addFreshEntity(g);
+            zombie = g;
+         });
+      }
+
+      int step = (t - 30) / 70;
+      int at = (t - 30) % 70;
+      if (t >= 30 && step < SWEEP.length) {
+         int slot = SWEEP[step];
+         KeyMapping key = slot == 0 ? null : ClientKeys.ABILITIES[slot - 1];
+         if (at == 0) {
+            server(mc, sp -> {
+               zombie.setHealth(zombie.getMaxHealth());
+               zombie.invulnerableTime = 0;
+               sp.connection.teleport(sp.getX(), sp.getY(), sp.getZ(), 0.0F, 10.0F);
+               before = new java.util.HashMap<>(DataStore.all(sp));
+               var hero0 = com.hendrilillo.fiskcompat.hero.ActiveHero.of(sp);
+               var js0 = com.hendrilillo.fiskcompat.api.JSEntity.of(sp);
+               StringBuilder ks = new StringBuilder();
+               for (int sl = 1; sl <= 5; sl++) {
+                  ks.append(" ").append(sl).append("=").append(hero0 == null ? "-" : hero0.keysInSlot(js0, sl));
+               }
+
+               var nbt = sp.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).get(net.minecraft.core.component.DataComponents.CUSTOM_DATA);
+               log("sweep: inicio paso {} teclas:{} | nanites2={} timer2={} counter={} slot={} swapper={}", step, ks, DataStore.get(sp, "sind:dyn/nanites2"), DataStore.get(sp, "sind:dyn/nanite_timer2"), DataStore.get(sp, "sind:dyn/nanite_counter"), DataStore.get(sp, "sind:dyn/slot"), nbt == null ? null : nbt.copyTag().getByte("Swapper"));
+            });
+            if (key != null) {
+               KeyMapping.click(key.getKey());
+               key.setDown(true);
+            }
+         }
+
+         if (at > 4 && at < 45 && at % 4 == 0) {
+            KeyMapping.click(mc.options.keyAttack.getKey());
+         }
+
+         if (at == 3) {
+            mc.options.keyUse.setDown(true);
+         }
+
+         if (at == 25) {
+            AutoTestClient.shot(mc, "sweep_" + step + "_k" + slot + ".png");
+         }
+
+         if (at == 45) {
+            if (key != null) {
+               key.setDown(false);
+            }
+
+            mc.options.keyUse.setDown(false);
+            server(mc, sp -> {
+               StringBuilder changed = new StringBuilder();
+               DataStore.all(sp).forEach((k, v) -> {
+                  Object o = before.get(k);
+                  if (!java.util.Objects.equals(o, v) && !k.contains("prev") && !(v instanceof Float f && o instanceof Float of && Math.abs(f - of) < 0.05F)) {
+                     changed.append(' ').append(k).append('=').append(v);
+                  }
+               });
+               var hero = com.hendrilillo.fiskcompat.hero.ActiveHero.of(sp);
+               var js = com.hendrilillo.fiskcompat.api.JSEntity.of(sp);
+               StringBuilder keys = new StringBuilder();
+               if (hero != null && slot > 0) {
+                  keys.append(hero.keysInSlot(js, slot));
+               }
+
+               log("sweep: paso {} tecla {} {} daño={} cambios:{}", step, slot, keys, zombie.getMaxHealth() - zombie.getHealth(), changed);
+            });
+         }
+      }
+
+      if (t == 30 + SWEEP.length * 70 + 10) {
+         mc.stop();
+      }
+   }
+
    private static int count(ServerPlayer sp, boolean hostile) {
       return sp.level().getEntitiesOfClass(com.hendrilillo.fiskcompat.entity.HeroNpcEntity.class, sp.getBoundingBox().inflate(80.0), n -> n.isHostile() == hostile).size();
    }
@@ -339,6 +450,11 @@ final class IssueTest {
          return;
       }
 
+      if (System.getProperty("vars", "").startsWith("sweep")) {
+         sweep(mc, t);
+         return;
+      }
+
       if (System.getProperty("vars", "").startsWith("npc")) {
          npcTest(mc, t);
          return;
@@ -351,10 +467,71 @@ final class IssueTest {
 
       String[] vars = System.getProperty("vars", "5").split(",");
       KeyMapping key = ClientKeys.ABILITIES[Integer.parseInt(vars[0]) - 1];
+      double farAt = 0.0;
+      long bigTime = -1L;
+      for (String v : vars) {
+         if (v.startsWith("far:")) {
+            farAt = Double.parseDouble(v.substring(4));
+         }
+
+         if (v.startsWith("time:")) {
+            bigTime = Long.parseLong(v.substring(5));
+         }
+      }
+
+      String dimTok = null;
+      for (String v : vars) {
+         if (v.startsWith("dim:")) {
+            dimTok = v.substring(4);
+         }
+      }
+
+      if (dimTok != null) {
+         final String dname = dimTok;
+         final double fa = farAt;
+         if (t == 0) {
+            server(mc, sp -> {
+               var key2 = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, net.minecraft.resources.ResourceLocation.parse(dname));
+               var dim = sp.server.getLevel(key2);
+               if (dim != null) {
+                  sp.teleportTo(dim, fa + 0.5, 200.0, fa + 0.5, 0.0F, 0.0F);
+               }
+            });
+         }
+
+         if (t < 300) {
+            return;
+         }
+
+         t -= 300;
+         if (t == 0) {
+            server(mc, sp -> {
+               var lv = sp.serverLevel();
+               int top = lv.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, sp.getBlockX(), sp.getBlockZ()) + 2;
+               sp.connection.teleport(sp.getX(), (double)top, sp.getZ(), 0.0F, 0.0F);
+               var src = sp.server.createCommandSourceStack().withLevel(lv).withPermission(4);
+               sp.server.getCommands().performPrefixedCommand(src, "time set noon");
+               sp.server.getCommands().performPrefixedCommand(src, "weather clear 99999");
+            });
+            farAt = 0.0;
+         }
+      }
+
+      final double farF = dimTok != null ? 0.0 : farAt;
+      final long timeF = bigTime;
       if (t == 0) {
          mc.options.hideGui = false;
          mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
          server(mc, sp -> {
+            if (timeF >= 0L) {
+               ((net.minecraft.world.level.storage.ServerLevelData)sp.serverLevel().getLevelData()).setGameTime(timeF);
+            }
+
+            if (farF != 0.0) {
+               sp.connection.teleport(farF + 0.5, sp.getY(), farF + 0.5, 0.0F, 0.0F);
+               sp.serverLevel().getChunkAt(sp.blockPosition());
+            }
+
             int y = sp.blockPosition().getY();
             for (int x = -6; x <= 6; x++) {
                for (int z = -6; z <= 12; z++) {
@@ -401,6 +578,10 @@ final class IssueTest {
       if (t > 20 && t < 140 && t % 10 == 0) {
          StringBuilder sb = new StringBuilder();
          for (int i = 1; i < vars.length; i++) {
+            if (vars[i].contains(":") && (vars[i].startsWith("far:") || vars[i].startsWith("time:") || vars[i].startsWith("dim:"))) {
+               continue;
+            }
+
             sb.append(' ').append(vars[i]).append('=').append(DataStore.get(mc.player, vars[i]));
          }
 
@@ -415,7 +596,7 @@ final class IssueTest {
          mc.options.setCameraType(CameraType.FIRST_PERSON);
       }
 
-      if (t == 50 || t == 52 || t == 54) {
+      if (t >= 50 && t <= 57) {
          AutoTestClient.shot(mc, "issue_fp_" + t + ".png");
       }
 

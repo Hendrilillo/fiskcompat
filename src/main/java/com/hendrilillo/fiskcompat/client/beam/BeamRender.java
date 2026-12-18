@@ -33,6 +33,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.util.Mth;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -110,9 +111,35 @@ public final class BeamRender {
       return inWorld;
    }
 
+   /**
+    * Dónde está el personaje respecto a la cámara según lo que se está dibujando. Normalmente es su posición menos la de
+    * la cámara, pero algunos mods (Earth Platform, Sable...) dibujan respecto a otro punto de referencia para no perder
+    * precisión lejos del centro del mapa. Los pies del modelo están siempre en el punto (0, 1.501, 0) del modelo, así que
+    * se mira ahí. Devuelve cuánto hay que sumar a lo capturado para tenerlo respecto a la cámara (casi siempre cero).
+    */
+   public static Vector3f originFix(LivingEntity e, PoseStack pose, float pt) {
+      Vector3f feet = pose.last().pose().transformPosition(0.0F, 1.501F, 0.0F, new Vector3f());
+      Vec3 cam = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
+      Vector3f rel = new Vector3f(
+         (float)(Mth.lerp((double)pt, e.xo, e.getX()) - cam.x), (float)(Mth.lerp((double)pt, e.yo, e.getY()) - cam.y), (float)(Mth.lerp((double)pt, e.zo, e.getZ()) - cam.z)
+      );
+      Vector3f delta = rel.sub(feet, new Vector3f());
+      if (Boolean.getBoolean("fiskcompat.debugStages")) {
+         FiskCompat.LOGGER.info("[stage] originFix {} feet={} delta={}", e.getName().getString(), feet, delta);
+      }
+
+      // Diferencias pequeñas son del propio modelo (agacharse, tamaño...): solo se corrige un desplazamiento de verdad
+      return delta.lengthSquared() > 2.25F ? delta : new Vector3f();
+   }
+
    public static void capture(LivingEntity e, JSEntity js, HeroRendererScript r, SuitModel<?> model, PoseStack pose, float pt) {
+      if (Boolean.getBoolean("fiskcompat.debugStages")) {
+         FiskCompat.LOGGER.info("[stage] capture {} inWorld={} ya={}", e.getName().getString(), inWorld, CAPTURED.containsKey(e));
+      }
+
       if (inWorld && !CAPTURED.containsKey(e)) {
          List<BeamRender.Start> list = new ArrayList<>();
+         Vector3f fix = originFix(e, pose, pt);
 
          for (Object o : r.properties()) {
             if (o instanceof PropertyBinding) {
@@ -129,7 +156,7 @@ public final class BeamRender {
                         pose.translate(entry.offset()[0] / 16.0F, entry.offset()[1] / 16.0F, entry.offset()[2] / 16.0F);
                      }
 
-                     Vector3f pos = pose.last().pose().transformPosition(0.0F, 0.0F, 0.0F, new Vector3f());
+                     Vector3f pos = pose.last().pose().transformPosition(0.0F, 0.0F, 0.0F, new Vector3f()).add(fix);
                      pose.popPose();
                      list.add(new BeamRender.Start(pb, entry, pos));
                   }
@@ -175,6 +202,10 @@ public final class BeamRender {
 
    @SubscribeEvent
    public static void stage(RenderLevelStageEvent event) {
+      if (Boolean.getBoolean("fiskcompat.debugStages") && Minecraft.getInstance().level != null && (event.getStage() == Stage.AFTER_ENTITIES || event.getStage() == Stage.AFTER_CUTOUT_BLOCKS)) {
+         FiskCompat.LOGGER.info("[stage] {} capturados={} inWorld={}", event.getStage(), CAPTURED.size(), inWorld);
+      }
+
       if (event.getStage() == Stage.AFTER_CUTOUT_BLOCKS) {
          CAPTURED.clear();
          inWorld = true;
@@ -185,7 +216,8 @@ public final class BeamRender {
             float pt = event.getPartialTick().getGameTimeDeltaPartialTick(false);
             Camera cam = event.getCamera();
             Vec3 camPos = cam.getPosition();
-            double ticks = (double)((float)mc.level.getGameTime() + pt);
+            // En double: con mucho tiempo de mundo, un float salta de varios ticks en ticks y el pulso del rayo "tiembla"
+            double ticks = (double)(mc.level.getGameTime() % 1000000L) + (double)pt;
             Map<LivingEntity, List<BeamRender.Start>> all = new IdentityHashMap<>(CAPTURED);
             LivingEntity self = mc.player;
             if (self != null && !all.containsKey(self) && mc.options.getCameraType().isFirstPerson() && cam.getEntity() == self) {

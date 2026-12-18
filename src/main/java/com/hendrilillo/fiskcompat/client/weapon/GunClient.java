@@ -187,7 +187,7 @@ public final class GunClient {
                   Vec3 fromx = muzzle(e, pt).subtract(cp);
                   Vec3 to = g.cast(e, pt).end().subtract(cp);
                   Matrix4f m = new Matrix4f();
-                  double t = (double)((float)mc.level.getGameTime() + pt);
+                  double t = (double)(mc.level.getGameTime() % 1000000L) + (double)pt;
                   float wob = (float)(Math.sin(t * 1.3) * 0.01);
                   beam(vc, m, fromx, to, 0.09F + wob, 140, 200, 255, 90);
                   beam(vc, m, fromx, to, 0.035F, 230, 245, 255, 230);

@@ -54,12 +54,14 @@ public final class ParticleEmitters {
          double ey = ParticleEmitters.Mth.lerp(pt, e.yo, e.getY());
          double ez = ParticleEmitters.Mth.lerp(pt, e.zo, e.getZ());
          Matrix4f[] m = new Matrix4f[PARTS.length];
+         // Si el dibujo usa otro punto de referencia (Earth Platform, Sable...), se corrige como en los rayos
+         org.joml.Vector3f fix = com.hendrilillo.fiskcompat.client.beam.BeamRender.originFix(e, pose, pt);
          ModelPart[] parts = new ModelPart[]{model.head, model.body, model.rightArm, model.leftArm, model.rightLeg, model.leftLeg};
 
          for (int i = 0; i < parts.length; i++) {
             pose.pushPose();
             parts[i].translateAndRotate(pose);
-            m[i] = new Matrix4f(pose.last().pose()).translateLocal((float)(cam.x - ex), (float)(cam.y - ey), (float)(cam.z - ez));
+            m[i] = new Matrix4f(pose.last().pose()).translateLocal((float)(cam.x - ex) + fix.x, (float)(cam.y - ey) + fix.y, (float)(cam.z - ez) + fix.z);
             pose.popPose();
          }
 
