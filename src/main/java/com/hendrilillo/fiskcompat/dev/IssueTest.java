@@ -450,6 +450,39 @@ final class IssueTest {
          return;
       }
 
+      if (System.getProperty("vars", "").startsWith("tspexit")) {
+         if (t == 0) {
+            server(mc, sp -> {
+               var key2 = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, net.minecraft.resources.ResourceLocation.parse(System.getProperty("vars").split(",")[1]));
+               var dim = sp.server.getLevel(key2);
+               log("tspexit: dimensión {} = {}", key2.location(), dim != null);
+               sp.getAbilities().flying = true;
+               sp.onUpdateAbilities();
+               if (dim != null) {
+                  sp.teleportTo(dim, 0.5, 2400.0, 0.5, 0.0F, 0.0F);
+               }
+            });
+         }
+
+         if (t == 60) {
+            server(mc, sp -> {
+               log("tspexit: antes en {} y={}", sp.level().dimension().location(), (int)sp.getY());
+               sp.connection.teleport(sp.getX(), 2600.0, sp.getZ(), 0.0F, 0.0F);
+            });
+         }
+
+         if (t == 100 || t == 200) {
+            final int tt = t;
+            server(mc, sp -> log("tspexit: t={} en {} y={}", tt, sp.level().dimension().location(), (int)sp.getY()));
+         }
+
+         if (t == 210) {
+            mc.stop();
+         }
+
+         return;
+      }
+
       if (System.getProperty("vars", "").startsWith("aviate")) {
          if (t == 10 || t == 40) {
             String suit = t == 10 ? System.getProperty("vars").split(",")[1] : System.getProperty("vars").split(",")[2];
