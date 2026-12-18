@@ -246,15 +246,38 @@ final class IssueTest {
       }
 
       t -= 40;
-      if (System.getProperty("vars", "").startsWith("farweb")) {
-         if (t == 0) {
+      if (System.getProperty("vars", "").startsWith("farweb") || System.getProperty("vars", "").startsWith("farswing")) {
+         String[] fv = System.getProperty("vars").split(",");
+         int off = fv.length > 2 ? 400 : 0;
+         if (t == 200 + 0 && fv.length > 2) {
+            AutoTestClient.shot(mc, "farweb_wait.png");
+         }
+
+         if (t == 0 && fv.length > 2) {
+            server(mc, sp -> {
+               var key = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, net.minecraft.resources.ResourceLocation.parse(fv[2]));
+               net.minecraft.server.level.ServerLevel dim = sp.server.getLevel(key);
+               log("farweb: dimension {} = {}", fv[2], dim);
+               if (dim != null) {
+                  sp.teleportTo(dim, Double.parseDouble(fv[1]) + 0.5, 200.0, Double.parseDouble(fv[1]) + 0.5, 0.0F, -25.0F);
+               }
+            });
+         }
+
+         if (t == (fv.length > 2 ? 340 : 0)) {
             mc.options.hideGui = true;
             mc.options.setCameraType(CameraType.FIRST_PERSON);
             server(mc, sp -> {
+               log("farweb: en {} y={}", sp.level().dimension().location(), sp.getY());
+               var src = sp.server.createCommandSourceStack().withLevel(sp.serverLevel()).withPermission(4);
+               sp.server.getCommands().performPrefixedCommand(src, "time set noon");
+               sp.server.getCommands().performPrefixedCommand(src, "weather clear 99999");
                double far = System.getProperty("vars").contains(",") ? Double.parseDouble(System.getProperty("vars").split(",")[1]) : 1000000.0;
                net.minecraft.server.level.ServerLevel lv = sp.serverLevel();
-               BlockPos base = BlockPos.containing(far, sp.getY(), far);
-               lv.getChunkAt(base);
+               lv.getChunkAt(BlockPos.containing(far, 0, far));
+               double surface = fv.length > 2 ? lv.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, (int)Math.floor(far), (int)Math.floor(far)) + 3 : sp.getY();
+               log("farweb: superficie {}", surface);
+               BlockPos base = BlockPos.containing(far, surface, far);
                for (int x = -4; x <= 4; x++) {
                   for (int z = -2; z <= 30; z++) {
                      lv.setBlockAndUpdate(base.offset(x, -1, z), Blocks.STONE.defaultBlockState());
@@ -267,28 +290,49 @@ final class IssueTest {
                   }
                }
 
-               sp.connection.teleport(far + 0.5, sp.getY(), far + 0.5, 0.0F, -25.0F);
+               sp.connection.teleport(far + 0.5, (double)base.getY(), far + 0.5, 0.0F, -25.0F);
             });
          }
 
-         if (t == 60) {
-            server(mc, sp -> com.hendrilillo.fiskcompat.power.WebSwinging.zip(sp));
+         if (t == 60 + off) {
+            server(mc, sp -> {
+               if (fv[0].equals("farswing")) {
+                  // Balanceo: en el aire (volando en creativo) para que la cuerda no se suelte al tocar el suelo
+                  sp.getAbilities().flying = true;
+                  sp.onUpdateAbilities();
+                  sp.connection.teleport(sp.getX(), sp.getY() + 6.0, sp.getZ(), 0.0F, -20.0F);
+                  com.hendrilillo.fiskcompat.data.DataStore.set(sp, "fiskheroes:web_swinging", true);
+                  sp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.ItemStack.EMPTY);
+                  com.hendrilillo.fiskcompat.power.WebSwinging.shoot(sp);
+               } else
+               com.hendrilillo.fiskcompat.power.WebSwinging.zip(sp);
+               var ropes = sp.level().getEntitiesOfClass(com.hendrilillo.fiskcompat.entity.WebRopeEntity.class, sp.getBoundingBox().inflate(64.0));
+               log("farweb: zip -> cuerdas={} {}", ropes.size(), ropes.isEmpty() ? "" : ropes.get(0).position());
+            });
          }
 
-         if (t == 62 || t == 64) {
-            AutoTestClient.shot(mc, "farweb_" + t + ".png");
+         if (fv.length > 2 && t > 60 + off && t < 160 + off && t % 5 == 0) {
+            log("farweb: t={} fps={}", t - off, mc.getFps());
          }
 
-         if (t == 66) {
+         if (t == 63 + off) {
+            log("farweb: cliente ve cuerdas={}", mc.level.getEntitiesOfClass(com.hendrilillo.fiskcompat.entity.WebRopeEntity.class, mc.player.getBoundingBox().inflate(64.0)).size());
+         }
+
+         if (fv.length > 2 ? t == 70 + off || t == 90 + off : t == 62 + off || t == 64 + off) {
+            AutoTestClient.shot(mc, "farweb_" + (t - off) + ".png");
+         }
+
+         if (t == (fv.length > 2 ? 95 : 66) + off) {
             mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
             server(mc, sp -> com.hendrilillo.fiskcompat.power.WebSwinging.zip(sp));
          }
 
-         if (t == 69) {
+         if (t == (fv.length > 2 ? 120 : 69) + off) {
             AutoTestClient.shot(mc, "farweb_tp.png");
          }
 
-         if (t == 80) {
+         if (t == (fv.length > 2 ? 140 : 80) + off) {
             mc.stop();
          }
 

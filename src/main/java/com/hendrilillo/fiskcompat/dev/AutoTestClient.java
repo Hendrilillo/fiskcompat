@@ -70,6 +70,18 @@ public final class AutoTestClient {
    public static void tick(Post event) {
       if (AutoTest.ENABLED) {
          Minecraft mc = Minecraft.getInstance();
+         // Aviso de "ajustes experimentales" (mods que añaden dimensiones): aceptarlo sin copia
+         if (mc.screen != null && mc.player == null) {
+            for (var w : mc.screen.children()) {
+               if (w instanceof net.minecraft.client.gui.components.Button b
+                  && b.getMessage().getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents tc
+                  && tc.getKey().equals("selectWorld.backupJoinSkipButton")) {
+                  b.onPress();
+                  break;
+               }
+            }
+         }
+
          if (mc.player != null && mc.level != null) {
             ticks++;
             if (AutoTest.MODE.equals("fp")) {

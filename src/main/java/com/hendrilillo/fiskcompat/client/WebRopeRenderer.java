@@ -200,6 +200,7 @@ public class WebRopeRenderer extends EntityRenderer<WebRopeEntity> {
    }
 
    private static void renderRope(WebRopeEntity e, PoseStack pose, VertexConsumer vc, Vec3 src, Vec3 dst, float alpha, float pt, int light) {
+
       float tension = 1.0F - Mth.lerp(pt, e.prevTension, e.tension);
       int segments = (double)tension <= 0.001 ? 1 : 24;
       Vec3 mid = src.y > dst.y
