@@ -104,5 +104,13 @@
   "msg.fiskcompat.equip.stored": "Stored: %s (%s of %s)",
   "msg.fiskcompat.equip.empty": "Nothing stored in %s",
   "msg.fiskcompat.equip.taken": "Taken out: %s",
-  "gui.fiskcompat.report.mypacks": "Your heropacks (automatic install)"
+  "gui.fiskcompat.report.mypacks": "Your heropacks (automatic install)",
+  "entity.fiskcompat.hero_npc": "Hero",
+  "item.fiskcompat.hero_npc_spawn_egg": "Hero Spawn Egg",
+  "msg.fiskcompat.npc.enemy": "%s is now an enemy",
+  "msg.fiskcompat.npc.friend": "%s is now a friend",
+  "msg.fiskcompat.npc.unknown": "Unknown suit %s",
+  "msg.fiskcompat.npc.no_suits": "No suits loaded",
+  "msg.fiskcompat.npc.spawned_enemy": "%s appeared (enemy)",
+  "msg.fiskcompat.npc.spawned_friend": "%s appeared (friend)"
 }

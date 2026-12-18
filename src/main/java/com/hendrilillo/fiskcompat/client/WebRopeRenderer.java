@@ -109,8 +109,9 @@ public class WebRopeRenderer extends EntityRenderer<WebRopeEntity> {
             }
 
             pose.pushPose();
-            pose.translate(-lerpPos.x, -lerpPos.y, -lerpPos.z);
-            renderRope(e, pose, buffers.getBuffer(RenderType.entityTranslucent(ropeTex)), src, target, alpha, pt, light);
+            // Todo relativo a la cuerda (en double): lejos del centro del mapa los float pierden precisión y la cuerda
+            // salía a trozos
+            renderRope(e, pose, buffers.getBuffer(RenderType.entityTranslucent(ropeTex)), src.subtract(lerpPos), target.subtract(lerpPos), alpha, pt, light);
             pose.popPose();
          }
 

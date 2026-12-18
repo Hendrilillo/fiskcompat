@@ -104,5 +104,13 @@
   "msg.fiskcompat.equip.stored": "Guardado: %s (%s de %s)",
   "msg.fiskcompat.equip.empty": "No hay nada guardado en %s",
   "msg.fiskcompat.equip.taken": "Sacado: %s",
-  "gui.fiskcompat.report.mypacks": "Tus heropacks (instalación automática)"
+  "gui.fiskcompat.report.mypacks": "Tus heropacks (instalación automática)",
+  "entity.fiskcompat.hero_npc": "Héroe",
+  "item.fiskcompat.hero_npc_spawn_egg": "Huevo generador de héroe",
+  "msg.fiskcompat.npc.enemy": "%s ahora es enemigo",
+  "msg.fiskcompat.npc.friend": "%s ahora es amigo",
+  "msg.fiskcompat.npc.unknown": "No existe el traje %s",
+  "msg.fiskcompat.npc.no_suits": "No hay trajes cargados",
+  "msg.fiskcompat.npc.spawned_enemy": "Ha aparecido %s (enemigo)",
+  "msg.fiskcompat.npc.spawned_friend": "Ha aparecido %s (amigo)"
 }

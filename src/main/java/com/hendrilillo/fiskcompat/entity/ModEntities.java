@@ -14,6 +14,9 @@ public final class ModEntities {
    public static final DeferredHolder<EntityType<?>, EntityType<SentryEntity>> SENTRY = ENTITIES.register(
       "iron_man", () -> Builder.of(SentryEntity::new, MobCategory.MISC).sized(0.6F, 1.8F).eyeHeight(1.62F).clientTrackingRange(10).build("iron_man")
    );
+   public static final DeferredHolder<EntityType<?>, EntityType<HeroNpcEntity>> HERO_NPC = ENTITIES.register(
+      "hero_npc", () -> Builder.of(HeroNpcEntity::new, MobCategory.MONSTER).sized(0.6F, 1.8F).eyeHeight(1.62F).clientTrackingRange(10).build("hero_npc")
+   );
    public static final DeferredHolder<EntityType<?>, EntityType<WebRopeEntity>> WEB_ROPE = ENTITIES.register(
       "web_rope", () -> Builder.of(WebRopeEntity::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(10).updateInterval(1).noSave().build("web_rope")
    );
@@ -100,6 +103,7 @@ public final class ModEntities {
 
    private static void attributes(EntityAttributeCreationEvent event) {
       event.put((EntityType)SENTRY.get(), SentryEntity.createAttributes().build());
+      event.put((EntityType)HERO_NPC.get(), HeroNpcEntity.createAttributes().build());
       event.put((EntityType)CACTUS.get(), CactusEntity.createAttributes().build());
       event.put((EntityType)SPELL_DUPLICATE.get(), SpellDuplicateEntity.createAttributes().build());
       event.put((EntityType)ILLUSION_DRONE.get(), IllusionDroneEntity.createAttributes().build());

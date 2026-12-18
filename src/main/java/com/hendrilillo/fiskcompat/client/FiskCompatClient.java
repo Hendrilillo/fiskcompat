@@ -149,6 +149,7 @@ public final class FiskCompatClient {
    @SubscribeEvent
    public static void registerRenderers(RegisterRenderers event) {
       event.registerEntityRenderer((EntityType)ModEntities.SENTRY.get(), SentryRenderer::new);
+      event.registerEntityRenderer((EntityType)ModEntities.HERO_NPC.get(), HeroNpcRenderer::new);
       event.registerEntityRenderer((EntityType)ModEntities.WEB_ROPE.get(), WebRopeRenderer::new);
       event.registerEntityRenderer((EntityType)ModEntities.WEB_SHOT.get(), WebShotRenderer::new);
       event.registerEntityRenderer((EntityType)ModEntities.TENTACLE.get(), TentacleRenderer::new);

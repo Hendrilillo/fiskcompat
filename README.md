@@ -138,3 +138,20 @@ Superior (Iron Spider), The Pack With Things y The Melon Farm.
 - Los que su autor no deja descargar desde otros programas se saltan; el **Informe** dice cuáles son para bajarlos a mano.
 - Cada uno se instala una sola vez (queda apuntado en `config/fiskcompat-mispacks.txt`): si lo borras, no vuelve.
 - Puede bajar una versión más nueva que la que se probó.
+
+## NPCs con traje
+
+**Villanos que salen solos:** de noche, en el mundo normal, a veces aparece cerca de un jugador un villano con un traje al
+azar de tus heropacks. Usa los poderes del traje (rayos, disparos, vuelo...) y te ataca. Se ajusta en
+`config/fiskcompat-npcs.txt` (activar/desactivar, cada cuánto, probabilidad, máximo a la vez, solo de noche, qué trajes y
+probabilidad de soltar piezas). Respeta la regla `doMobSpawning` y la dificultad pacífica.
+
+**NPCs que pones tú:**
+- `/fiskcompat npc "sind:mark3" amigo` o `... enemigo`: aparece en tu sitio con ese traje (el nombre se autocompleta).
+- `/fiskcompat villano`: un villano al azar a tu lado.
+- **Huevo generador de héroe** (pestaña FiskCompat en creativo): sale un amigo sin traje. Clic derecho con una pieza de traje
+  o un traje en miniatura para vestirlo; clic derecho con la mano vacía le quita el traje; agachado + clic derecho con la
+  mano vacía cambia entre amigo y enemigo.
+
+Los amigos se quedan cerca de donde los pusiste y atacan a monstruos y villanos; los enemigos atacan a jugadores (no en
+creativo), aldeanos, gólems y amigos.

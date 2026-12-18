@@ -131,7 +131,8 @@ public class TentacleRenderer extends EntityRenderer<TentacleEntity> {
                light = this.entityRenderDispatcher.getPackedLightCoords(caster, pt);
                Vec3 here = e.getPosition(pt);
                pose.pushPose();
-               pose.translate(-here.x, -here.y, -here.z);
+               // Las posiciones se pasan relativas al tentáculo (en double) para no perder precisión lejos del centro
+               // del mapa
                if (prop.segmentModel instanceof ModelResource seg) {
                   float segLen = (float)prop.num("segmentLength", 2.0) / 16.0F;
                   int segments = (int)prop.num("segments", 16.0);
@@ -148,7 +149,7 @@ public class TentacleRenderer extends EntityRenderer<TentacleEntity> {
 
                   for (int i = 1; i < v.length; i++) {
                      pose.pushPose();
-                     pose.translate(v[i - 1].x, v[i - 1].y, v[i - 1].z);
+                     pose.translate(v[i - 1].x - here.x, v[i - 1].y - here.y, v[i - 1].z - here.z);
                      faceVec(pose, v[i - 1], v[i]);
                      pose.mulPose(Axis.XP.rotationDegrees(-90.0F));
                      float segDist = (float)v[i - 1].distanceTo(v[i]);
@@ -168,7 +169,7 @@ public class TentacleRenderer extends EntityRenderer<TentacleEntity> {
                   Vec3 v0 = mid;
                   Vec3 v1 = dst;
                   pose.pushPose();
-                  pose.translate(dst.x, dst.y, dst.z);
+                  pose.translate(dst.x - here.x, dst.y - here.y, dst.z - here.z);
                   if (hooked != null) {
                      v0 = caster.getPosition(pt);
                   } else if (anchorTimer > 0.0F) {

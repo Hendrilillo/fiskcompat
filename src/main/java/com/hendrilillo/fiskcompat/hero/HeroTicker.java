@@ -355,6 +355,34 @@ public final class HeroTicker {
       }
    }
 
+   /** Teclas pulsadas por un NPC (o cualquier ser que no es jugador): solo las funciones de tecla del traje. */
+   public static void onKeysPressed(LivingEntity e, int pressed) {
+      if (e instanceof ServerPlayer sp) {
+         onKeysPressed(sp, pressed);
+         return;
+      }
+
+      ActiveHero hero = ActiveHero.of(e);
+      if (hero != null) {
+         JSEntity js = JSEntity.of(e);
+
+         for (int slot = 1; slot <= 5; slot++) {
+            if ((pressed & KeyState.abilityBit(slot)) != 0) {
+               for (String key : hero.keysInSlot(js, slot)) {
+                  HeroDefinition.KeyBind kb = hero.def.keyBinds().get(key);
+                  if (kb != null && kb.func() != null) {
+                     try {
+                        kb.func().apply(js, DataManagerApi.INSTANCE);
+                     } catch (Throwable var9) {
+                        FiskCompat.LOGGER.debug("Error en la tecla {} de {} (NPC): {}", key, hero.def.id(), var9.getMessage());
+                     }
+                  }
+               }
+            }
+         }
+      }
+   }
+
    public static void onKeysPressed(ServerPlayer p, int pressed) {
       ActiveHero hero = ActiveHero.of(p);
       if (hero != null) {

@@ -79,12 +79,16 @@ public final class ModItems {
    public static final DeferredItem<SuitItem> SUIT_LEGGINGS = suit("suit_leggings", Type.LEGGINGS);
    public static final DeferredItem<SuitItem> SUIT_BOOTS = suit("suit_boots", Type.BOOTS);
    public static final DeferredItem<MiniSuitItem> MINI_SUIT = ITEMS.register("mini_suit", () -> new MiniSuitItem(new Properties().stacksTo(1)));
+   public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> HERO_NPC_EGG = ITEMS.register(
+      "hero_npc_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(com.hendrilillo.fiskcompat.entity.ModEntities.HERO_NPC, 2829099, 13382451, new Properties())
+   );
    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register(
       "heroes",
       () -> CreativeModeTab.builder()
             .title(Component.literal("FiskCompat - Heropacks"))
             .icon(() -> new ItemStack((ItemLike)SUIT_CHESTPLATE.get()))
             .displayItems((params, output) -> {
+               output.accept((ItemLike)HERO_NPC_EGG.get());
                for (String heroId : allSuitIds()) {
                   for (SuitItem item : suitItems()) {
                      ItemStack s = item.create(heroId);
